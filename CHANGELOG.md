@@ -19,6 +19,12 @@ file at the release tag.
   documentation, for 6,700 members. Every browser callback signature describes its purpose, parameters
   and result, for example that the `extent` of a `Max` callback is `{ min, max }` of all the data on
   the axis and that the callback returns the bound. The members of the WordCloud models are described too.
+- Trees may be deep: options are written up to 512 JSON levels, 250 levels of `children`, instead of
+  30 levels of `children`, and `GetOptionAsync` reads as many; it failed beyond about 13.
+- Large charts take less work: `DefaultOptions` merge three times faster into 100,000 data items, a data
+  item object takes 40% less memory, options with callbacks are no longer copied in the browser, and
+  the modules of several callbacks load together. `EventActionValue.From(OptionObject)` no longer builds a
+  serializer registry on each call.
 - `EChart` reports a failed update once. Until now options that could not be serialized, such as a
   `NaN` in the data, were tried again on every render: with an `OnError` handler of the page, which
   renders the page, the error repeated without end and blocked the circuit or the browser.

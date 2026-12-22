@@ -370,9 +370,9 @@ public sealed class EChartsSerializationContext
                 options.GetType());
         }
 
-        var additional = options.AdditionalProperties.Count == 0
-            ? []
-            : options.AdditionalProperties.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
+        var additional = options.Additional is { Count: > 0 } fields
+            ? fields.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray()
+            : [];
         foreach (var (key, _) in additional)
         {
             if (options.IsAssigned(key))
@@ -460,7 +460,19 @@ public sealed class EChartsSerializationContext
             case long number:
                 writer.WriteNumberValue(number);
                 return true;
+            case decimal number:
+                writer.WriteNumberValue(number);
+                return true;
+            case float number when float.IsFinite(number):
+                writer.WriteNumberValue(number);
+                return true;
             case DateTimeOffset date:
+                writer.WriteStringValue(EChartsDate.Format(date));
+                return true;
+            case DateTime date:
+                writer.WriteStringValue(EChartsDate.Format(date));
+                return true;
+            case DateOnly date:
                 writer.WriteStringValue(EChartsDate.Format(date));
                 return true;
             default:

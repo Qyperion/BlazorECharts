@@ -413,14 +413,17 @@ export class PageRuntime {
       ['convertToPixel', 'convertFromPixel', 'convertToLayout', 'getVisual'].includes(method),
       v => this.#registerReference(v)
     );
-    return this.#result(ownerId, method, result);
+
+    // Blazor reads a reply with a depth limit of 32: the options of a deep tree travel as text.
+    return this.#result(ownerId, method, result, method === 'getOption' && result.depth > 24);
   }
 
   // A Server reply over the hub limit would close the circuit: fail with a small message instead and release the result.
-  #result(ownerId: string, operation: string, result: { json: unknown; bindings: unknown[]; leases: ReferenceLease[] }) {
+  #result(ownerId: string, operation: string, result: { json: unknown; bindings: unknown[]; leases: ReferenceLease[] }, asText = false) {
+    const content = asText ? { value: null, text: JSON.stringify(result.json) } : { value: result.json };
     const limit = this.#facade(ownerId).resultLimit;
     if (limit != null) {
-      const size = utf8Length(JSON.stringify({ value: result.json, bindings: result.bindings, leaseId: 'result:0000000000' }) ?? '');
+      const size = utf8Length(JSON.stringify({ ...content, bindings: result.bindings, leaseId: 'result:0000000000' }) ?? '');
       if (size + 512 > limit) {
         for (const lease of result.leases)
           void lease.dispose();
@@ -437,7 +440,7 @@ export class PageRuntime {
     if (leaseId)
       this.#results.set(leaseId, { owner: ownerId, leases: result.leases });
 
-    return { value: result.json, bindings: result.bindings, leaseId };
+    return { ...content, bindings: result.bindings, leaseId };
   }
 
   async releaseResult(ownerId: string, leaseId: string): Promise<void> {

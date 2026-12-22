@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { validateBindings, requireHydrationSupport } from '../../../src/BlazorECharts/JavaScript/binding-validation.ts';
+import { hydrateBindings } from '../../../src/BlazorECharts/JavaScript/bindings.ts';
 import { PageRuntime } from '../../../src/BlazorECharts/JavaScript/page-runtime.ts';
+import { ReferenceRegistry } from '../../../src/BlazorECharts/JavaScript/reference-registry.ts';
 
 function fixture(exports: Record<string, unknown> | Promise<Record<string, unknown>>, inline = false) {
   let option: any = {};
@@ -183,7 +185,51 @@ describe('executable bindings', () => {
     // Assert
     expect(f.option.tooltip.formatter(7)).toBe('value:7');
     expect(f.option.tooltip.formatter).toBe(format);
-    expect(prepared.json.tooltip.formatter).toBeNull();
+  });
+
+  it('BoundOptions_AreNotCopied', async () => {
+    // Arrange
+    const f = fixture({ format: () => '' });
+    const id = await f.start();
+    const data = Array.from({ length: 10 }, (_, i) => i);
+    const prepared = { json: { formatter: null, series: { data } }, bindings: [{ ...moduleBinding, path: ['formatter'] }] };
+
+    // Act
+    await f.page.setOption('a', id, prepared, {});
+
+    // Assert
+    expect(f.option.series.data).toBe(data);
+  });
+
+  it('CallbackModules_AreRequestedTogether_AndOnceEach', async () => {
+    // Arrange
+    const requests: string[] = [];
+    const first = Promise.withResolvers<Record<string, unknown>>();
+    const importer = (url: string) => {
+      requests.push(url);
+      return url.endsWith('a.js') ? first.promise : Promise.resolve({ b: () => 'b', c: () => 'c' });
+    };
+    const bind = (path: string, moduleUrl: string) => ({ ...moduleBinding, token: path, path: [path], moduleUrl, exportName: path });
+
+    // Act
+    const hydrating = hydrateBindings(
+      { json: { a: null, b: null, c: null }, bindings: [bind('a', './a.js'), bind('b', './b.js'), bind('c', './b.js')] },
+      {},
+      new ReferenceRegistry('runtime', 'a'),
+      importer,
+      'https://test.local/',
+      () => {}
+    );
+
+    // Assert
+    expect(requests).toEqual(['https://test.local/a.js', 'https://test.local/b.js']);
+
+    // Act
+    first.resolve({ a: () => 'a' });
+    const { value } = await hydrating as any;
+
+    // Assert
+    expect([value.a(), value.b(), value.c()]).toEqual(['a', 'b', 'c']);
   });
 
   it('InlineCallbacks_RequireExplicitOptIn', async () => {
@@ -213,7 +259,7 @@ describe('executable bindings', () => {
     const id = await f.start();
     await f.page.setOption('a', id, { json: { formatter: null }, bindings: [{ ...moduleBinding, path: ['formatter'] }] }, {});
     const result: any = f.page.invokeMethod('a', id, 'getOption', []);
-    await f.page.setOption('a', id, { json: result.value, bindings: result.bindings }, { notMerge: true });
+    await f.page.setOption('a', id, { json: structuredClone(result.value), bindings: result.bindings }, { notMerge: true });
 
     // Act
     await f.page.releaseResult('a', result.leaseId);

@@ -14,13 +14,15 @@ export function extractSnapshot(
   nativeRoot = false,
   preserveNumbers = false,
   registerNative: (value: object) => ReferenceLease = value => registry.register(value)
-): { json: unknown; bindings: SnapshotBinding[]; leases: ReferenceLease[] } {
+): { json: unknown; depth: number; bindings: SnapshotBinding[]; leases: ReferenceLease[] } {
   const bindings: SnapshotBinding[] = [];
   const leases: ReferenceLease[] = [];
   const ancestors = new Set<object>();
   const references = new WeakMap<object, ReferenceLease>();
+  let depth = 0;
 
   function copy(v: unknown, path: JsBindingPath): unknown {
+    depth = Math.max(depth, path.length);
     if (v == null || typeof v === 'string' || typeof v === 'boolean')
       return v ?? null;
 
@@ -63,7 +65,8 @@ export function extractSnapshot(
   }
 
   try {
-    return { json: copy(value, []), bindings, leases };
+    const json = copy(value, []);
+    return { json, depth, bindings, leases };
   } catch (error) {
     for (const lease of leases)
       void lease.dispose();

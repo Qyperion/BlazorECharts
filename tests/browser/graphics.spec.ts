@@ -397,7 +397,8 @@ test('NativeResult_RetainsOwnedArgumentDependenciesAfterResultDisposal', async (
     p.disposeChart('test', id);
     const snapshotRetained = fn();
     const next = p.createChart('test', element, null, {});
-    await p.setOption('test', next, { json: snapshot.value, bindings: snapshot.bindings }, {});
+    const json = JSON.parse(JSON.stringify(snapshot.value));   // It crosses JS interop twice on its way back.
+    await p.setOption('test', next, { json, bindings: snapshot.bindings }, {});
     await p.releaseResult('test', snapshot.leaseId);
     const reapplied = fn();
     p.disposeChart('test', next);

@@ -55,7 +55,7 @@ public readonly struct EventActionValue : IOptionValue
     /// <summary>Captures an explicitly registered nested DTO such as ChartTooltipBoxLayout.</summary>
     public static EventActionValue From(OptionObject value, EChartsSerializationContext? context = null)
     {
-        var prepared = OptionSerializer.Serialize(value, context ?? GeneratedOptionMetadata.CreateContext());
+        var prepared = OptionSerializer.Serialize(value, context ?? GeneratedOptionMetadata.ReadContext);
         if (prepared.Bindings.Count != 0)
             throw new NotSupportedException("Nested union DTO bindings require the binding bridge.");
 

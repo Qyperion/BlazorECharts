@@ -13,11 +13,14 @@
 <button @onclick="() => _width = 450">Narrow container</button>
 <button @onclick="() => _options = Bars(4, 8, double.NaN)">Broken options</button>
 <button @onclick="() => _options = Bars(1, 5, 2)">Valid options</button>
+<button @onclick="() => _options = Tree(40)">Deep tree</button>
+<button @onclick="ReadTreeAsync">Read tree</button>
+<p data-testid="tree-levels">@_treeLevels</p>
 
 @if (_mounted)
 {
     <div class="component-host" style="width:@(_width)px">
-        <EChart Class="component-chart" Height="300" Options="_options" OnReady="() => _ready++" OnError="Failed" />
+        <EChart @ref="_chart" Class="component-chart" Height="300" Options="_options" OnReady="() => _ready++" OnError="Failed" />
     </div>
 }
 
@@ -28,6 +31,8 @@
     private int _ready;
     private int _errors;
     private string? _lastError;
+    private EChart? _chart;
+    private int _treeLevels;
 
     // Long enough to be running when a test looks at it.
     private static ChartOptions Bars(params double[] values) => new()
@@ -37,6 +42,23 @@
         YAxis = new YAxisValueOption(),
         Series = new BarSeriesOption { Id = "a", Data = [.. values.Select(value => (BarSeriesOptionDataItem?)value)] },
     };
+
+    private static ChartOptions Tree(int levels)
+    {
+        var node = new TreeSeriesNodeItemOption { Name = "leaf" };
+        for (var level = 1; level < levels; level++)
+            node = new TreeSeriesNodeItemOption { Name = $"node {level}", Children = [node] };
+
+        return new ChartOptions { Series = new TreeSeriesOption { InitialTreeDepth = -1, Data = [node] } };
+    }
+
+    private async Task ReadTreeAsync()
+    {
+        await using var snapshot = await _chart!.Instance!.GetOptionAsync();
+        var node = ((TreeSeriesOption)snapshot.Options.Series!.Value.Items[0]!).Data![0];
+        for (_treeLevels = 1; node?.Children is [var child, ..]; node = child)
+            _treeLevels++;
+    }
 
     // Shows the error, as an application does: the handler of an EventCallback renders this page again.
     private void Failed(EChartsError error)

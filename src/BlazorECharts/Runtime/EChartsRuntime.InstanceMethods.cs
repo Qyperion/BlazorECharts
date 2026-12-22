@@ -53,7 +53,7 @@ public partial class EChartsRuntime : IChartMethodTransport
     ValueTask<EChartsOptionSnapshot> IChartMethodTransport.ReadSnapshotAsync(JsonElement envelope, EChartsSerializationContext context)
     {
         // One owned copy of the whole snapshot, so that the Clone of each read value returns its element instead of copying it.
-        var value = envelope.GetProperty("value").Clone();
+        var value = envelope.TryGetProperty("text", out var text) ? OptionSerializer.Parse(text.GetString()!) : envelope.GetProperty("value").Clone();
         var options = GeneratedOptionMetadata.ReadChartOptions(value, context.CreateSnapshotReader());
         var snapshot = ReferenceOwner(envelope, options);
         snapshot.Anchor(value);

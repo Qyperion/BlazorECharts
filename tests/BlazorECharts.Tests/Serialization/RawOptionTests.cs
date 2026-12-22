@@ -81,8 +81,8 @@ public sealed class RawOptionTests
     public void RawValue_ExceedingTransportDepth_ThrowsWithPublicPath()
     {
         // Arrange
-        var text = new string('[', 64) + "0" + new string(']', 64);
-        using var source = JsonDocument.Parse(text, new JsonDocumentOptions { MaxDepth = 128 });
+        var text = new string('[', 512) + "0" + new string(']', 512);
+        using var source = JsonDocument.Parse(text, new JsonDocumentOptions { MaxDepth = 1024 });
         var options = new FixtureOptions { Value = EChartsValue.FromJson(source.RootElement) };
 
         // Act
@@ -97,8 +97,8 @@ public sealed class RawOptionTests
     public void RawValue_AtDepthBoundaryIsPreserved()
     {
         // Arrange
-        var text = new string('[', 63) + "0" + new string(']', 63);
-        using var source = JsonDocument.Parse(text);
+        var text = new string('[', 511) + "0" + new string(']', 511);
+        using var source = JsonDocument.Parse(text, new JsonDocumentOptions { MaxDepth = 1024 });
         var options = new FixtureOptions { Value = EChartsValue.FromJson(source.RootElement) };
 
         // Act & Assert

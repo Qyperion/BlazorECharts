@@ -1,11 +1,33 @@
 import { validateBindings } from './binding-validation.ts';
-import type { BindingPolicy, PreparedOptionTransport } from './binding-contracts.ts';
+import type { BindingPolicy, JsBinding, PreparedOptionTransport } from './binding-contracts.ts';
 import type { ModuleImporter } from './runtime-provider.ts';
 import { moduleUrl } from './runtime-provider.ts';
 import type { ReferenceRegistry, ReferenceLease } from './reference-registry.ts';
 import { waitForLifetime } from './async-lifetime.ts';
 
-/** Only this explicit descriptor path can import/compile code. Ordinary JSON is cloned as data. */
+/** Requests every distinct module at once; the bindings then wait for them in their order. An invalid URL fails at its binding. */
+function importModules(bindings: readonly JsBinding[], importer: ModuleImporter, baseURI: string): Map<string, ReturnType<ModuleImporter>> {
+  const modules = new Map<string, ReturnType<ModuleImporter>>();
+  for (const binding of bindings) {
+    if (binding.kind !== 'module' || modules.has(binding.moduleUrl))
+      continue;
+
+    try {
+      const module = importer(moduleUrl(binding.moduleUrl, baseURI));
+      module.catch(() => undefined);
+      modules.set(binding.moduleUrl, module);
+    } catch {
+      // The binding reports it.
+    }
+  }
+
+  return modules;
+}
+
+/**
+ * Only this explicit descriptor path can import/compile code; ordinary JSON stays data. The values are set into `prepared.json`
+ * itself: each call decodes its own JSON, and a copy of large data would cost as much as decoding it.
+ */
 export async function hydrateBindings(
   prepared: PreparedOptionTransport,
   policy: BindingPolicy,
@@ -16,7 +38,8 @@ export async function hydrateBindings(
   signal?: AbortSignal
 ): Promise<{ value: Record<string, unknown>; leases: ReferenceLease[] }> {
   validateBindings(prepared.json, prepared.bindings, policy);
-  const value = structuredClone(prepared.json);
+  const value = prepared.json as Record<string, unknown>;
+  const modules = importModules(prepared.bindings, importer, baseURI);
   const leases = new Map<string, ReferenceLease>();
   try {
     for (const binding of prepared.bindings) {
@@ -33,7 +56,7 @@ export async function hydrateBindings(
 
           resolved = lease.value;
         } else if (binding.kind === 'module') {
-          const module = await waitForLifetime(importer(moduleUrl(binding.moduleUrl, baseURI)), signal);
+          const module = await waitForLifetime(modules.get(binding.moduleUrl) ?? importer(moduleUrl(binding.moduleUrl, baseURI)), signal);
           active();
           resolved = Object.hasOwn(module, binding.exportName) ? module[binding.exportName] : undefined;
           if (typeof resolved !== 'function')

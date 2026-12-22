@@ -123,4 +123,24 @@ public sealed class OptionDefaultsTests
         // Assert
         Assert.Equal("baseOption.tooltip.valueFormatter", Path(Assert.Single(merged.Bindings)));
     }
+
+    private static string Merge(string options, string defaults) => OptionDefaults.Apply(
+        OptionSerializer.Serialize(JsonDocument.Parse(options).RootElement, Context),
+        OptionSerializer.Serialize(JsonDocument.Parse(defaults).RootElement, Context)).Json.GetRawText();
+
+    [Theory]
+    [InlineData("{}", "{}", "{}")]
+    [InlineData("{}", """{"a":1}""", """{"a":1}""")]
+    [InlineData("""{"a":1}""", "{}", """{"a":1}""")]
+    [InlineData("""{"a":{"b":{"c":1}}}""", """{"a":{"b":{"c":2,"d":3},"e":4}}""", """{"a":{"b":{"c":1,"d":3},"e":4}}""")]
+    [InlineData("""{"a":{}}""", """{"a":[1]}""", """{"a":{}}""")]
+    [InlineData("""{"a":"x"}""", """{"a":{"b":1}}""", """{"a":"x"}""")]
+    [InlineData("""{"\u0061":{"b":1}}""", """{"a":{"c":"\"}"}}""", """{"a":{"b":1,"c":"\u0022}"}}""")]
+    [InlineData("""{"baseOption":{"a":{"b":1}},"options":[{"a":2}]}""", """{"a":{"c":3},"d":4}""", """{"baseOption":{"a":{"b":1,"c":3},"d":4},"options":[{"a":2}]}""")]
+    [InlineData("""{"baseOption":null,"x":1}""", """{"a":1}""", """{"baseOption":null,"x":1,"a":1}""")]
+    public void RawJson_Merges(string options, string defaults, string expected)
+    {
+        // Act & Assert
+        Assert.Equal(expected, Merge(options, defaults));
+    }
 }

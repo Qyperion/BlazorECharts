@@ -100,6 +100,25 @@ describe('Interactive Server circuit', () => {
     expect((page.invokeMethod('wasm', id, 'getOption', []) as { value: unknown }).value).toEqual(big);
   });
 
+  it('DeepOptions_ReturnAsText', async () => {
+    // Arrange
+    let tree: Record<string, unknown> = { name: 'leaf' };
+    for (let level = 0; level < 20; level++)
+      tree = { name: 'node', children: [tree] };
+
+    const deep = { series: [{ type: 'tree', data: [tree] }] };
+    const { page } = fixture(() => deep);
+    await page.openFacade('wasm');
+    const id = page.createChart('wasm', element(), null, {})!;
+
+    // Act
+    const reply = page.invokeMethod('wasm', id, 'getOption', []) as { value: unknown; text: string };
+
+    // Assert
+    expect(reply.value).toBeNull();
+    expect(JSON.parse(reply.text)).toEqual(deep);
+  });
+
   it('GetMap_ReturnsTheGeoJsonOnce', async () => {
     // Arrange
     const { page } = fixture();

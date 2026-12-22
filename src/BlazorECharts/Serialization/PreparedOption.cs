@@ -52,16 +52,17 @@ public sealed class PreparedOption
     // Json keeps the default HTML-safe escaping of its text, whatever the transport bytes leave unescaped.
     private static JsonElement ParseEscaped(byte[] utf8)
     {
-        var reader = new Utf8JsonReader(utf8);
+        var depth = new JsonReaderOptions { MaxDepth = OptionSerializer.MaxDepth };
+        var reader = new Utf8JsonReader(utf8, depth);
         var json = JsonElement.ParseValue(ref reader);
         if (utf8.AsSpan().IndexOfAny(Unescaped) < 0)
             return json;
 
         using var buffer = new PooledBufferWriter();
-        using (var writer = new Utf8JsonWriter(buffer))
+        using (var writer = new Utf8JsonWriter(buffer, new JsonWriterOptions { MaxDepth = OptionSerializer.MaxDepth }))
             json.WriteTo(writer);
 
-        var escaped = new Utf8JsonReader(buffer.WrittenSpan);
+        var escaped = new Utf8JsonReader(buffer.WrittenSpan, depth);
         return JsonElement.ParseValue(ref escaped);
     }
 
@@ -77,7 +78,7 @@ public sealed class PreparedOption
                 return utf8;
 
             using var buffer = new PooledBufferWriter();
-            using (var writer = new Utf8JsonWriter(buffer, new JsonWriterOptions { Encoder = TransportEncoder }))
+            using (var writer = new Utf8JsonWriter(buffer, new JsonWriterOptions { MaxDepth = OptionSerializer.MaxDepth, Encoder = TransportEncoder }))
                 Json.WriteTo(writer);
 
             return Interlocked.CompareExchange(ref _utf8, buffer.WrittenSpan.ToArray(), null) ?? _utf8!;

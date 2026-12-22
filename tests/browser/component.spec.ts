@@ -67,6 +67,21 @@ for (const mode of ['server', 'wasm']) {
     await expect(page.locator('.component-chart')).toHaveAttribute('data-chart-state', 'Ready');
   });
 
+  test(`${mode}: DeepTree_RoundTripsThroughGetOption`, async ({ page }) => {
+    // Arrange
+    await open(page, mode);
+    await click(page, 'Deep tree');
+    await click(page, 'Mount chart');
+    await ready(page);
+
+    // Act
+    await click(page, 'Read tree');
+
+    // Assert
+    await expect(page.getByTestId('tree-levels')).toHaveText('40');
+    await expect(page.getByTestId('error-count')).toHaveText('0');
+  });
+
   test(`${mode}: ValidOptions_RecoverAChartThatFailedWithItsFirstOptions`, async ({ page }) => {
     // Arrange
     await open(page, mode);
