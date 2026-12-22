@@ -46,6 +46,9 @@ until you subscribe; dispose the subscription when you no longer need it.
 
 - The handler returns `Task` and runs outside the chart's command queue, so it can await other
   chart calls. Wrap UI changes in `InvokeAsync` and call `StateHasChanged`.
+- An `EventCallback<T>` is a handler too, for example
+  `EventCallback.Factory.Create<ClickEvent>(this, OnClick)` or a parameter of your component. Its
+  component renders after each event, without `InvokeAsync` and `StateHasChanged`.
 - Each subscription is independent. `ReplaceHandler` swaps the handler, of the same payload type,
   without a new native listener.
 - When the chart is [recreated](updates.md#themes-and-init-options), live subscriptions attach
@@ -58,14 +61,23 @@ until you subscribe; dispose the subscription when you no longer need it.
 
 `EventQuery` is the ECharts event query, evaluated by ECharts itself. `Component("series.bar")`
 filters by component type; `Select` builds an object query from component and data selectors;
-`FromJson` passes any query object. Throttling is opt-in: the first event of each interval is
-delivered, the rest are dropped, including the last one. After a drag, the final `datazoom` or
-`brushselected` event can be among the dropped ones. Subscribe to `datazoom` without a throttle
-when you need the final range: its payload is small. Reading the range from `GetOptionAsync`
-returns the whole option with all data, which on Interactive Server soon exceeds the
+`FromJson` passes any query object.
+
+A query also limits the rate of its events. The browser applies the limit, so a dropped event costs
+no call to .NET:
+
+| Query | Delivers |
+|---|---|
+| `WithThrottle(interval)` | the first event, then at most one per interval; the last one may be dropped |
+| `WithThrottle(interval, trailing: true)` | the same, and at the end of an interval the latest event it held back |
+| `WithDebounce(delay)` | only the last event of a burst, once none followed for the delay |
+
+`EventQuery.Throttled` and `EventQuery.Debounced` do the same without a filter. Use a trailing
+throttle or a debounce for `datazoom` and `brushselected`, where the final event carries the
+result. Do not read that result from `GetOptionAsync`: it returns the whole option with all data,
+which on Interactive Server soon exceeds the
 [message size](render-modes.md#message-size-on-interactive-server) and throws `ResultTooLarge`.
-For brush selections, let ECharts debounce the events instead (see
-[event rate](#event-rate-on-interactive-server)).
+An event that still waits is dropped when the subscription is disposed or the chart is recreated.
 
 <!-- snippet: Guides.Events.Query -->
 ```csharp
@@ -76,6 +88,14 @@ await using var votes = await chart.SubscribeAsync(ChartEvents.Click, e => Task.
 // At most one delivery per 200 ms; intermediate events are dropped.
 await using var moves = await chart.SubscribeAsync(ChartEvents.MouseMove, e => Task.CompletedTask,
     EventQuery.Component("series").WithThrottle(TimeSpan.FromMilliseconds(200)));
+
+// Follows a drag at the same rate and always delivers the final range.
+await using var zoom = await chart.SubscribeAsync(ChartEvents.DataZoom, e => Task.CompletedTask,
+    EventQuery.Throttled(TimeSpan.FromMilliseconds(200), trailing: true));
+
+// Only the final range, once the drag has rested for 300 ms.
+await using var zoomed = await chart.SubscribeAsync(ChartEvents.DataZoom, e => Task.CompletedTask,
+    EventQuery.Debounced(TimeSpan.FromMilliseconds(300)));
 ```
 
 ### Event rate on Interactive Server
@@ -86,8 +106,10 @@ defaults (`throttleType: 'fixRate'`, `throttleDelay: 0`) sends `brushselected` w
 selected index on each pointer move. Deliveries of one subscription are not queued: when a
 handler awaits, the next event can start the handler again.
 
-- Subscribe only to the events you handle, and throttle pointer events with `WithThrottle`.
-- Debounce the brush, so that ECharts emits one event when the pointer rests.
+- Subscribe only to the events you handle, and limit pointer events with `WithThrottle` or
+  `WithDebounce`.
+- Debounce the brush in its options: ECharts then computes one selection when the pointer rests,
+  instead of one per pointer move.
 - Serialize slow handlers yourself:
 
 <!-- snippet: Guides.Events.ServerRate -->
@@ -177,7 +199,7 @@ await using var moves = await chart.SubscribeAsync(ZrEvents.MouseMove, e => Task
 
 - ZRender drops a `Click` that ends a drag of more than 4 pixels, such as a brush selection.
 - A ZRender event takes no query: `SubscribeAsync` throws `ArgumentException` for one.
-  `EventQuery.Throttled` sets only the throttle.
+  `EventQuery.Throttled` and `EventQuery.Debounced` set only the rate.
 - Like other subscriptions, ZRender subscriptions move to the new chart when it is
   [recreated](updates.md#themes-and-init-options).
 - Event names that start with `zr:` are ZRender events, also in a `ChartEvent<T>` of your own.

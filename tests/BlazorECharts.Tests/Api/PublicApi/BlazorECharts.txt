@@ -279,11 +279,15 @@ public sealed class BlazorECharts.Events.DragNodeEvent : ChartEventPayload
   int? DataIndex { get; }
   string? Type { get; }
 public sealed class BlazorECharts.Events.EventQuery
+  EventQuery WithDebounce(TimeSpan delay)
   EventQuery WithThrottle(TimeSpan interval)
+  EventQuery WithThrottle(TimeSpan interval, bool trailing)
   static EventQuery Component(string type)
+  static EventQuery Debounced(TimeSpan delay)
   static EventQuery FromJson(JsonElement query)
   static EventQuery Select(string? component = null, int? index = null, string? id = null, string? name = null, int? dataIndex = null, string? dataName = null, string? dataType = null, string? element = null)
   static EventQuery Throttled(TimeSpan interval)
+  static EventQuery Throttled(TimeSpan interval, bool trailing)
 public sealed class BlazorECharts.Events.FinishedEvent : ChartEventPayload
   ctor(JsonElement json)
 public sealed class BlazorECharts.Events.FocusNodeAdjacencyEvent : ChartEventPayload
@@ -14134,6 +14138,7 @@ public sealed class BlazorECharts.Runtime.EChartInstance : IAsyncDisposable
   ValueTask<ChartPixelValue> ConvertFromPixelAsync(ChartFinder finder, double value, ChartConvertOptions? options = null, CancellationToken cancellationToken = default)
   ValueTask<ChartPixelValue> ConvertFromPixelAsync(ChartFinder finder, double[] value, ChartConvertOptions? options = null, CancellationToken cancellationToken = default)
   ValueTask<ChartPixelValue> ConvertToPixelAsync(ChartFinder finder, CoordinateValue value, ChartConvertOptions? options = null, CancellationToken cancellationToken = default)
+  ValueTask<ChartSubscription<TEvent>> SubscribeAsync<TEvent>(ChartEvent<TEvent> descriptor, EventCallback<TEvent> handler, EventQuery? query = null, CancellationToken cancellationToken = default)
   ValueTask<ChartSubscription<TEvent>> SubscribeAsync<TEvent>(ChartEvent<TEvent> descriptor, Func<TEvent, Task> handler, EventQuery? query = null, CancellationToken cancellationToken = default)
   ValueTask<ChartSubscription> SubscribeAsync<TEvent>(ChartEvent<TEvent> descriptor, JsFunction<ChartEventHandlerSignature> handler, EventQuery? query = null, CancellationToken cancellationToken = default)
   ValueTask<ChartVisual> GetVisualAsync(ChartFinder finder, string visualType, CancellationToken cancellationToken = default)

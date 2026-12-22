@@ -2,33 +2,59 @@ using System.Text.Json;
 
 namespace BlazorECharts.Events;
 
-/// <summary>A native ECharts string or object query, evaluated by its event processor.</summary>
+/// <summary>A native ECharts string or object query, evaluated by its event processor, and the rate of its events.</summary>
+/// <remarks>The browser limits the rate, so a dropped event costs no call to .NET. A query has one rate: a later
+/// <c>WithThrottle</c> or <c>WithDebounce</c> replaces it.</remarks>
 public sealed class EventQuery
 {
-    private EventQuery(JsonElement value, int throttle = 0)
+    private EventQuery(JsonElement value, EventRate rate = default)
     {
         Json = value.Clone();
-        ThrottleMilliseconds = throttle;
+        Rate = rate;
     }
 
     internal JsonElement Json { get; }
-    internal int ThrottleMilliseconds { get; }
+    internal EventRate Rate { get; }
 
     /// <summary>Copies the query with an opt-in leading-edge throttle; intermediate events are dropped. Zero disables
     /// throttling.</summary>
-    public EventQuery WithThrottle(TimeSpan interval)
-    {
-        if (interval < TimeSpan.Zero || interval.TotalMilliseconds > int.MaxValue)
-            throw new ArgumentOutOfRangeException(nameof(interval));
+    /// <remarks>The last event of a burst may be among the dropped ones: use
+    /// <see cref="WithThrottle(TimeSpan, bool)"/> to receive it.</remarks>
+    public EventQuery WithThrottle(TimeSpan interval) => WithThrottle(interval, trailing: false);
 
-        return new(Json, (int)Math.Ceiling(interval.TotalMilliseconds));
-    }
+    /// <summary>Copies the query with an opt-in throttle: the first event of a burst arrives at once, then at most one per
+    /// interval. Zero disables throttling.</summary>
+    /// <param name="interval">The time between two events.</param>
+    /// <param name="trailing">Whether the latest event that an interval held back arrives at its end, so that the last
+    /// event of a burst, such as the final range of a data zoom, is never lost.</param>
+    public EventQuery WithThrottle(TimeSpan interval, bool trailing) =>
+        new(Json, new(trailing ? EventRateKind.Trailing : EventRateKind.Leading, Milliseconds(interval, nameof(interval))));
+
+    /// <summary>Copies the query so that only the last event of a burst arrives, once no other event followed for the
+    /// delay. Zero disables debouncing.</summary>
+    public EventQuery WithDebounce(TimeSpan delay) => new(Json, new(EventRateKind.Debounce, Milliseconds(delay, nameof(delay))));
 
     /// <summary>Creates an unfiltered subscription with opt-in throttling.</summary>
-    public static EventQuery Throttled(TimeSpan interval)
+    public static EventQuery Throttled(TimeSpan interval) => Unfiltered().WithThrottle(interval);
+
+    /// <summary>Creates an unfiltered subscription with the throttle of <see cref="WithThrottle(TimeSpan, bool)"/>.</summary>
+    public static EventQuery Throttled(TimeSpan interval, bool trailing) => Unfiltered().WithThrottle(interval, trailing);
+
+    /// <summary>Creates an unfiltered subscription with the debounce of <see cref="WithDebounce"/>.</summary>
+    public static EventQuery Debounced(TimeSpan delay) => Unfiltered().WithDebounce(delay);
+
+    private static EventQuery Unfiltered()
     {
         using var json = JsonDocument.Parse("null");
-        return new EventQuery(json.RootElement).WithThrottle(interval);
+        return new(json.RootElement);
+    }
+
+    private static int Milliseconds(TimeSpan interval, string parameter)
+    {
+        if (interval < TimeSpan.Zero || interval.TotalMilliseconds > int.MaxValue)
+            throw new ArgumentOutOfRangeException(parameter);
+
+        return (int)Math.Ceiling(interval.TotalMilliseconds);
     }
 
     /// <summary>Queries a component type such as series.bar.</summary>

@@ -30,7 +30,7 @@ public abstract class ChartSubscription : IAsyncDisposable
 
     // A handler that stays in the browser: the listener calls it there and delivers nothing to .NET.
     internal JsBinding? BrowserHandler { get; init; }
-    internal int ThrottleMilliseconds { get; init; }
+    internal EventRate Rate { get; init; }
 
     private protected void Replace(Func<JsonElement, JsonElement, Task> handler)
     {

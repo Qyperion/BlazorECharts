@@ -113,6 +113,24 @@ for (const mode of ['server', 'wasm']) {
     expect(issues).toEqual([]);
   });
 
+  test(`LimitedEvents_DeliverTheLastOne_AndRenderTheComponentOfTheirCallback_${mode}`, async ({ page }) => {
+    // Arrange
+    const issues = await open(page, mode);
+    const box = (await page.locator('.zrender-chart').boundingBox())!;
+    const moves = 20;
+    await page.mouse.move(box.x + 100, box.y + 100);
+
+    // Act
+    await page.mouse.move(box.x + 300, box.y + 100, { steps: moves });
+
+    // Assert
+    await expect(page.getByTestId('trailing-last')).toHaveText('300');
+    await expect(page.getByTestId('debounced-last')).toHaveText('300');
+    expect(Number(await page.getByTestId('trailing-count').innerText())).toBeLessThan(moves);
+    expect(Number(await page.getByTestId('debounced-count').innerText())).toBeLessThan(moves);
+    expect(issues).toEqual([]);
+  });
+
   test(`ZrSubscriptions_MoveToTheRecreatedChartAndStopWhenDisposed_${mode}`, async ({ page }) => {
     // Arrange
     const issues = await open(page, mode);

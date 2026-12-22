@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PageRuntime } from '../../../src/BlazorECharts/JavaScript/page-runtime.ts';
 
 function fixture() {
@@ -146,6 +146,106 @@ describe('event subscriptions', () => {
     // Assert
     expect(normal).toBe(10);
     expect(throttled).toBe(1);
+  });
+
+  describe('delayed edges', () => {
+    beforeEach(() => void vi.useFakeTimers());
+    afterEach(() => void vi.useRealTimers());
+
+    async function subscribed(edge: 'trailing' | 'debounce', name = 'datazoom') {
+      const { page, natives } = fixture();
+      await page.openFacade('a');
+      const id = page.createChart('a', {} as HTMLElement, null, {})!;
+      const values: unknown[] = [];
+      const callback = { invokeMethodAsync: async (...args: any[]) => { values.push(args[3].value ?? args[3].offsetX); } };
+      page.subscribe('a', id, 'one', name, null, callback, 100, edge);
+      const emit = (value: number) => name.startsWith('zr:')
+        ? natives[0].zr.emit(name.slice(3), { offsetX: value })
+        : natives[0].emit(name, { value });
+      return { page, id, values, emit };
+    }
+
+    it('TrailingThrottle_DeliversTheFirstEvent_AndTheLatestOfEachInterval', async () => {
+      // Arrange
+      const { values, emit } = await subscribed('trailing');
+
+      // Act
+      emit(1);
+      emit(2);
+      emit(3);
+      await vi.advanceTimersByTimeAsync(99);
+
+      // Assert
+      expect(values).toEqual([1]);
+
+      // Act
+      await vi.advanceTimersByTimeAsync(1);
+
+      // Assert
+      expect(values).toEqual([1, 3]);
+
+      // Act: within the interval that the trailing delivery started.
+      emit(4);
+      await vi.advanceTimersByTimeAsync(100);
+      await vi.advanceTimersByTimeAsync(500);
+      emit(5);
+      await vi.advanceTimersByTimeAsync(0);
+
+      // Assert
+      expect(values).toEqual([1, 3, 4, 5]);
+    });
+
+    it('Debounce_DeliversOnlyTheLastEventOfABurst', async () => {
+      // Arrange
+      const { values, emit } = await subscribed('debounce');
+
+      // Act
+      for (let i = 0; i < 5; i++) {
+        emit(i);
+        await vi.advanceTimersByTimeAsync(60);
+      }
+
+      // Assert
+      expect(values).toEqual([]);
+
+      // Act
+      await vi.advanceTimersByTimeAsync(40);
+
+      // Assert
+      expect(values).toEqual([4]);
+    });
+
+    it('ZrEvent_KeepsItsFieldsUntilTheDelayedDelivery', async () => {
+      // Arrange
+      const { values, emit } = await subscribed('debounce', 'zr:mousemove');
+
+      // Act
+      emit(7);
+      await vi.advanceTimersByTimeAsync(100);
+
+      // Assert
+      expect(values).toEqual([7]);
+    });
+
+    it.each(['unsubscribe', 'recreate', 'dispose'])('WaitingEvent_IsDroppedWith_%s', async end => {
+      // Arrange
+      const { page, id, values, emit } = await subscribed('debounce');
+      emit(1);
+
+      // Act
+      if (end === 'unsubscribe')
+        page.unsubscribe('a', id, 'one');
+      else if (end === 'recreate')
+        page.recreateChart('a', id, {}, null);
+      else
+        page.disposeChart('a', id);
+
+      await vi.advanceTimersByTimeAsync(1000);
+
+      // Assert
+      expect(values).toEqual([]);
+      expect(vi.getTimerCount()).toBe(0);
+    });
   });
 
   it('EventPayload_PreservesKnownAndUnknownFields_without_serializing_native_event', async () => {

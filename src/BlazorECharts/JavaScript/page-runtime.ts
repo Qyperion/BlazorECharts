@@ -12,7 +12,7 @@ import { GroupCoordinator } from './group-coordinator.ts';
 import { stableCapture, validateTimeout } from './exports.ts';
 import { waitForLifetime } from './async-lifetime.ts';
 import { invokeGlobal } from './global-methods.ts';
-import type { BrowserEventHandler, EventCallbacks } from './events.ts';
+import type { BrowserEventHandler, EventCallbacks, EventEdge } from './events.ts';
 import { ReferenceRegistry, type ReferenceLease } from './reference-registry.ts';
 import { extractSnapshot } from './option-snapshot.ts';
 import { ChartObservers, type ManagedChartCallbacks } from './chart-observers.ts';
@@ -285,8 +285,8 @@ export class PageRuntime {
     this.#chart(ownerId, chartId).setTheme(theme, generation, revision, sequence);
   }
 
-  subscribe(ownerId: string, chartId: string, id: string, name: string, query: unknown, callback: EventCallbacks, throttle = 0): void {
-    this.#chart(ownerId, chartId).events.subscribe(id, name, query, this.#managed(callback), throttle);
+  subscribe(ownerId: string, chartId: string, id: string, name: string, query: unknown, callback: EventCallbacks, throttle = 0, edge?: EventEdge): void {
+    this.#chart(ownerId, chartId).events.subscribe(id, name, query, this.#managed(callback), throttle, edge);
   }
 
   /** The handler is a function binding like those of an option: the same module policy and inline opt-in apply. */
@@ -297,7 +297,8 @@ export class PageRuntime {
     name: string,
     query: unknown,
     binding: JsBinding,
-    throttle = 0
+    throttle = 0,
+    edge?: EventEdge
   ): Promise<void> {
     const chart = this.#chart(ownerId, chartId);
     const hydrated = await hydrateBindings(
@@ -312,7 +313,7 @@ export class PageRuntime {
       },
       chart.hydrationSignal
     );
-    chart.events.subscribeBrowser(id, name, query, hydrated.value.handler as BrowserEventHandler, throttle);
+    chart.events.subscribeBrowser(id, name, query, hydrated.value.handler as BrowserEventHandler, throttle, edge);
   }
 
   unsubscribe(ownerId: string, chartId: string, id: string): void {

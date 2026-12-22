@@ -10,7 +10,7 @@
     {
       "path": "js/blazor-echarts.js",
       "bytes": 1051,
-      "sha256": "71d645cbf3acfc262600a34cd7030382578617e5c63949149ee29a6bc8ac9cbe"
+      "sha256": "8b943982b65b79c26f688df55882715485e21f38f087676ac1d6e00a8f49ce39"
     },
     {
       "path": "js/echarts-6.1.0.js",
@@ -19,8 +19,8 @@
     },
     {
       "path": "js/runtime-loader.js",
-      "bytes": 95268,
-      "sha256": "7b37265aae8dafcd5794795fe83a53b69e0048b5c1b6e1d244dcafef690c1e4b"
+      "bytes": 95738,
+      "sha256": "eb3296e2ea334df442b3d95fa58ca8dc0931e0fe3ca5ab7d95102e09456ecaaa"
     },
     {
       "path": "notices/echarts/LICENSE",

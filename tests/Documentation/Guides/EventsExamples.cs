@@ -19,6 +19,14 @@ internal static class EventsExamples
         // At most one delivery per 200 ms; intermediate events are dropped.
         await using var moves = await chart.SubscribeAsync(ChartEvents.MouseMove, e => Task.CompletedTask,
             EventQuery.Component("series").WithThrottle(TimeSpan.FromMilliseconds(200)));
+
+        // Follows a drag at the same rate and always delivers the final range.
+        await using var zoom = await chart.SubscribeAsync(ChartEvents.DataZoom, e => Task.CompletedTask,
+            EventQuery.Throttled(TimeSpan.FromMilliseconds(200), trailing: true));
+
+        // Only the final range, once the drag has rested for 300 ms.
+        await using var zoomed = await chart.SubscribeAsync(ChartEvents.DataZoom, e => Task.CompletedTask,
+            EventQuery.Debounced(TimeSpan.FromMilliseconds(300)));
         // endsnippet
     }
 

@@ -40,7 +40,7 @@ public sealed partial class EChartsRuntime
     internal ILoggerFactory? Loggers { get; init; }
 
     // The .NET interop protocol of runtime-loader.js (runtime-protocol.ts): openFacade receives it first and rejects another one.
-    internal const int RuntimeProtocol = 5;
+    internal const int RuntimeProtocol = 6;
 
     private ResourceAssetCollection? _assets;
 
@@ -395,8 +395,18 @@ public sealed partial class EChartsRuntime
                 name,
                 query,
                 JsonSerializer.SerializeToElement(handler, EChartsTransportJsonContext.Default.JsBinding),
-                subscription.ThrottleMilliseconds)
-            : _module!.InvokeVoidAsync("subscribe", _ownerId, id, subscription.Id, name, query, subscription.Reference, subscription.ThrottleMilliseconds);
+                subscription.Rate.Milliseconds,
+                subscription.Rate.Edge)
+            : _module!.InvokeVoidAsync(
+                "subscribe",
+                _ownerId,
+                id,
+                subscription.Id,
+                name,
+                query,
+                subscription.Reference,
+                subscription.Rate.Milliseconds,
+                subscription.Rate.Edge);
 
     async ValueTask IChartEventTransport.UnsubscribeAsync(string id, string subscription)
     {

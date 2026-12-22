@@ -2,7 +2,7 @@
 import { PageRuntime } from './page-runtime.ts';
 import type { JsBinding, PreparedOptionTransport } from './binding-contracts.ts';
 import type { ExtensionDescriptor } from './extension-registry.ts';
-import type { EventCallbacks } from './events.ts';
+import type { EventCallbacks, EventEdge } from './events.ts';
 import type { ManagedChartCallbacks } from './chart-observers.ts';
 import type { ChartObject, RuntimeConfiguration, ThemeValue } from './runtime-provider.ts';
 import { EChartsError } from './errors.ts';
@@ -107,8 +107,16 @@ export const recreateChart = (
 export const disposeChart = (ownerId: string, chartId: string) => page().bridged('disposeChart').disposeChart(ownerId, chartId);
 export const releaseFacade = (ownerId: string) => page().bridged('releaseFacade').releaseFacade(ownerId);
 
-export const subscribe = (ownerId: string, chartId: string, id: string, name: string, query: unknown, callback: EventCallbacks, throttle = 0) =>
-  page().bridged('subscribe').subscribe(ownerId, chartId, id, name, query, callback, throttle);
+export const subscribe = (
+  ownerId: string,
+  chartId: string,
+  id: string,
+  name: string,
+  query: unknown,
+  callback: EventCallbacks,
+  throttle = 0,
+  edge?: EventEdge
+) => page().bridged('subscribe').subscribe(ownerId, chartId, id, name, query, callback, throttle, edge);
 
 export const subscribeBrowser = (
   ownerId: string,
@@ -117,8 +125,9 @@ export const subscribeBrowser = (
   name: string,
   query: unknown,
   binding: JsBinding,
-  throttle = 0
-) => page().bridged('subscribeBrowser').subscribeBrowser(ownerId, chartId, id, name, query, binding, throttle);
+  throttle = 0,
+  edge?: EventEdge
+) => page().bridged('subscribeBrowser').subscribeBrowser(ownerId, chartId, id, name, query, binding, throttle, edge);
 
 export const unsubscribe = (ownerId: string, chartId: string, id: string) => page().bridged('unsubscribe').unsubscribe(ownerId, chartId, id);
 

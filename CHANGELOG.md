@@ -19,6 +19,14 @@ file at the release tag.
   documentation, for 6,700 members. Every browser callback signature describes its purpose, parameters
   and result, for example that the `extent` of a `Max` callback is `{ min, max }` of all the data on
   the axis and that the callback returns the bound. The members of the WordCloud models are described too.
+- Events can keep the last one of a burst: `EventQuery.WithThrottle(interval, trailing: true)` delivers
+  the latest event that an interval held back, and `EventQuery.WithDebounce(delay)` only the last event
+  after a pause. `EventQuery.Throttled(interval, trailing)` and `EventQuery.Debounced(delay)` do so without
+  a filter. `WithThrottle(interval)` keeps dropping what follows the first event.
+- `EChartInstance.SubscribeAsync` takes an `EventCallback<T>`: the component of the callback renders after
+  each event, without `InvokeAsync` and `StateHasChanged`.
+- The interop protocol of the browser scripts is 6: a page that kept the scripts of an earlier
+  version reports `RuntimeVersionMismatch` and asks for a reload.
 - Trees may be deep: options are written up to 512 JSON levels, 250 levels of `children`, instead of
   30 levels of `children`, and `GetOptionAsync` reads as many; it failed beyond about 13.
 - Large charts take less work: `DefaultOptions` merge three times faster into 100,000 data items, a data

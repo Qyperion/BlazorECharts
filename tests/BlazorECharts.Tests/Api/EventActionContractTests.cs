@@ -6,6 +6,7 @@ using BlazorECharts.Serialization;
 using BlazorECharts.Serialization.Generated;
 using BlazorECharts.Values;
 using BlazorECharts.Values.Signatures;
+using Microsoft.AspNetCore.Components;
 using Xunit;
 
 namespace BlazorECharts.Tests.Api;
@@ -1762,7 +1763,7 @@ public sealed class EventActionContractTests
         Assert.Equal(
             """{"seriesIndex":1,"seriesId":"s1","seriesName":"Sales","dataIndex":2,"name":"Mon","dataType":"node","element":"label"}""",
             transport.Queries[0].GetRawText());
-        Assert.Equal(5, subscription.ThrottleMilliseconds);
+        Assert.Equal(5, subscription.Rate.Milliseconds);
         Assert.Equal("""{"graphicName":"marker"}""", EventQuery.Select("graphic", name: "marker").Json.GetRawText());
         Assert.Equal("""{"dataIndex":0,"dataType":"edge"}""", EventQuery.Select(dataIndex: 0, dataType: "edge").Json.GetRawText());
         Assert.Throws<ArgumentException>(() => EventQuery.Select("series"));
@@ -1770,6 +1771,47 @@ public sealed class EventActionContractTests
         Assert.Throws<ArgumentException>(() => EventQuery.Select("data", index: 0));
         Assert.Throws<ArgumentException>(() => EventQuery.Select(" ", index: 0));
         Assert.Throws<ArgumentException>(() => EventQuery.Select());
+    }
+
+    [Fact]
+    public void EventQuery_HasOneRate_AndTheLastOneCounts()
+    {
+        // Arrange
+        var query = EventQuery.Component("series");
+        var interval = TimeSpan.FromMilliseconds(20.5);
+
+        // Act & Assert
+        Assert.Equal((21, "leading"), Rate(query.WithThrottle(interval)));
+        Assert.Equal((21, "trailing"), Rate(query.WithThrottle(interval, trailing: true)));
+        Assert.Equal((21, "debounce"), Rate(query.WithThrottle(TimeSpan.FromSeconds(1)).WithDebounce(interval)));
+        Assert.Equal((21, "trailing"), Rate(EventQuery.Throttled(interval, trailing: true)));
+        Assert.Equal((21, "debounce"), Rate(EventQuery.Debounced(interval)));
+        Assert.Equal((0, "leading"), Rate(query));
+        Assert.Equal("\"series\"", query.WithDebounce(interval).Json.GetRawText());
+        Assert.Equal(JsonValueKind.Null, EventQuery.Debounced(interval).Json.ValueKind);
+        Assert.Throws<ArgumentOutOfRangeException>("delay", () => EventQuery.Debounced(TimeSpan.FromMilliseconds(-1)));
+        Assert.Throws<ArgumentOutOfRangeException>("interval", () => EventQuery.Throttled(TimeSpan.MaxValue));
+
+        static (int, string) Rate(EventQuery query) => (query.Rate.Milliseconds, query.Rate.Edge);
+    }
+
+    [Fact]
+    public async Task EventCallback_IsAHandler()
+    {
+        // Arrange
+        var transport = new Transport();
+        await using var chart = new EChartInstance("chart", transport, GeneratedOptionMetadata.CreateContext());
+        var names = new List<string?>();
+        var callback = EventCallback.Factory.Create<ClickEvent>(this, e => names.Add(e.Name));
+
+        // Act
+        await using var subscription = await chart.SubscribeAsync(ChartEvents.Click, callback);
+        using var payload = JsonDocument.Parse("""{"name":"A"}""");
+        using var references = JsonDocument.Parse("[]");
+        await subscription.Reference.Value.Deliver(subscription.Id, 0, payload.RootElement, references.RootElement);
+
+        // Assert
+        Assert.Equal(["A"], names);
     }
 
     [Fact]
@@ -1787,7 +1829,7 @@ public sealed class EventActionContractTests
 
         // Assert
         Assert.Equal(["timelineplaychanged"], transport.Names);
-        Assert.Equal(50, subscription.ThrottleMilliseconds);
+        Assert.Equal(50, subscription.Rate.Milliseconds);
         Assert.Equal(
             ("js/handlers.js", "restart", "runtime:chart-event-handler"),
             (subscription.BrowserHandler!.ModuleUrl, subscription.BrowserHandler.ExportName, subscription.BrowserHandler.Signature));
@@ -1812,7 +1854,7 @@ public sealed class EventActionContractTests
         // Assert
         Assert.Equal(["zr:click", "zr:mousemove"], transport.Names);
         Assert.Equal(JsonValueKind.Null, transport.Queries[1].ValueKind);
-        Assert.Equal(50, move.ThrottleMilliseconds);
+        Assert.Equal(50, move.Rate.Milliseconds);
         Assert.Equal(
             ["zr:click", "zr:dblclick", "zr:mousedown", "zr:mouseup", "zr:mousemove", "zr:mousewheel", "zr:contextmenu"],
             new[]
@@ -1832,7 +1874,7 @@ public sealed class EventActionContractTests
 
         // Assert
         Assert.Equal("query", error.ParamName);
-        Assert.StartsWith("ZRender events take no query; use EventQuery.Throttled for a throttle.", error.Message);
+        Assert.StartsWith("ZRender events take no query; use EventQuery.Throttled or EventQuery.Debounced for the rate.", error.Message);
         Assert.Equal(2, transport.Names.Count);
     }
 

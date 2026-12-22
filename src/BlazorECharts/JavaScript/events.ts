@@ -16,13 +16,21 @@ interface Eventful {
 /** A handler that stays in the browser: it receives the native event and the native chart, and .NET is not called. */
 export type BrowserEventHandler = (event: unknown, chart: ChartObject) => unknown;
 
+/**
+ * How a subscription thins out its events: `leading` drops what follows within the interval, `trailing` delivers the latest of it at the
+ * end of the interval, `debounce` delivers the last event once none followed for the interval.
+ */
+export type EventEdge = 'leading' | 'trailing' | 'debounce';
+
 interface Subscription {
   name: string;
   query: unknown;
   callback?: EventCallbacks;
   handler?: BrowserEventHandler;
   throttle: number;
+  edge: EventEdge;
   last: number;
+  timer?: ReturnType<typeof setTimeout>;
   listener?: (payload?: unknown) => void;
   target?: Eventful;
 }
@@ -108,12 +116,12 @@ export class ChartEvents {
     return this.#references.acquire(handle);
   }
 
-  subscribe(id: string, name: string, query: unknown, callback: EventCallbacks, throttle = 0): void {
-    this.#register(id, { name, query, callback, throttle, last: -Infinity });
+  subscribe(id: string, name: string, query: unknown, callback: EventCallbacks, throttle = 0, edge: EventEdge = 'leading'): void {
+    this.#register(id, { name, query, callback, throttle, edge, last: -Infinity });
   }
 
-  subscribeBrowser(id: string, name: string, query: unknown, handler: BrowserEventHandler, throttle = 0): void {
-    this.#register(id, { name, query, handler, throttle, last: -Infinity });
+  subscribeBrowser(id: string, name: string, query: unknown, handler: BrowserEventHandler, throttle = 0, edge: EventEdge = 'leading'): void {
+    this.#register(id, { name, query, handler, throttle, edge, last: -Infinity });
   }
 
   #register(id: string, entry: Subscription): void {
@@ -151,17 +159,9 @@ export class ChartEvents {
     const epoch = this.#epoch;
     const callback = entry.callback;
     const handler = entry.handler;
-    entry.listener = handler ? payload => {
-      if (!this.#active || epoch !== this.#epoch || this.#subscriptions.get(id) !== entry)
-        return;
-
-      const now = performance.now();
-      if (entry.throttle && now - entry.last < entry.throttle)
-        return;
-
-      entry.last = now;
-
-      // The handler runs inside the native dispatch, as a listener of chart.on does; its failure must not break that dispatch.
+    const deliver = handler ? (payload: unknown) => {
+      // Without a delayed edge the handler runs inside the native dispatch, as a listener of chart.on does; its failure must not break
+      // that dispatch.
       try {
         const result = handler(payload, this.native);
         if (result instanceof Promise)
@@ -169,10 +169,7 @@ export class ChartEvents {
       } catch (error) {
         this.#error(id, entry.name, error);
       }
-    } : payload => {
-      if (!this.#active || epoch !== this.#epoch || this.#subscriptions.get(id) !== entry)
-        return;
-
+    } : (payload: unknown) => {
       // During a Server outage a delivery could never complete: send nothing and report the outage once.
       if (this.server && !connectionState().connected) {
         this.#abandon();
@@ -181,11 +178,6 @@ export class ChartEvents {
       }
 
       this.#reportedDisconnected = false;
-      const now = performance.now();
-      if (entry.throttle && now - entry.last < entry.throttle)
-        return;
-
-      entry.last = now;
 
       // Defer .NET invocation outside native dispatchAction and the managed command slot.
       const leases: ReferenceLease[] = [];
@@ -246,7 +238,7 @@ export class ChartEvents {
       };
       let json: unknown;
       try {
-        json = zr ? pointer(payload) : encode(payload ?? {}, []);
+        json = zr ? payload : encode(payload ?? {}, []);
       } catch (error) {
         release();
         this.#error(id, entry.name, error);
@@ -286,6 +278,14 @@ export class ChartEvents {
           release();
         });
     };
+    const limited = this.#limited(entry, deliver);
+    entry.listener = payload => {
+      if (!this.#active || epoch !== this.#epoch || this.#subscriptions.get(id) !== entry)
+        return;
+
+      // A browser handler gets the native event; ZRender's reaches .NET as plain fields, read before a delay.
+      limited(zr && !handler ? pointer(payload) : payload);
+    };
     entry.target = target;
     if (zr)
       target.on(entry.name.slice(zrPrefix.length), entry.listener);
@@ -295,7 +295,44 @@ export class ChartEvents {
       target.on(entry.name, entry.query, entry.listener);
   }
 
+  /** Applies the rate of the subscription. An event that waits for its delivery is dropped with the listener. */
+  #limited(entry: Subscription, deliver: (payload: unknown) => void): (payload: unknown) => void {
+    if (!entry.throttle)
+      return deliver;
+
+    const now = (payload: unknown) => {
+      entry.timer = undefined;
+      entry.last = performance.now();
+      deliver(payload);
+    };
+    let latest: unknown;
+    const later = (delay: number) => entry.timer = setTimeout(() => {
+      const payload = latest;
+      latest = undefined;
+      now(payload);
+    }, delay);
+    return payload => {
+      if (entry.edge === 'debounce') {
+        latest = payload;
+        clearTimeout(entry.timer);
+        later(entry.throttle);
+        return;
+      }
+
+      const wait = entry.throttle - (performance.now() - entry.last);
+      if (wait <= 0 && entry.timer === undefined)
+        now(payload);
+      else if (entry.edge === 'trailing') {
+        latest = payload;
+        if (entry.timer === undefined)
+          later(wait);
+      }
+    };
+  }
+
   #unbind(entry: Subscription): void {
+    clearTimeout(entry.timer);
+    entry.timer = undefined;
     if (entry.listener)
       entry.target?.off?.(entry.name.startsWith(zrPrefix) ? entry.name.slice(zrPrefix.length) : entry.name, entry.listener);
   }

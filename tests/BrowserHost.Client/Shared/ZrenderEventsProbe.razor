@@ -9,6 +9,8 @@
 <h1>ZRender pointer events</h1>
 <p data-testid="ready">@_ready</p>
 <p data-testid="status">@_status</p>
+<p>Throttled: <span data-testid="trailing-count">@_trailing.Count</span> events, last at <span data-testid="trailing-last">@_trailing.LastOrDefault()</span></p>
+<p>Debounced: <span data-testid="debounced-count">@_debounced.Count</span> events, last at <span data-testid="debounced-last">@_debounced.LastOrDefault()</span></p>
 <button @onclick="ArmBrush">Arm brush</button>
 <button @onclick="ToggleRenderer">Toggle renderer</button>
 <button @onclick="Unsubscribe">Unsubscribe</button>
@@ -33,6 +35,8 @@
 
     private readonly List<string> _events = [];
     private readonly List<ChartSubscription> _subscriptions = [];
+    private readonly List<double> _trailing = [];
+    private readonly List<double> _debounced = [];
     private EChart? _chart;
     private ChartSubscription? _zrClick;
     private ChartInitOptions _init = new() { Renderer = "canvas" };
@@ -48,6 +52,14 @@
         _subscriptions.Add(await chart.SubscribeAsync(ZrEvents.MouseDown, e => Record($"zr-mousedown button={e.Button}")));
         _zrClick = await chart.SubscribeAsync(ZrEvents.Click, OnZrClick);
         _subscriptions.Add(_zrClick);
+        _subscriptions.Add(await chart.SubscribeAsync(
+            ZrEvents.MouseMove,
+            EventCallback.Factory.Create<ZrEvent>(this, e => _trailing.Add(e.OffsetX)),
+            EventQuery.Throttled(TimeSpan.FromMilliseconds(400), trailing: true)));
+        _subscriptions.Add(await chart.SubscribeAsync(
+            ZrEvents.MouseMove,
+            EventCallback.Factory.Create<ZrEvent>(this, e => _debounced.Add(e.OffsetX)),
+            EventQuery.Debounced(TimeSpan.FromMilliseconds(400))));
         _ready = "ready";
     }
 

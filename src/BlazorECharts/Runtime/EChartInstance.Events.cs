@@ -3,6 +3,7 @@ using BlazorECharts.Events;
 using BlazorECharts.Serialization;
 using BlazorECharts.Values;
 using BlazorECharts.Values.Signatures;
+using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -27,7 +28,7 @@ public partial class EChartInstance
         ArgumentNullException.ThrowIfNull(descriptor);
         ArgumentNullException.ThrowIfNull(handler);
         if (descriptor.Name.StartsWith(ZrEvents.Prefix, StringComparison.Ordinal) && query is { Json.ValueKind: not JsonValueKind.Null })
-            throw new ArgumentException("ZRender events take no query; use EventQuery.Throttled for a throttle.", nameof(query));
+            throw new ArgumentException("ZRender events take no query; use EventQuery.Throttled or EventQuery.Debounced for the rate.", nameof(query));
 
         EnsureActive();
         cancellationToken.ThrowIfCancellationRequested();
@@ -58,10 +59,20 @@ public partial class EChartInstance
             transport,
             descriptor.Name,
             query,
-            epoch => subscription = new(handler, Wrap, ReleaseSubscriptionAsync, epoch) { ThrottleMilliseconds = query?.ThrottleMilliseconds ?? 0 },
+            epoch => subscription = new(handler, Wrap, ReleaseSubscriptionAsync, epoch) { Rate = query?.Rate ?? default },
             cancellationToken).ConfigureAwait(false);
         return subscription!;
     }
+
+    /// <summary>Subscribes a component's callback: the component renders after each event, as after a UI event.</summary>
+    /// <remarks>Create the callback with <c>EventCallback.Factory.Create&lt;TEvent&gt;(this, Handler)</c>, or pass on an
+    /// <c>EventCallback</c> parameter of the component. It needs no <c>InvokeAsync</c> or <c>StateHasChanged</c>.</remarks>
+    public ValueTask<ChartSubscription<TEvent>> SubscribeAsync<TEvent>(
+        ChartEvent<TEvent> descriptor,
+        EventCallback<TEvent> handler,
+        EventQuery? query = null,
+        CancellationToken cancellationToken = default) =>
+        SubscribeAsync(descriptor, value => handler.InvokeAsync(value), query, cancellationToken);
 
     /// <summary>Subscribes a browser function to an event. It runs in the browser with the native event and the
     /// native chart, and no call reaches .NET: use it where a round trip is too slow or the handler needs the chart at
@@ -78,7 +89,7 @@ public partial class EChartInstance
         ArgumentNullException.ThrowIfNull(descriptor);
         ArgumentNullException.ThrowIfNull(handler);
         if (descriptor.Name.StartsWith(ZrEvents.Prefix, StringComparison.Ordinal) && query is { Json.ValueKind: not JsonValueKind.Null })
-            throw new ArgumentException("ZRender events take no query; use EventQuery.Throttled for a throttle.", nameof(query));
+            throw new ArgumentException("ZRender events take no query; use EventQuery.Throttled or EventQuery.Debounced for the rate.", nameof(query));
 
         if (handler.Kind == JsBindingKind.Inline && !_serialization.AllowInlineJavaScript)
             throw new InvalidOperationException("An inline event handler requires AllowInlineJavaScript=true. Use JsFunction.Module for the default module policy.");
@@ -96,7 +107,7 @@ public partial class EChartInstance
             query,
             epoch => subscription = new BrowserChartSubscription(ReleaseSubscriptionAsync, epoch)
             {
-                ThrottleMilliseconds = query?.ThrottleMilliseconds ?? 0,
+                Rate = query?.Rate ?? default,
                 BrowserHandler = binding,
             },
             cancellationToken).ConfigureAwait(false);

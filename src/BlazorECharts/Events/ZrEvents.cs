@@ -2,7 +2,8 @@ namespace BlazorECharts.Events;
 
 /// <summary>Pointer events of the ZRender surface of a chart, for <c>EChartInstance.SubscribeAsync</c>.</summary>
 /// <remarks>A subscription listens on <c>chart.getZr()</c> and moves to the new ZRender when the chart is recreated. It
-/// takes no query; <see cref="EventQuery.Throttled"/> sets a throttle, which <see cref="MouseMove"/> usually needs.</remarks>
+/// takes no query; <see cref="EventQuery.Throttled(TimeSpan)"/> sets a throttle, which <see cref="MouseMove"/> usually
+/// needs.</remarks>
 public static class ZrEvents
 {
     internal const string Prefix = "zr:";
