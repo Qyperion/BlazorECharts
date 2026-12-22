@@ -43,10 +43,11 @@ also pass options that are built in markup and are a new object in every render.
 failure, input that fails in the same way is not reported again and logs at `Debug`.
 
 `Operation` names the failed step (`initialize`, `setOption`, `setTheme`, `recreate`, `resize`,
-`showLoading`, `hideLoading`, `setGroup`, `subscribe`, `dispose`), `ChartId` the chart when the component has one, and `Exception` the original exception.
-`DetailCode` is the [code](#error-codes) of the underlying failure, for example
-`RuntimeLoadFailed` under `ChartInitializationFailed`, or null when the exception has none. An explicitly
-awaited `InitializeAsync` or `UpdateAsync` also throws.
+`showLoading`, `hideLoading`, `setGroup`, `subscribe`, `dispose`), `ChartId` the chart when the
+component has one, and `Exception` the original exception. `DetailCode` is the [code](#error-codes)
+of the underlying failure, for example `RuntimeLoadFailed` under `ChartInitializationFailed`, or
+null when the exception has none. An explicitly awaited `InitializeAsync` or `UpdateAsync` also
+throws.
 
 Every notification is also logged by `ILogger<EChart>`: at `Error` when the component has no
 `OnError`, so a failure is never silent, and at `Debug` otherwise. Failures that the browser
