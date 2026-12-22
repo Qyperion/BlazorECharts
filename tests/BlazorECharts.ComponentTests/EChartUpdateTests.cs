@@ -64,9 +64,9 @@ public sealed class EChartUpdateTests : BunitContext
     {
         // Inline continuations make the allocation->input wait deterministic on the renderer dispatcher.
 
-        // Arrange
+        // Arrange: options with a function follow the allocation as a command of their own.
         _browser.Allocation = new();
-        var component = Render<EChart>(p => p.Add(x => x.Options, new ChartOptions()));
+        var component = Render<EChart>(p => p.Add(x => x.Options, BoundOptions.Create()));
         component.WaitForAssertion(() => Assert.Contains("createChart", _browser.Calls));
         var initialization = component.Instance.InitializeAsync().AsTask();
 
@@ -139,7 +139,7 @@ public sealed class EChartUpdateTests : BunitContext
         Assert.False(chart.Instance!.IsDisposed);
         Assert.Single(errors);
         Assert.Equal(1, _browser.Calls.Count(c => c == "disposeChart"));
-        Assert.Equal(1, _browser.Calls.Count(c => c == "releaseObservation"));
+        Assert.Equal(0, _browser.Calls.Count(c => c == "releaseObservation"));
     }
 
     [Fact]
@@ -283,6 +283,9 @@ public sealed class EChartUpdateTests : BunitContext
 
         public async ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken token, object?[]? args)
         {
+            if (identifier == "mountChart")
+                return (T)(object)await MountEmulation.RunAsync(this, args!);
+
             Calls.Add(identifier);
             if (identifier == "recreateChart" && Recreation is not null)
             {

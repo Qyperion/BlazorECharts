@@ -23,6 +23,10 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         internal readonly int Generation = generation;
         internal EChartInstance? Allocated;
         internal EChartInstance? Published;
+
+        // The first options are on their way to the browser. UpdateAsync calls made meanwhile follow them, before newer parameters.
+        internal bool OptionsSent;
+        internal Action<EChartInstance>? AfterOptions;
         internal string? Observation;
         internal DotNetObjectReference<ChartLifecycle>? Callback;
         internal Task? Cleanup;
@@ -361,18 +365,25 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             owner.Observation = Guid.NewGuid().ToString("N");
             owner.Callback = DotNetObjectReference.Create(_lifecycle);
             owner.AcceptedAutoResize = AutoResize;
-            if (await Runtime.ObserveChartAsync(owner.Observation, _element, AutoResize, generation, owner.Callback))
-                await _lifecycle.ContainerReady(generation);
-
-            EChartInstance? instance;
-            while (true)
+            usesInput = true;
+            AcceptCreation(owner);
+            var option = HasInput ? PrepareInput() : null;
+            owner.OptionsSent = option is not null;
+            var (instance, applied) = await Runtime.MountInstanceAsync(
+                new(owner.Observation, AutoResize, generation),
+                _element,
+                owner.Callback,
+                InitOptions,
+                Theme,
+                option,
+                UpdateOptions,
+                cancellationToken);
+            owner.OptionsSent = applied;
+            while (instance is null)
             {
                 await _lifecycle.Size.WaitAsync(cancellationToken);
                 await WaitForParametersAsync(() => CanCreate, cancellationToken);
-                usesInput = true;
-                AcceptInput(owner);
-                owner.AcceptedTheme = Theme;
-                owner.AcceptedInit = PrepareInit().GetRawText();
+                AcceptCreation(owner);
                 instance = await Runtime.TryCreateObservedInstanceAsync(_element, InitOptions, Theme, owner.Observation, cancellationToken);
                 if (instance is not null)
                     break;
@@ -393,10 +404,19 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             }
 
             // Initial application bypasses the public readiness wait and uses the same command transport.
-            AcceptInput(owner);
-            var initial = instance.SetInitialOptionAsync(Options, RawOptions, Defaults, UpdateOptions, cancellationToken);
+            ValueTask initial;
+            if (applied)
+                initial = instance.AcceptInitialOptionAsync();
+            else
+            {
+                AcceptInput(owner);
+                initial = instance.SetInitialOptionAsync(PrepareInput(), UpdateOptions, cancellationToken);
+            }
 
             // Publish only after reserving the first queue slot. Public commands must never block the initial apply on Ready.
+            if (applied)
+                owner.AfterOptions?.Invoke(instance);
+
             owner.Published = instance;
             await initial;
             cancellationToken.ThrowIfCancellationRequested();
@@ -446,6 +466,13 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             await InvokeAsync(StateHasChanged);
             await OnReady.InvokeAsync(owner.Published);
         }
+    }
+
+    private void AcceptCreation(Resources owner)
+    {
+        AcceptInput(owner);
+        owner.AcceptedTheme = Theme;
+        owner.AcceptedInit = PrepareInit().GetRawText();
     }
 
     private void AcceptInput(Resources owner)
@@ -916,17 +943,34 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         if (!HasInput)
             throw new InvalidOperationException("UpdateAsync requires Options or RawOptions.");
 
-        // Before allocation the initial apply consumes the latest configuration once.
-        if (Instance is null)
-        {
-            await InitializeAsync(cancellationToken);
-            return;
-        }
-
+        // Before allocation the initial apply consumes the latest configuration once, unless it has already left.
         // Capture before the first asynchronous queue wait. All mutating paths use the same instance queue.
+        Task? update = null;
         try
         {
-            await Instance!.SetInputOptionAsync(Options, RawOptions, Defaults, UpdateOptions, cancellationToken);
+            if (Instance is not null)
+                update = Instance.SetInputOptionAsync(PrepareInput(), UpdateOptions, cancellationToken).AsTask();
+            else if (_resources is { OptionsSent: true } owner)
+            {
+                var (option, settings) = (PrepareInput(), UpdateOptions);
+                owner.AfterOptions += instance => update = instance.SetInputOptionAsync(option, settings, cancellationToken).AsTask();
+            }
+        }
+        catch (Exception exception)
+        {
+            await ReportUpdateAsync(exception);
+            throw;
+        }
+
+        if (Instance is null)
+            await InitializeAsync(cancellationToken);
+
+        if (update is null)
+            return;
+
+        try
+        {
+            await update;
         }
         catch (OperationCanceledException)
         {
@@ -934,10 +978,15 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         }
         catch (Exception exception)
         {
-            await NotifyErrorAsync(new("ChartUpdateFailed", exception.Message, exception) { Operation = "setOption" });
+            await ReportUpdateAsync(exception);
             throw;
         }
     }
+
+    private Task ReportUpdateAsync(Exception exception) =>
+        NotifyErrorAsync(new("ChartUpdateFailed", exception.Message, exception) { Operation = "setOption" });
+
+    private PreparedOption PrepareInput() => EChartInstance.PrepareInput(Options, RawOptions, Defaults, Runtime.Serialization);
 
     /// <summary>Cancels pending work and releases only this component's handles. Repeated calls share one completion.</summary>
     public ValueTask DisposeAsync()
@@ -989,17 +1038,22 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
     {
         try
         {
+            // The browser releases the observation of a chart together with it.
+            var observed = owner.Observation is not null;
             try
             {
                 if (owner.Allocated is not null)
+                {
                     await owner.Allocated.DisposeAsync();
+                    observed = false;
+                }
             }
             finally
             {
                 try
                 {
-                    if (owner.Observation is not null)
-                        await Runtime.ReleaseObservationAsync(owner.Observation);
+                    if (observed)
+                        await Runtime.ReleaseObservationAsync(owner.Observation!);
                 }
                 finally
                 {

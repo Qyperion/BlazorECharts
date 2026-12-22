@@ -27,29 +27,31 @@ public sealed partial class EChartInstance : IAsyncDisposable
     }
 
     // The input of an EChart component: its typed or raw options over the defaults of the component or of its runtime.
-    private PreparedOption PrepareInput(ChartOptions? typed, JsonElement? raw, ChartOptions? defaults)
+    internal static PreparedOption PrepareInput(ChartOptions? typed, JsonElement? raw, ChartOptions? defaults, EChartsSerializationContext context)
     {
-        var options = typed is not null ? OptionSerializer.Serialize(typed, _serialization) : OptionSerializer.Serialize(raw!.Value, _serialization);
-        return defaults is null ? options : OptionDefaults.Apply(options, OptionSerializer.Serialize(defaults, _serialization));
+        var options = typed is not null ? OptionSerializer.Serialize(typed, context) : OptionSerializer.Serialize(raw!.Value, context);
+        return defaults is null ? options : OptionDefaults.Apply(options, OptionSerializer.Serialize(defaults, context));
     }
 
-    internal ValueTask SetInitialOptionAsync(
-        ChartOptions? typed,
-        JsonElement? raw,
-        ChartOptions? defaults,
-        SetOptionOptions update,
-        CancellationToken cancellationToken) =>
-        ApplyAsync(PrepareInput(typed, raw, defaults), update, cancellationToken, initial: true);
+    private PreparedOption PrepareInput(ChartOptions? typed, JsonElement? raw, ChartOptions? defaults) =>
+        PrepareInput(typed, raw, defaults, _serialization);
 
-    internal ValueTask SetInputOptionAsync(
-        ChartOptions? typed,
-        JsonElement? raw,
-        ChartOptions? defaults,
-        SetOptionOptions update,
-        CancellationToken cancellationToken)
+    internal static JsonElement PrepareUpdate(SetOptionOptions? update, EChartsSerializationContext context)
+    {
+        var prepared = OptionSerializer.Serialize(update ?? new SetOptionOptions(), context);
+        return prepared.Bindings.Count == 0 ? prepared.Json : throw new NotSupportedException("Update options cannot contain bindings.");
+    }
+
+    internal ValueTask SetInitialOptionAsync(PreparedOption option, SetOptionOptions update, CancellationToken cancellationToken) =>
+        ApplyAsync(option, update, cancellationToken, initial: true);
+
+    // The browser applied the first options while it created the chart, as the first command of this queue.
+    internal ValueTask AcceptInitialOptionAsync() => _commands.Enqueue((_, _) => ValueTask.CompletedTask);
+
+    internal ValueTask SetInputOptionAsync(PreparedOption option, SetOptionOptions update, CancellationToken cancellationToken)
     {
         EnsureActive();
-        return ApplyAsync(PrepareInput(typed, raw, defaults), update, cancellationToken);
+        return ApplyAsync(option, update, cancellationToken);
     }
 
     /// <summary>Creates a handle using the lifecycle owner's command transport and serializer registrations.</summary>
@@ -131,10 +133,7 @@ public sealed partial class EChartInstance : IAsyncDisposable
         SnapshotRetentions? retentions = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        var preparedUpdate = OptionSerializer.Serialize(update ?? new SetOptionOptions(), _serialization);
-        if (preparedUpdate.Bindings.Count != 0)
-            throw new NotSupportedException("Update options cannot contain bindings.");
-
+        var preparedUpdate = PrepareUpdate(update, _serialization);
         return _commands.Enqueue(async (revision, token) =>
         {
             if (retentions is not null && !retentions.Begin())
@@ -150,9 +149,9 @@ public sealed partial class EChartInstance : IAsyncDisposable
 
                 // Once dispatched, keep the slot until transport completion, even when the caller cancels.
                 if (_transport is IChartRevisionTransport stamped)
-                    await stamped.SetOptionAsync(Id, option, preparedUpdate.Json, revision, CancellationToken.None).ConfigureAwait(false);
+                    await stamped.SetOptionAsync(Id, option, preparedUpdate, revision, CancellationToken.None).ConfigureAwait(false);
                 else
-                    await _transport.SetOptionAsync(Id, option, preparedUpdate.Json, CancellationToken.None).ConfigureAwait(false);
+                    await _transport.SetOptionAsync(Id, option, preparedUpdate, CancellationToken.None).ConfigureAwait(false);
             }
             finally
             {
@@ -248,7 +247,18 @@ public sealed partial class EChartInstance : IAsyncDisposable
                 s.Deactivate();
         }
 
+        // The browser drops the listeners with the chart, so the subscriptions release only what .NET holds, and only afterwards:
+        // an event that is already on its way still finds its callback.
         var failures = new List<Exception>();
+        try
+        {
+            await _transport.DisposeAsync(Id).ConfigureAwait(false);
+        }
+        catch (Exception error)
+        {
+            failures.Add(error);
+        }
+
         foreach (var s in subscriptions)
             try
             {
@@ -258,15 +268,6 @@ public sealed partial class EChartInstance : IAsyncDisposable
             {
                 failures.Add(error);
             }
-
-        try
-        {
-            await _transport.DisposeAsync(Id).ConfigureAwait(false);
-        }
-        catch (Exception error)
-        {
-            failures.Add(error);
-        }
 
         _exportReference?.Dispose();
         if (failures.Count != 0)

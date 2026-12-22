@@ -187,7 +187,7 @@ public partial class EChartInstance
     {
         try
         {
-            if (_transport is IChartEventTransport transport)
+            if (!IsDisposed && _transport is IChartEventTransport transport)
                 await transport.UnsubscribeAsync(Id, subscription.Id).ConfigureAwait(false);
         }
         finally

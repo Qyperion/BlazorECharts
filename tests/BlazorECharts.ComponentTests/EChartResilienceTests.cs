@@ -428,7 +428,7 @@ public sealed class EChartResilienceTests : BunitContext
         _browser.FailApplication = true;
         var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _browser.InitialApplication = gate;
-        var component = Render<EChart>(p => p.Add(x => x.Options, new ChartOptions()).Add(x => x.OnError, _ => { }));
+        var component = Render<EChart>(p => p.Add(x => x.Options, BoundOptions.Create()).Add(x => x.OnError, _ => { }));
         component.WaitForAssertion(() => Assert.NotNull(component.Instance.Instance));
         var queued = component.Instance.Instance!.SetOptionAsync(Titled(1)).AsTask();
 
@@ -737,6 +737,9 @@ public sealed class EChartResilienceTests : BunitContext
 
         public async ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken token, object?[]? args)
         {
+            if (identifier == "mountChart")
+                return (T)(object)await MountEmulation.RunAsync(this, args!);
+
             Calls.Add(identifier);
             if (identifier is "import" or "openFacade" && Renderer is { } renderer && !renderer.CheckAccess())
                 Interlocked.Increment(ref OffDispatcherCalls);

@@ -276,6 +276,9 @@ public sealed class EChartParameterTests : BunitContext
 
         public async ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken token, object?[]? args)
         {
+            if (identifier == "mountChart")
+                return (T)(object)await MountEmulation.RunAsync(this, args!);
+
             Calls.Add(identifier);
 
             // A browser never answers within the render that called it.

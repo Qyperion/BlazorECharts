@@ -165,10 +165,55 @@ export class PageRuntime {
   }
 
   releaseObservation(ownerId: string, observationId: string): void {
-    const observations = this.#facades.get(ownerId)?.observations;
-    const observers = observations?.get(observationId);
-    observations?.delete(observationId);
+    const facade = this.#facades.get(ownerId);
+    const observers = facade?.observations.get(observationId);
+    facade?.observations.delete(observationId);
     observers?.dispose();
+
+    // .NET knows no chart when the reply of mountChart was lost.
+    for (const [id, chart] of facade?.charts ?? [])
+      if (chart.observationId === observationId)
+        this.disposeChart(ownerId, id);
+  }
+
+  /**
+   * Observes the container of a component and, when it has a size, creates its chart: one call where Interactive Server would make three
+   * round trips. The first options apply too, unless a map of theirs has to load: then they follow as a command of their own.
+   */
+  mountChart(
+    ownerId: string,
+    observation: { id: string; autoResize: boolean; generation: number; server: boolean },
+    element: HTMLElement,
+    callbacks: ManagedChartCallbacks,
+    theme: ThemeValue,
+    init: Record<string, unknown>,
+    exportReadiness: EventCallbacks,
+    option: Record<string, unknown> | null,
+    update: Record<string, unknown>
+  ): { chart: string | null; applied: boolean } {
+    const { id, autoResize, generation, server } = observation;
+    if (!this.observeChart(ownerId, id, element, autoResize, generation, callbacks, server))
+      return { chart: null, applied: false };
+
+    const chart = this.createChart(ownerId, element, theme, init, id, exportReadiness);
+    if (!chart || !option)
+      return { chart, applied: false };
+
+    const maps = this.declared.loadMaps(this.#runtime, option);
+    if (maps) {
+      // The command that follows waits for the same maps and reports their failure.
+      maps.catch(() => {});
+      return { chart, applied: false };
+    }
+
+    try {
+      void this.setOption(ownerId, chart, { json: option, bindings: [] }, update, generation, 1, 1);
+    } catch (error) {
+      this.disposeChart(ownerId, chart);
+      throw error;
+    }
+
+    return { chart, applied: true };
   }
 
   setAutoResize(ownerId: string, observationId: string, autoResize: boolean): void {

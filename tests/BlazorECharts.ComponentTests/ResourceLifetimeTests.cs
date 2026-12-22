@@ -47,8 +47,10 @@ public sealed class ResourceLifetimeTests : BunitContext
         // Assert
         Assert.Equal(100, _browser.Count("createChart"));
         Assert.Equal(100, _browser.Count("disposeChart"));
-        Assert.Equal(_browser.Count("observeChart"), _browser.Count("releaseObservation"));
-        Assert.Equal(_browser.Count("subscribe"), _browser.Count("unsubscribe"));
+
+        // The browser releases the observation and the listeners of a chart together with it.
+        Assert.Equal(0, _browser.Count("releaseObservation"));
+        Assert.Equal(50, _browser.Count("unsubscribe"));
         Assert.Equal(300, _browser.References.Count);
         Assert.All(_browser.References, reference => Assert.True(IsReleased(reference), reference.GetType().Name));
     }
@@ -120,8 +122,11 @@ public sealed class ResourceLifetimeTests : BunitContext
 
         public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => InvokeAsync<T>(identifier, default, args);
 
-        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancellationToken, object?[]? args)
+        public async ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancellationToken, object?[]? args)
         {
+            if (identifier == "mountChart")
+                return (T)(object)await MountEmulation.RunAsync(this, args!);
+
             lock (_calls)
             {
                 _calls.Add(identifier);
@@ -138,7 +143,7 @@ public sealed class ResourceLifetimeTests : BunitContext
                 "createChart" => $"chart:{Interlocked.Increment(ref _next)}",
                 _ => default(T),
             };
-            return ValueTask.FromResult((T)result!);
+            return (T)result!;
         }
 
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;

@@ -221,29 +221,82 @@ public sealed partial class EChartsRuntime
 
     internal ValueTask<bool> CheckChartSizeAsync(string observation) => _module!.InvokeAsync<bool>("checkChartSize", _ownerId, observation);
 
-    internal ValueTask<bool> ObserveChartAsync(
-        string id,
-        ElementReference element,
-        bool autoResize,
-        int generation,
-        DotNetObjectReference<ChartLifecycle> callback) =>
-        _module!.InvokeAsync<bool>("observeChart", _ownerId, id, element, autoResize, generation, callback, Server);
+    internal ValueTask ReleaseObservationAsync(string id) => ReleaseInBrowserAsync("releaseObservation", _ownerId, id);
 
-    internal async ValueTask ReleaseObservationAsync(string id)
+    // The browser observes the DOM and releases what is left there itself, so a lost circuit or a lost reply leaves nothing to do.
+    private async ValueTask ReleaseInBrowserAsync(string identifier, params object?[] args)
     {
         try
         {
             if (_module is not null)
-                await _module.InvokeVoidAsync("releaseObservation", _ownerId, id);
+                await _module.InvokeVoidAsync(identifier, args).ConfigureAwait(false);
         }
-        catch (JSDisconnectedException)
+        catch (Exception exception) when (exception is JSDisconnectedException or OperationCanceledException)
         {
-            // Browser MutationObserver owns DOM cleanup after circuit loss.
         }
     }
 
-    private async ValueTask<EChartInstance?> CreateCoreAsync(ElementReference element, ChartInitOptions? initOptions,
-        object? theme, string? observation, CancellationToken cancellationToken)
+    // Larger options follow as a command: a hidden container would receive them twice, and beside them a round trip is short.
+    private const int MountedOptionLimit = 64 * 1024;
+
+    /// <summary>Observes the container of a component and creates its chart in one call, with its first options when they are small and
+    /// have no bindings. No instance means that the container has no size yet.</summary>
+    internal async ValueTask<(EChartInstance? Instance, bool Applied)> MountInstanceAsync(
+        ChartMount mount,
+        ElementReference element,
+        DotNetObjectReference<ChartLifecycle> callback,
+        ChartInitOptions initOptions,
+        string? theme,
+        PreparedOption? option,
+        SetOptionOptions update,
+        CancellationToken cancellationToken)
+    {
+        var bytes = option is { Bindings.Count: 0 } && option.Utf8.Length <= MountedOptionLimit ? option.Utf8 : null;
+        var updateJson = EChartInstance.PrepareUpdate(update, Serialization);
+        var description = JsonSerializer.SerializeToElement(mount with { Server = Server }, RuntimeInteropJsonContext.Default.ChartMount);
+        var applied = false;
+        var instance = await AllocateAsync(
+            initOptions,
+            async (init, readiness) =>
+            {
+                ValueTask<JsonElement> pending;
+                lock (ByteArrayGates.GetValue(_js, _ => new object()))
+                    pending = _module!.InvokeAsync<JsonElement>(
+                        "mountChart",
+                        _ownerId,
+                        description,
+                        element,
+                        callback,
+                        theme,
+                        init,
+                        readiness,
+                        bytes,
+                        updateJson);
+
+                var reply = await WithReplyTimeoutAsync("mountChart", pending).ConfigureAwait(false);
+
+                // A fake IJSRuntime of a component test answers nothing: the component then waits, as for a hidden container.
+                if (reply.ValueKind != JsonValueKind.Object)
+                    return null;
+
+                applied = reply.GetProperty("applied").GetBoolean();
+                return reply.GetProperty("chart").GetString();
+            },
+            cancellationToken).ConfigureAwait(false);
+        return (instance, applied);
+    }
+
+    private ValueTask<EChartInstance?> CreateCoreAsync(ElementReference element, ChartInitOptions? initOptions,
+        object? theme, string? observation, CancellationToken cancellationToken) =>
+        AllocateAsync(
+            initOptions,
+            (init, readiness) => _module!.InvokeAsync<string?>("createChart", _ownerId, element, theme, init, observation, readiness),
+            cancellationToken);
+
+    private async ValueTask<EChartInstance?> AllocateAsync(
+        ChartInitOptions? initOptions,
+        Func<JsonElement, DotNetObjectReference<EChartInstance.ExportReadiness>, ValueTask<string?>> allocate,
+        CancellationToken cancellationToken)
     {
         await EnsureInitializedAsync(false, cancellationToken).ConfigureAwait(false);
         var prepared = OptionSerializer.Serialize(initOptions ?? new ChartInitOptions(), Serialization);
@@ -258,8 +311,7 @@ public sealed partial class EChartsRuntime
         try
         {
             // Do not cancel an allocation after dispatch: obtain its ID so cancellation can release it.
-            var id = await _module!.InvokeAsync<string?>("createChart", _ownerId, element, theme, prepared.Json, observation, readiness)
-                .ConfigureAwait(false);
+            var id = await allocate(prepared.Json, readiness).ConfigureAwait(false);
             if (id is null)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -408,17 +460,8 @@ public sealed partial class EChartsRuntime
                 subscription.Rate.Milliseconds,
                 subscription.Rate.Edge);
 
-    async ValueTask IChartEventTransport.UnsubscribeAsync(string id, string subscription)
-    {
-        try
-        {
-            if (_module is not null)
-                await _module.InvokeVoidAsync("unsubscribe", _ownerId, id, subscription).ConfigureAwait(false);
-        }
-        catch (JSDisconnectedException)
-        {
-        }
-    }
+    ValueTask IChartEventTransport.UnsubscribeAsync(string id, string subscription) =>
+        ReleaseInBrowserAsync("unsubscribe", _ownerId, id, subscription);
 
     ValueTask IChartEventTransport.DispatchActionAsync(string id, JsonElement payload, JsonElement settings, ChartRevision revision) =>
         _module!.InvokeVoidAsync("dispatchAction", _ownerId, id, payload, settings, revision.Generation, revision.Revision, revision.Sequence);
@@ -450,14 +493,7 @@ public sealed partial class EChartsRuntime
                 return;
         }
 
-        try
-        {
-            if (_module is not null)
-                await _module.InvokeVoidAsync("disposeChart", _ownerId, id).ConfigureAwait(false);
-        }
-        catch (JSDisconnectedException)
-        {
-        }
+        await ReleaseInBrowserAsync("disposeChart", _ownerId, id).ConfigureAwait(false);
     }
 
     /// <summary>Starts releasing this facade's handles without waiting, for code that disposes a service scope synchronously.
@@ -504,10 +540,10 @@ public sealed partial class EChartsRuntime
             lock (_gate)
                 instances = _instances.Values.ToArray();
 
-            foreach (var instance in instances)
+            foreach (var disposal in instances.Select(instance => instance.DisposeAsync().AsTask()).ToArray())
                 try
                 {
-                    await instance.DisposeAsync().ConfigureAwait(false);
+                    await disposal.ConfigureAwait(false);
                 }
                 catch (Exception error)
                 {
@@ -518,10 +554,7 @@ public sealed partial class EChartsRuntime
             {
                 try
                 {
-                    await _module.InvokeVoidAsync("releaseFacade", _ownerId).ConfigureAwait(false);
-                }
-                catch (JSDisconnectedException)
-                {
+                    await ReleaseInBrowserAsync("releaseFacade", _ownerId).ConfigureAwait(false);
                 }
                 catch (Exception error)
                 {

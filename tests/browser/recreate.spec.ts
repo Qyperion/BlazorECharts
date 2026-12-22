@@ -93,7 +93,14 @@ for (const mode of ['server', 'wasm'])
         body: code + `
       const apply = PageRuntime.prototype.setOption;
       const recreate = PageRuntime.prototype.recreateChart;
+      const mount = PageRuntime.prototype.mountChart;
       window.acceptedCommands = [];
+
+      // As options that are large or have functions do, the first ones follow the chart as a command of their own.
+      PageRuntime.prototype.mountChart = function(...args) {
+        args[7] = null;
+        return mount.apply(this, args);
+      };
       PageRuntime.prototype.setOption = function(...args) {
         window.acceptedCommands.push(['setOption', args[2].json]);
         if (window.acceptedCommands.length === 1) return new Promise(resolve => {
@@ -232,4 +239,43 @@ for (const mode of ['server', 'wasm'])
     await expect(page.getByTestId('error-count')).toHaveText('0');
     await expect(page.getByTestId('ready')).toHaveText('1');
     expect(errors).toEqual([]);
+  });
+
+for (const mode of ['server', 'wasm'])
+  test(`ParametersChangedDuringTheMount_ApplyAfterIt_${mode}`, async ({ page }) => {
+    // Arrange
+    await page.route('**/runtime-loader*.js*', async route => {
+      const response = await route.fetch();
+      const code = await response.text();
+      await route.fulfill({
+        response,
+        body: code + `
+      const mount = PageRuntime.prototype.mountChart;
+      PageRuntime.prototype.mountChart = function(...args) {
+        const reply = mount.apply(this, args);
+        return new Promise(resolve => {
+          window.releaseMount = () => resolve(reply);
+        });
+      };`,
+      });
+    });
+    await page.goto(`/harness/updates/${mode}`);
+    await expect.poll(() => page.evaluate(() => typeof (window as any).releaseMount)).toBe('function');
+
+    // Act
+    await page.getByRole('button', { name: 'Toggle renderer', exact: true }).click();
+    await page.getByRole('button', { name: 'New reference', exact: true }).click();
+    await expect(page.getByTestId('status')).toHaveText('new reference');
+
+    // Assert
+    expect((await state(page)).option.series[0].data).not.toEqual([1, 5, 2]);
+
+    // Act
+    await page.evaluate(() => (window as any).releaseMount());
+
+    // Assert
+    await expect(page.getByTestId('ready')).toHaveText('1');
+    await expect.poll(async () => (await state(page)).renderer).toBe('svg');
+    await expect.poll(async () => (await state(page)).option.series[0].data).toEqual([1, 5, 2]);
+    await expect(page.getByTestId('error-count')).toHaveText('0');
   });

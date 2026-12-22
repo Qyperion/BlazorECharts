@@ -1405,7 +1405,8 @@ public sealed class EventActionContractTests
 
         // Assert
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => subscribing);
-        Assert.Single(transport.Released);
+        Assert.True(transport.Disposed);
+        Assert.Empty(transport.Released);
     }
 
     [Fact]
@@ -1447,20 +1448,45 @@ public sealed class EventActionContractTests
     }
 
     [Fact]
-    public async Task Dispose_AttemptsAllListenersAndNativeCleanup_WhenOneUnsubscribeFails()
+    public async Task Dispose_ReleasesEveryCallbackAfterTheChart_WithoutUnsubscribing_EvenWhenItFails()
+    {
+        // Arrange
+        var transport = new Transport { DisposeBlock = new(TaskCreationOptions.RunContinuationsAsynchronously) };
+        var chart = new EChartInstance("chart", transport, GeneratedOptionMetadata.CreateContext());
+        var first = await chart.SubscribeAsync(ChartEvents.Click, _ => Task.CompletedTask);
+        var second = await chart.SubscribeAsync(ChartEvents.Click, _ => Task.CompletedTask);
+
+        // Act
+        var disposing = chart.DisposeAsync().AsTask();
+
+        // Assert: an event that is on its way still finds its callback.
+        Assert.NotNull(first.Reference.Value);
+        Assert.NotNull(second.Reference.Value);
+
+        // Act
+        transport.DisposeBlock.SetException(new InvalidOperationException("release failed"));
+        await Assert.ThrowsAsync<AggregateException>(() => disposing);
+
+        // Assert
+        Assert.Empty(transport.Released);
+        Assert.Throws<ObjectDisposedException>(() => first.Reference.Value);
+        Assert.Throws<ObjectDisposedException>(() => second.Reference.Value);
+    }
+
+    [Fact]
+    public async Task DisposedSubscription_UnsubscribesFromALiveChart_AndReportsAFailure()
     {
         // Arrange
         var transport = new Transport { FailUnsubscribe = true };
-        var chart = new EChartInstance("chart", transport, GeneratedOptionMetadata.CreateContext());
-        await chart.SubscribeAsync(ChartEvents.Click, _ => Task.CompletedTask);
-        await chart.SubscribeAsync(ChartEvents.Click, _ => Task.CompletedTask);
+        await using var chart = new EChartInstance("chart", transport, GeneratedOptionMetadata.CreateContext());
+        var subscription = await chart.SubscribeAsync(ChartEvents.Click, _ => Task.CompletedTask);
 
         // Act
-        await Assert.ThrowsAnyAsync<Exception>(() => chart.DisposeAsync().AsTask());
+        await Assert.ThrowsAsync<InvalidOperationException>(() => subscription.DisposeAsync().AsTask());
 
         // Assert
-        Assert.Equal(2, transport.Released.Count);
-        Assert.True(transport.Disposed);
+        Assert.Equal([subscription.Id], transport.Released);
+        Assert.Throws<ObjectDisposedException>(() => subscription.Reference.Value);
     }
 
     [Fact]
@@ -1930,6 +1956,7 @@ public sealed class EventActionContractTests
         internal bool FailUnsubscribe;
         internal bool Disposed;
         internal TaskCompletionSource? RegisterBlock;
+        internal TaskCompletionSource? DisposeBlock;
 
         public async ValueTask SetOptionAsync(string id, PreparedOption option, JsonElement update, CancellationToken token)
         {
@@ -1937,10 +1964,11 @@ public sealed class EventActionContractTests
             await Block.Task;
         }
 
-        public ValueTask DisposeAsync(string id)
+        public async ValueTask DisposeAsync(string id)
         {
             Disposed = true;
-            return ValueTask.CompletedTask;
+            if (DisposeBlock is not null)
+                await DisposeBlock.Task;
         }
 
         public ValueTask DispatchActionAsync(string id, JsonElement payload, JsonElement settings, ChartRevision revision)

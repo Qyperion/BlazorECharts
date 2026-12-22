@@ -411,8 +411,7 @@ public sealed class EChartLifecycleTests : BunitContext
 
         // Assert
         Assert.Null(component.Instance.Instance);
-        Assert.Equal("chart:1", Assert.Single(errors).ChartId);
-        Assert.Equal(1, _browser.Calls.Count(x => x == "disposeChart"));
+        Assert.Equal("ChartInitializationFailed", Assert.Single(errors).Code);
         Assert.Equal(1, _browser.Calls.Count(x => x == "releaseObservation"));
     }
 
@@ -433,7 +432,6 @@ public sealed class EChartLifecycleTests : BunitContext
         // Assert
         Assert.Equal(ChartState.Disposed, component.Instance.State);
         Assert.Equal(0, ready);
-        Assert.DoesNotContain("setOption", _browser.Calls);
         Assert.Equal(1, _browser.Calls.Count(x => x == "disposeChart"));
         Assert.Equal(1, _browser.Calls.Count(x => x == "releaseObservation"));
     }
@@ -443,7 +441,7 @@ public sealed class EChartLifecycleTests : BunitContext
     {
         // Arrange
         _browser.InitialApplication = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        var component = Render<EChart>(p => p.Add(x => x.Options, new ChartOptions()));
+        var component = Render<EChart>(p => p.Add(x => x.Options, BoundOptions.Create()));
         component.WaitForAssertion(() => Assert.NotNull(component.Instance.Instance));
         var instance = component.Instance.Instance!;
 
@@ -569,6 +567,9 @@ public sealed class EChartLifecycleTests : BunitContext
 
         public async ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancellationToken, object?[]? args)
         {
+            if (identifier == "mountChart")
+                return (T)(object)await MountEmulation.RunAsync(this, args!);
+
             Calls.Add(identifier);
             if (Disconnected)
                 throw new JSDisconnectedException("Circuit disconnected");

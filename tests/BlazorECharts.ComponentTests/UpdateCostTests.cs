@@ -139,8 +139,11 @@ public sealed class UpdateCostTests : BunitContext
 
         public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => InvokeAsync<T>(identifier, default, args);
 
-        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancellationToken, object?[]? args)
+        public async ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancellationToken, object?[]? args)
         {
+            if (identifier == "mountChart")
+                return (T)(object)await MountEmulation.RunAsync(this, args!);
+
             lock (Calls)
                 Calls.Add(identifier);
 
@@ -152,7 +155,7 @@ public sealed class UpdateCostTests : BunitContext
                 "createChart" => $"chart:{Interlocked.Increment(ref _next)}",
                 _ => default(T),
             };
-            return ValueTask.FromResult((T)result!);
+            return (T)result!;
         }
 
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;

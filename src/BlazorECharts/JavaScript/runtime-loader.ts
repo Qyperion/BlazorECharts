@@ -67,6 +67,31 @@ export const checkChartSize = (ownerId: string, observationId: string) => page()
 const utf8 = new TextDecoder();
 
 // .NET sends the options as UTF-8 bytes: one JSON.parse without Blazor's per-node reviver.
+const parseOption = (json: Uint8Array) => JSON.parse(utf8.decode(json)) as Record<string, unknown>;
+
+export const mountChart = (
+  ownerId: string,
+  observation: { id: string; autoResize: boolean; generation: number; server: boolean },
+  element: HTMLElement,
+  callbacks: ManagedChartCallbacks,
+  theme: ThemeValue,
+  init: Record<string, unknown>,
+  exportReadiness: EventCallbacks,
+  option: Uint8Array | null,
+  update: Record<string, unknown>
+) =>
+  page().bridged('mountChart').mountChart(
+    ownerId,
+    observation,
+    element,
+    callbacks,
+    theme,
+    init,
+    exportReadiness,
+    option && parseOption(option),
+    update
+  );
+
 export const setOption = (
   ownerId: string,
   chartId: string,
@@ -80,7 +105,7 @@ export const setOption = (
   page().bridged('setOption').setOption(
     ownerId,
     chartId,
-    { json: JSON.parse(utf8.decode(json)) as Record<string, unknown>, bindings: bindings ?? [] },
+    { json: parseOption(json), bindings: bindings ?? [] },
     update,
     generation,
     revision,

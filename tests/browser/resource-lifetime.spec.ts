@@ -108,8 +108,12 @@ for (const mode of ['server', 'wasm']) {
     const after = await statistics(page);
 
     // Assert
-    expect(after.toBrowser.createChart - before.toBrowser.createChart).toBe(100);
+    // One call starts a chart with its options and one ends it with its observation and listeners.
+    expect(after.toBrowser.mountChart - before.toBrowser.mountChart).toBe(100);
     expect(after.toBrowser.disposeChart - before.toBrowser.disposeChart).toBe(100);
+    for (const replaced of ['observeChart', 'createChart', 'releaseObservation'])
+      expect(after.toBrowser[replaced] ?? 0).toBe(before.toBrowser[replaced] ?? 0);
+
     await info.attach('churn-statistics', { body: JSON.stringify({ baseline, before, after }, null, 2), contentType: 'application/json' });
   });
 

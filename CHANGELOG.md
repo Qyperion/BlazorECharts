@@ -37,6 +37,12 @@ file at the release tag.
   each event, without `InvokeAsync` and `StateHasChanged`.
 - The interop protocol of the browser scripts is 6: a page that kept the scripts of an earlier
   version reports `RuntimeVersionMismatch` and asks for a reload.
+- A chart starts with one call to the browser instead of three, and ends with one instead of two and one more
+  per subscription, so on Interactive Server a dashboard waits for fewer round trips. Options over 64 KiB or with
+  callbacks still follow the chart in a call of their own. When the first options fail, `EChartsError.ChartId` is
+  null: the browser has already removed that chart.
+- A component or a subscription that is disposed while the circuit loses a reply no longer throws
+  `TaskCanceledException`.
 - Trees may be deep: options are written up to 512 JSON levels, 250 levels of `children`, instead of
   30 levels of `children`, and `GetOptionAsync` reads as many; it failed beyond about 13.
 - Large charts take less work: `DefaultOptions` merge three times faster into 100,000 data items, a data
