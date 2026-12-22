@@ -44,6 +44,14 @@ async function pixel(page: Page, seriesIndex: number, value: [number, number]) {
   }, { loader, seriesIndex, value });
 }
 
+// The SVG renderer repaints a hovered element in the next frame. Chrome raises no click when that falls between the press and the
+// release, so the highlight comes first, as it does for a person.
+async function click(page: Page, point: { x: number; y: number }) {
+  await page.mouse.move(point.x, point.y);
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await page.mouse.click(point.x, point.y);
+}
+
 test('PublishedOutputLoadsPackagedAssetsOffline', async ({ page, baseURL }) => {
   const network = await open(page);
   expect(network.requests).toContain(`${baseURL}${engine}`);
@@ -109,10 +117,10 @@ test('CustomJsonTypeInfoDataRenders', async ({ page }) => {
 test('PublishedEventPayloadDeserializes', async ({ page }) => {
   const network = await open(page);
   const bar = await pixel(page, 1, [1, 14]);
-  await page.mouse.click(bar.x, bar.y);
+  await click(page, bar);
   await expect(page.getByTestId('last-click')).toHaveText('bar|bar|B|1|18');
   const custom = await pixel(page, 2, [1, 9]);
-  await page.mouse.click(custom.x, custom.y);
+  await click(page, custom);
   // The event value is the consumer's own data object, as the chart received it.
   await expect(page.getByTestId('last-click')).toHaveText('scatter|custom|B|1|{"x":1,"y":9,"tag":"beta"}');
   await expect(page.getByTestId('clicks')).toHaveText('2');
@@ -130,7 +138,7 @@ test('PublishedEventPayloadDeserializes', async ({ page }) => {
   }, loader);
   // The hidden line series rescaled the axis: find the bar again, so the click reaches it.
   const moved = await pixel(page, 1, [1, 14]);
-  await page.mouse.click(moved.x, moved.y);
+  await click(page, moved);
   await expect.poll(() => page.evaluate(() => (window as any).nativeClicks)).toBe(1);
   // An ordered round trip: the next .NET event handler runs after any chart event the click had queued.
   await page.getByRole('button', { name: 'Toggle legend' }).click();
@@ -157,7 +165,7 @@ test('PublishedSnapshotUnionsDecodeAfterMouseInteraction', async ({ page }) => {
     const box = element.getBoundingClientRect();
     return { x: box.left + point!.x, y: box.top + point!.y };
   }, loader);
-  await page.mouse.click(item.x, item.y);
+  await click(page, item);
   await expect(page.getByTestId('legend')).toHaveText('legendselectchanged|line|bar=True,custom=True,line=False');
   await page.getByRole('button', { name: 'Read unions' }).click();
   await expect(page.getByTestId('status')).toHaveText('unions');
