@@ -26,6 +26,9 @@ file at the release tag.
 - `EChart.Loading` and `LoadingOptions` show the ECharts loading animation, also before the first options.
   A recreated chart shows the animation again.
 - `EChart.Group` connects the charts of a page that have the same group.
+- `AddECharts()` declares what an application uses on every page: `AddTheme` and `AddLocale` register before the
+  first chart, and `AddMap` and `AddSvgMap` name a file that the browser loads when options first use the map,
+  without sending it through .NET.
 - Events can keep the last one of a burst: `EventQuery.WithThrottle(interval, trailing: true)` delivers
   the latest event that an interval held back, and `EventQuery.WithDebounce(delay)` only the last event
   after a pause. `EventQuery.Throttled(interval, trailing)` and `EventQuery.Debounced(delay)` do so without

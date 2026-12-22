@@ -115,6 +115,28 @@ Standalone serialization of WordCloud options, outside a registered runtime, nee
 
 ## Themes and locales
 
+Declare what the whole application uses in `AddECharts`. The themes and locales are registered on
+every page before its first chart, so no component has to register them in time:
+
+<!-- snippet: Guides.Extensions.Declared -->
+```csharp
+builder.Services.AddECharts()
+    .AddTheme("dusk", new ChartOptions
+    {
+        BackgroundColor = "#1f2433",
+        Color = ["#f59f00", "#4dabf7", "#da77f2"],
+    })
+    .AddLocale("EN-SHORT", new ChartLocaleOption { Toolbox = new() { SaveAsImage = new() { Title = "Download" } } })
+    .AddMap("world", "maps/world.json")
+    .AddSvgMap("floor", "maps/floor.svg");
+```
+
+Select a theme with the chart's `Theme` parameter and a locale with `InitOptions.Locale`. For
+[maps](#maps), only the name and the URL are declared. A Blazor Web App with WebAssembly components
+declares them in the `Program.cs` of both projects.
+
+What is known only at run time is registered in code:
+
 <!-- snippet: Guides.Extensions.Themes -->
 ```csharp
 await runtime.RegisterThemeAsync("dusk", new ChartOptions
@@ -130,8 +152,7 @@ await runtime.RegisterLocaleAsync("EN-SHORT", new ChartLocaleOption
 });
 ```
 
-Register a theme or locale before a chart uses it, then set the chart's `Theme` parameter or
-`InitOptions.Locale`. A typed theme or locale writes only the assigned fields; ECharts supplies the
+Register it before a chart uses it. A typed theme or locale writes only the assigned fields; ECharts supplies the
 rest. Both registrations also accept JSON. A locale can also be passed directly as
 `InitOptions.Locale = new ChartLocaleOption { ... }`.
 
@@ -152,7 +173,15 @@ await runtime.RegisterLocaleAsync("DE", locale.RootElement);
 
 ## Maps
 
-`series-map` and `geo` draw registered maps:
+`series-map` and `geo` draw registered maps. `AddMap` and `AddSvgMap` [declare](#themes-and-locales)
+a map by its URL. The browser loads the file once, when the options of a chart first name the map,
+and applies those options after it. The file does not pass through .NET, so a large map costs an
+Interactive Server circuit nothing. The URL is relative to the application base URI, and a
+[Content Security Policy](security.md) must allow it in `connect-src`. A file that cannot be loaded
+fails the options with the code `MapLoadFailed`; the next options that use the map request it again.
+
+Register a map from code when .NET creates or stores it. It then replaces a declared map of the same
+name:
 
 <!-- snippet: Guides.Extensions.Maps -->
 ```csharp

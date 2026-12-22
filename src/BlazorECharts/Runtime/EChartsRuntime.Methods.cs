@@ -184,7 +184,12 @@ public partial class EChartsRuntime
     private JsonElement PrepareGlobalOption(OptionObject option)
     {
         ConfigureExtensions();
-        var prepared = OptionSerializer.Serialize(option, Serialization);
+        return PrepareGlobalOption(option, Serialization);
+    }
+
+    internal static JsonElement PrepareGlobalOption(OptionObject option, EChartsSerializationContext context)
+    {
+        var prepared = OptionSerializer.Serialize(option, context);
         if (prepared.Bindings.Count != 0)
             throw new NotSupportedException("Global bindings require the binding bridge.");
 

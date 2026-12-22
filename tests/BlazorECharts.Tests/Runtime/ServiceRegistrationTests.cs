@@ -1,3 +1,5 @@
+using System.Text.Json;
+using BlazorECharts.Options;
 using BlazorECharts.Runtime;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
@@ -85,6 +87,51 @@ public sealed class ServiceRegistrationTests
         Assert.Equal(1, js.FacadeReleases);
     }
 
+    [Fact]
+    public async Task DeclaredRegistrations_TravelWithTheFacade_AndTheLastOfANameCounts()
+    {
+        // Arrange
+        var js = new Browser();
+        var services = new ServiceCollection();
+        services.AddSingleton<IJSRuntime>(js);
+        services.AddSingleton<NavigationManager>(new TestNavigation());
+        using var locale = JsonDocument.Parse("""{"legend":{}}""");
+        var builder = services.AddECharts()
+            .AddTheme("dusk", locale.RootElement)
+            .AddTheme("dusk", new ChartOptions { BackgroundColor = "#111" })
+            .AddLocale("DE", locale.RootElement)
+            .AddSvgMap("office", "office.svg")
+            .AddMap("office", "maps/office.json", new Dictionary<string, GeoSpecialArea> { ["Roof"] = new(1, 2, 3, null) });
+        using var provider = services.BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+
+        // Act
+        await scope.ServiceProvider.GetRequiredService<EChartsRuntime>().InitializeAsync();
+
+        // Assert
+        Assert.Equal(
+            """
+            [{"kind":"theme","name":"dusk","value":{"backgroundColor":"#111"}},{"kind":"locale","name":"DE","value":{"legend":{}}},{"kind":"map","name":"office","value":"maps/office.json","specialAreas":{"Roof":{"left":1,"top":2,"width":3}}}]
+            """,
+            js.Registrations?.GetRawText());
+        Assert.Throws<InvalidOperationException>(() => builder.AddMap("late", "late.json"));
+    }
+
+    [Fact]
+    public void DeclaredRegistrations_RejectInvalidArguments()
+    {
+        // Arrange
+        var builder = new ServiceCollection().AddECharts();
+        using var text = JsonDocument.Parse("\"dark\"");
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>("theme", () => builder.AddTheme("dusk", text.RootElement));
+        Assert.Throws<ArgumentException>("locale", () => builder.AddLocale("DE", text.RootElement));
+        Assert.Throws<ArgumentException>("name", () => builder.AddMap(" ", "office.json"));
+        Assert.Throws<ArgumentException>("url", () => builder.AddSvgMap("office", " "));
+        Assert.Throws<ArgumentNullException>("theme", () => builder.AddTheme("dusk", (ChartOptions)null!));
+    }
+
     private sealed class TestNavigation : NavigationManager
     {
         public TestNavigation() => Initialize("https://example.test/", "https://example.test/");
@@ -93,6 +140,7 @@ public sealed class ServiceRegistrationTests
     private sealed class Browser : IJSRuntime, IJSObjectReference
     {
         public int FacadeReleases;
+        public JsonElement? Registrations;
 
         public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) => InvokeAsync<TValue>(identifier, default, args);
 
@@ -100,6 +148,9 @@ public sealed class ServiceRegistrationTests
         {
             if (identifier == "releaseFacade")
                 Interlocked.Increment(ref FacadeReleases);
+
+            if (identifier == "openFacade")
+                Registrations = (JsonElement?)args![7];
 
             object? result = identifier switch { "import" => this, "openFacade" => "page", _ => null };
             return ValueTask.FromResult((TValue)result!);

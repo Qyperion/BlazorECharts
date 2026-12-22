@@ -6,6 +6,7 @@ import { NativeRegistrations } from './native-registrations.ts';
 import { GraphicMutations, type GraphicMutationState } from './graphic-mutations.ts';
 import type { JsBinding, PreparedOptionTransport, ReferenceHandle } from './binding-contracts.ts';
 import { EChartsError } from './errors.ts';
+import { DeclaredRegistrations, type DeclaredRegistration } from './declared-registrations.ts';
 import { ExtensionRegistry, type ExtensionDescriptor } from './extension-registry.ts';
 import { ChartInstance } from './chart-instance.ts';
 import { GroupCoordinator } from './group-coordinator.ts';
@@ -48,6 +49,7 @@ export class PageRuntime {
   readonly id = Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
 
   readonly extensions: ExtensionRegistry;
+  readonly declared: DeclaredRegistrations;
   readonly groups = new GroupCoordinator();
   readonly #facades = new Map<string, Facade>();
   #configuration?: NormalizedConfiguration;
@@ -69,6 +71,7 @@ export class PageRuntime {
 
   constructor(importer: ModuleImporter, readonly baseURI: string, readonly localModuleUrl: string) {
     this.importer = retryingModuleImporter(importer, baseURI);
+    this.declared = new DeclaredRegistrations(baseURI);
     this.extensions = new ExtensionRegistry(() => this.#promise!, this.importer, baseURI);
   }
 
@@ -101,7 +104,8 @@ export class PageRuntime {
     descriptors: readonly ExtensionDescriptor[] = [],
     retry = false,
     server = false,
-    resultLimit: number | null = null
+    resultLimit: number | null = null,
+    registrations: readonly DeclaredRegistration[] | null = null
   ): Promise<string> {
     if (!ownerId?.trim())
       throw new EChartsError('FacadeIdentityInvalid', 'A facade owner ID is required.');
@@ -119,6 +123,9 @@ export class PageRuntime {
     await this.extensions.registerAll(descriptors, retry);
     if (!facade.active)
       throw new EChartsError('FacadeDisposed', 'The facade was disposed during initialization.');
+
+    if (registrations)
+      this.declared.apply(this.#runtime, registrations);
 
     facade.ready = true;
     return this.id;
@@ -238,7 +245,8 @@ export class PageRuntime {
     const chart = this.#chart(ownerId, chartId);
     const policy = { runtimeId: this.id, allowInlineJavaScript: this.#configuration?.allowInlineJavaScript };
     validateBindings(prepared.json, prepared.bindings, policy);
-    if (!prepared.bindings.length) {
+    const maps = this.declared.loadMaps(this.#runtime, prepared.json);
+    if (!prepared.bindings.length && !maps) {
       chart.setOption(prepared.json, update, generation, revision, sequence);
       return;
     }
@@ -246,7 +254,8 @@ export class PageRuntime {
     const epoch = chart.commands.generation;
     const renderRevision = chart.commands.renderRevision;
     const releaseResource = chart.stability.resource();
-    return hydrateBindings(
+    const signal = chart.hydrationSignal;
+    const hydrate = () => hydrateBindings(
       prepared,
       policy,
       this.#references,
@@ -258,8 +267,9 @@ export class PageRuntime {
 
         chart.assertActive(epoch);
       },
-      chart.hydrationSignal
-    ).then(async hydrated => {
+      signal
+    );
+    return (maps ? waitForLifetime(maps, signal).then(hydrate) : hydrate()).then(async hydrated => {
       try {
         chart.setOption(hydrated.value, update, generation, revision, sequence, hydrated.leases);
       } catch (error) {
@@ -911,6 +921,9 @@ export class PageRuntime {
     // A released facade must not change the page's shared maps, themes or locales.
     this.#facade(ownerId);
     const value = invokeGlobal(this.#runtime!, method, args, numbers);
+    if (method === 'registerMap')
+      this.declared.registered(args[0] as string);
+
     return this.#result(ownerId, method, { json: value, bindings: [], leases: [] }).value;
   }
 

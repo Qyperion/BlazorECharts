@@ -5,7 +5,7 @@ using BrowserHost.Components;
 using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddECharts(options => options.MaximumServerResultSize = 4 * 1024 * 1024);
+builder.Services.AddECharts(options => options.MaximumServerResultSize = 4 * 1024 * 1024).AddHarnessRegistrations();
 builder.Services.AddRazorComponents()
     // WordCloud PNG/SVG exports travel back through JS interop and exceed the 32 KiB default.
     .AddInteractiveServerComponents().AddHubOptions(options => options.MaximumReceiveMessageSize = 4 * 1024 * 1024)

@@ -1,6 +1,71 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+const declared = (page: Page) => page.evaluate(async () => {
+  const ec = await import(new URL('_content/BlazorECharts/js/echarts-6.1.0.js', document.baseURI).href);
+  const native = ec.getInstanceByDom(document.querySelector('.declared-chart'));
+  const option = native?.getOption();
+  return {
+    background: option?.backgroundColor,
+    save: native?.getModel().getLocaleModel().get(['toolbox', 'saveAsImage', 'title']),
+    series: option?.series?.map((series: any) => series.type),
+    regions: ec.getMap('declared-district')?.geoJSON.features.length ?? 0,
+  };
+});
 
 for (const mode of ['server', 'wasm']) {
+  test(`DeclaredRegistrations_ServeTheFirstChart_AndMapsLoadWhenUsed ${mode}`, async ({ page }) => {
+    // Arrange
+    const requests: string[] = [];
+    page.on('request', request => {
+      if (request.url().includes('/harness/maps/'))
+        requests.push(new URL(request.url()).pathname);
+    });
+    await page.goto(`/harness/registrations/${mode}`);
+    await expect(page.getByTestId('interactive')).toHaveText('True');
+
+    // Act
+    await page.getByRole('button', { name: 'Bars', exact: true }).click();
+    await expect(page.getByTestId('ready-count')).toHaveText('1');
+
+    // Assert
+    expect(await declared(page)).toEqual({ background: '#102030', save: 'Declared save', series: ['bar'], regions: 0 });
+    expect(requests).toEqual([]);
+
+    // Act
+    await page.getByRole('button', { name: 'Maps', exact: true }).click();
+
+    // Assert
+    await expect.poll(async () => (await declared(page)).regions).toBe(2);
+    await expect.poll(async () => (await declared(page)).series).toEqual(['map']);
+    expect(requests.sort()).toEqual(['/harness/maps/district.json', '/harness/maps/plan.svg']);
+
+    // Act
+    await page.getByRole('button', { name: 'Other theme', exact: true }).click();
+
+    // Assert
+    await expect.poll(async () => (await declared(page)).background).toBe('#302010');
+    await expect(page.getByTestId('last-error')).toHaveText('');
+  });
+
+  test(`DeclaredMap_ThatIsMissing_FailsTheChartWithItsCode_AndOtherOptionsRecover ${mode}`, async ({ page }) => {
+    // Arrange
+    await page.goto(`/harness/registrations/${mode}`);
+    await expect(page.getByTestId('interactive')).toHaveText('True');
+
+    // Act
+    await page.getByRole('button', { name: 'Missing map', exact: true }).click();
+
+    // Assert
+    await expect(page.getByTestId('last-error')).toHaveText('ChartInitializationFailed MapLoadFailed');
+
+    // Act
+    await page.getByRole('button', { name: 'Maps', exact: true }).click();
+
+    // Assert
+    await expect(page.getByTestId('ready-count')).toHaveText('1');
+    expect((await declared(page)).regions).toBe(2);
+  });
+
   test(`GlobalHelpers_PreserveMetadataOptionalRestAndNumericPredicates ${mode}`, async ({ page }) => {
     // Arrange
     await page.goto(`/harness/globals/${mode}`);

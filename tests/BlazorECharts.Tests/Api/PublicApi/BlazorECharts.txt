@@ -14183,6 +14183,12 @@ public sealed class BlazorECharts.Runtime.EChartsBrowserResult : IAsyncDisposabl
   ValueTask DisposeAsync()
 public sealed class BlazorECharts.Runtime.EChartsBuilder
   EChartsBuilder AddExtension(IChartExtension extension)
+  EChartsBuilder AddLocale(string name, ChartLocaleOption locale)
+  EChartsBuilder AddLocale(string name, JsonElement locale)
+  EChartsBuilder AddMap(string name, string url, IReadOnlyDictionary<string, GeoSpecialArea>? specialAreas = null)
+  EChartsBuilder AddSvgMap(string name, string url)
+  EChartsBuilder AddTheme(string name, ChartOptions theme)
+  EChartsBuilder AddTheme(string name, JsonElement theme)
   EChartsRuntimeOptions Options { get; }
   IServiceCollection Services { get; }
 public sealed record class BlazorECharts.Runtime.EChartsError : IEquatable<EChartsError>

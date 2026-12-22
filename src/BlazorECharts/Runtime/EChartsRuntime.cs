@@ -202,7 +202,7 @@ public sealed partial class EChartsRuntime
 
         var json = JsonSerializer.SerializeToElement(configuration, RuntimeInteropJsonContext.Default.RuntimeConfiguration);
         RuntimeId = await _module.InvokeAsync<string>("openFacade", RuntimeProtocol, _ownerId, json, json.GetProperty("extensions"), retry, Server,
-            Server ? _options.MaximumServerResultSize : null).ConfigureAwait(false);
+            Server ? _options.MaximumServerResultSize : null, _options.DescribeRegistrations(_serialization)).ConfigureAwait(false);
         _serialization.SetReferenceRuntime(RuntimeId);
     }
 

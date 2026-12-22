@@ -1,4 +1,6 @@
+using System.Text.Json;
 using BlazorECharts.Options;
+using BlazorECharts.Serialization;
 
 namespace BlazorECharts.Runtime;
 
@@ -170,6 +172,38 @@ public sealed class EChartsRuntimeOptions
         }
     }
 
+    private readonly List<DeclaredRegistration> _registrations = [];
+    private JsonElement? _registrationsJson;
+
+    internal void Declare(DeclaredRegistration registration)
+    {
+        lock (_gate)
+        {
+            EnsureWritable();
+            _registrations.RemoveAll(other => other.Name == registration.Name && other.Target == registration.Target);
+            _registrations.Add(registration);
+        }
+    }
+
+    // Written once for all circuits: the options are frozen, and every runtime of them has the same serializer registrations.
+    internal JsonElement? DescribeRegistrations(EChartsSerializationContext context)
+    {
+        lock (_gate)
+        {
+            if (_registrations.Count == 0)
+                return null;
+
+            return _registrationsJson ??= MethodJson.Create(writer =>
+            {
+                writer.WriteStartArray();
+                foreach (var registration in _registrations)
+                    registration.Write(writer, context);
+
+                writer.WriteEndArray();
+            });
+        }
+    }
+
     private RuntimeConfiguration? _configuration;
 
     internal RuntimeConfiguration Freeze()
@@ -204,6 +238,32 @@ public sealed class EChartsRuntimeOptions
     {
         if (_frozen)
             throw new InvalidOperationException("Runtime configuration cannot change after first use.");
+    }
+}
+
+/// <summary>A theme, a locale or a map of <see cref="EChartsBuilder"/>; the value of a map is its URL.</summary>
+internal sealed record DeclaredRegistration(
+    string Kind,
+    string Name,
+    Func<EChartsSerializationContext, JsonElement> Value,
+    JsonElement? SpecialAreas)
+{
+    internal string Target => Kind == "svg" ? "map" : Kind;
+
+    internal void Write(Utf8JsonWriter writer, EChartsSerializationContext context)
+    {
+        writer.WriteStartObject();
+        writer.WriteString("kind", Kind);
+        writer.WriteString("name", Name);
+        writer.WritePropertyName("value");
+        Value(context).WriteTo(writer);
+        if (SpecialAreas is { } areas)
+        {
+            writer.WritePropertyName("specialAreas");
+            areas.WriteTo(writer);
+        }
+
+        writer.WriteEndObject();
     }
 }
 

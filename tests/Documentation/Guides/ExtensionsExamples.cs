@@ -61,6 +61,21 @@ internal static class ExtensionsExamples
         // endsnippet
     }
 
+    internal static void Declared(WebApplicationBuilder builder)
+    {
+        // snippet: Guides.Extensions.Declared
+        builder.Services.AddECharts()
+            .AddTheme("dusk", new ChartOptions
+            {
+                BackgroundColor = "#1f2433",
+                Color = ["#f59f00", "#4dabf7", "#da77f2"],
+            })
+            .AddLocale("EN-SHORT", new ChartLocaleOption { Toolbox = new() { SaveAsImage = new() { Title = "Download" } } })
+            .AddMap("world", "maps/world.json")
+            .AddSvgMap("floor", "maps/floor.svg");
+        // endsnippet
+    }
+
     internal static async Task Themes(EChartsRuntime runtime)
     {
         // snippet: Guides.Extensions.Themes

@@ -155,7 +155,7 @@ error event. `EChartsError.DetailCode` carries the code to `OnError`.
 
 | Area | Codes |
 |---|---|
-| Runtime and providers | `RuntimeConfigurationInvalid`, `RuntimeConfigurationConflict`, `RuntimeLoadFailed`, `RuntimeVersionMismatch`, `RuntimeCapabilityMissing`, `FacadeDisposed`, `FacadeIdentityInvalid` |
+| Runtime and providers | `RuntimeConfigurationInvalid`, `RuntimeConfigurationConflict`, `RuntimeLoadFailed`, `RuntimeVersionMismatch`, `RuntimeCapabilityMissing`, `MapLoadFailed`, `FacadeDisposed`, `FacadeIdentityInvalid` |
 | Charts | `ChartDisposed`, `ChartElementInUse`, `ChartElementRemoved`, `ChartContainerNotReady`, `ChartCapabilityMissing`, `ChartCommandStale`, `ChartObservationConflict`, `ChartResizeFailed` |
 | Methods and actions | `ActionInvalid`, `AppendDataUnsupported`, `CoordinateInvalid`, `MethodNotSupported`, `GlobalMethodNotSupported`, `InstanceMethodFailed` |
 | Events | `SubscriptionInvalid`, `SubscriptionConflict`, `EventHandlerFailed` |

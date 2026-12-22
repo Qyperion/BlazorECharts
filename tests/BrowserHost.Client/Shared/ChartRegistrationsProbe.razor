@@ -1,0 +1,48 @@
+@using BlazorECharts
+@using BlazorECharts.Options
+@using BlazorECharts.Runtime
+
+<h1>Declared registrations</h1>
+<p data-testid="interactive">@RendererInfo.IsInteractive</p>
+<p data-testid="ready-count">@_ready</p>
+<p data-testid="last-error">@_lastError</p>
+<button @onclick="() => _options = Bars">Bars</button>
+<button @onclick="() => _options = Maps">Maps</button>
+<button @onclick="() => _options = MissingMap()">Missing map</button>
+<button @onclick="UseOtherTheme">Other theme</button>
+
+@if (_options is not null)
+{
+    <EChart Class="declared-chart" Width="500" Height="260" Options="_options" Theme="@_theme" InitOptions="_init"
+            OnReady="() => _ready++" OnError="Failed" />
+}
+
+@code {
+    private static readonly ChartOptions Bars = new()
+    {
+        Animation = false,
+        Toolbox = new ToolboxComponentOption { Feature = new() { SaveAsImage = new() } },
+        XAxis = new XAxisCategoryOption { Data = ["A"] },
+        YAxis = new YAxisValueOption(),
+        Series = new BarSeriesOption { Data = [1] },
+    };
+
+    private static readonly ChartOptions Maps = new()
+    {
+        Animation = false,
+        Geo = new GeoOption { Map = "declared-plan", Left = 10, Width = 200 },
+        Series = new MapSeriesOption { Map = "declared-district", Left = 260, Width = 200, Data = [new MapDataItemOption { Name = "North", Value = 4 }] },
+    };
+
+    private readonly ChartInitOptions _init = new() { Locale = "DECLARED" };
+    private ChartOptions? _options;
+    private string _theme = "declared-dusk";
+    private int _ready;
+    private string? _lastError;
+
+    private static ChartOptions MissingMap() => new() { Series = new MapSeriesOption { Map = "declared-missing" } };
+
+    private void UseOtherTheme() => _theme = "declared-typed";
+
+    private void Failed(EChartsError error) => _lastError = $"{error.Code} {error.DetailCode}";
+}

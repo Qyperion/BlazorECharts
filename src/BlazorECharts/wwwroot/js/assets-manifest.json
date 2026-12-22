@@ -19,8 +19,8 @@
     },
     {
       "path": "js/runtime-loader.js",
-      "bytes": 95957,
-      "sha256": "0e5a59187aa432bce65ab5160aae66b8f15fec15295a02c9e81bf3826116d5b8"
+      "bytes": 98399,
+      "sha256": "ca3225afc9e33b4cf167bce85bddd4ec333488338600aa460fadd6432c8ad409"
     },
     {
       "path": "notices/echarts/LICENSE",

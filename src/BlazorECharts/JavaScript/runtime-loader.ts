@@ -1,6 +1,7 @@
 // The .NET interop module: internal, changes with the package. The stable browser API is blazor-echarts.ts.
 import { PageRuntime } from './page-runtime.ts';
 import type { JsBinding, PreparedOptionTransport } from './binding-contracts.ts';
+import type { DeclaredRegistration } from './declared-registrations.ts';
 import type { ExtensionDescriptor } from './extension-registry.ts';
 import type { EventCallbacks, EventEdge } from './events.ts';
 import type { ManagedChartCallbacks } from './chart-observers.ts';
@@ -28,12 +29,13 @@ export const openFacade = (
   extensions: readonly ExtensionDescriptor[],
   retry = false,
   server = false,
-  resultLimit: number | null = null
+  resultLimit: number | null = null,
+  registrations: readonly DeclaredRegistration[] | null = null
 ) =>
   protocol !== runtimeProtocol
     ? Promise.reject(new EChartsError('RuntimeVersionMismatch', `The page has BlazorECharts browser scripts of protocol ${runtimeProtocol}, `
       + `but the .NET package uses protocol ${typeof protocol === 'number' ? protocol : 'unknown'}: the page kept the scripts of another package version. Reload the page.`))
-    : page().bridged('openFacade').openFacade(ownerId, config, extensions, retry, server, resultLimit);
+    : page().bridged('openFacade').openFacade(ownerId, config, extensions, retry, server, resultLimit, registrations);
 
 export const createChart = (
   ownerId: string,
