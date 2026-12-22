@@ -58,7 +58,7 @@ try {
         @{ Name = 'core-only'; Project = 'CoreOnly/CoreOnly.csproj'; Assets = 'CoreOnly/obj/project.assets.json'; WordCloud = $false; Assembly = 'PackageConsumer.CoreOnly'; Framework = 'net11.0' },
         # The application references its own component library, which references only WordCloud on the lowest Components.Web patch.
         @{ Name = 'library'; Project = 'Library/App/App.csproj'; Assets = 'Library/Charts/obj/project.assets.json'; WordCloud = $true; Assembly = 'PackageConsumer.Library'; Framework = 'net10.0'
-            ComponentsWeb = '10.0.0' },
+            ComponentsWeb = '10.0.16' },
         # The Server and Wasm applications again, built for and running on the other framework of the packages.
         @{ Name = 'server-net10'; Project = 'Server/Server.csproj'; Assets = 'Server/obj/project.assets.json'; WordCloud = $true; Assembly = 'PackageConsumer.Server'; Framework = 'net10.0' },
         @{ Name = 'wasm-net10'; Project = 'Wasm/Host/Host.csproj'; Assets = 'Wasm/Client/obj/project.assets.json'; WordCloud = $true; Assembly = 'PackageConsumer.Wasm'; Framework = 'net10.0' }

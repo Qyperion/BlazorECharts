@@ -129,7 +129,7 @@ mixed chart, with a null and an object item, covers both branches of the loop.
 
 ### Third-party
 
-These come from ASP.NET Core 11.0.0 and appear in any trimmed Blazor WebAssembly
+These come from ASP.NET Core 11.0.1 and appear in any trimmed Blazor WebAssembly
 application that renders a `Router`:
 
 | Warning | Origin | Why it is safe here |

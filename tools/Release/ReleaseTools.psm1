@@ -16,9 +16,9 @@ $script:UnprefixedPackageIds = @('BlazorECharts', 'BlazorECharts.WordCloud')
 $script:ProjectUrl = 'https://github.com/Qyperion/BlazorECharts'
 # SPDX expression of everything a package distributes: the MIT library and the bundled third-party JavaScript.
 $script:PackageLicenses = @{ Core = 'MIT AND Apache-2.0 AND BSD-3-Clause AND 0BSD'; WordCloud = 'MIT AND ISC' }
-# The target frameworks of the packages, oldest first, each with the lowest patch of Microsoft.AspNetCore.Components.Web:
+# The target frameworks of the packages, oldest first, each with the lowest patch of Microsoft.AspNetCore.Components.Web that the core accepts:
 # a higher bound forces NU1605/NU1109 on applications pinned to an older patch.
-$script:Frameworks = [ordered]@{ 'net10.0' = '10.0.0'; 'net11.0' = '11.0.0' }
+$script:Frameworks = [ordered]@{ 'net10.0' = '10.0.16'; 'net11.0' = '11.0.1' }
 
 function Get-PackageId([ValidateSet('Core', 'WordCloud')][string]$Kind) { $script:PackageIds[$Kind] }
 

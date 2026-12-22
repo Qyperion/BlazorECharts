@@ -4,6 +4,13 @@ Changes of the `Qyperion.BlazorECharts` and `Qyperion.BlazorECharts.WordCloud` p
 are released together with the same version; the release notes of each package link to this
 file at the release tag.
 
+## Unreleased
+
+- The lowest version of `Microsoft.AspNetCore.Components.Web` is 10.0.16 for `net10.0` and 11.0.1 for
+  `net11.0`. The earlier patches bring `Microsoft.Extensions.Validation` with a known vulnerability,
+  [GHSA-rqwp-67g9-2w53](https://github.com/advisories/GHSA-rqwp-67g9-2w53). An application that pins
+  an older patch raises its own reference.
+
 ## 3.0.0
 
 - Breaking change: the axes of `parallelAxis` are `ParallelAxisValueOption`,

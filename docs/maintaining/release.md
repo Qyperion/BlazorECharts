@@ -191,7 +191,7 @@ another commit or version, a failed report and changed evidence must stop a publ
 `.github/workflows/verify.yml` runs the same tools on a GitHub-hosted Windows runner, for every pull
 request and every push to `main` (the status badge of the README): it installs
 the SDK of `global.json` and the .NET 10 SDK, whose runtime the `net10.0` package consumers run on,
-the `wasm-tools` workload from the pinned workload set (`--version 11.0.100`; `Test-VerifyWorkflow`
+the `wasm-tools` workload from the pinned workload set (`--version 11.0.101`; `Test-VerifyWorkflow`
 rejects a floating install) and the Playwright browsers, then runs `verify-local.ps1`. It uploads the reports, the logs, every
 file a stage records (test results, fixtures, browser results) and the verified packages, so a
 downloaded `verification` artifact can be rechecked with `Get-GateVerdict` of
@@ -308,9 +308,10 @@ Published metadata cannot be changed, so these rules are checked on every packag
   `js/echarts-<version>.js`. Only the test host serves the development build
   ([testing](testing.md#browser-test-harness)).
 - Each package holds an assembly and a dependency group per target framework. The core depends on
-  the lowest patch of `Microsoft.AspNetCore.Components.Web` of that framework, 10.0.0 for `net10.0`
-  and 11.0.0 for `net11.0`, so an application or library pinned to an older patch restores without
-  NU1605 or NU1109. The repository's tests and samples build against the central version.
+  one patch of `Microsoft.AspNetCore.Components.Web` of that framework, 10.0.16 for `net10.0` and
+  11.0.1 for `net11.0`, the first ones without a known vulnerability. A higher bound breaks more
+  applications: one pinned to an older patch gets NU1605 or NU1109 until it updates. The
+  repository's tests and samples build against the central version.
 - WordCloud depends on exactly the core package of the same version (`[<version>]`, set by a
   target after `_GetProjectReferenceVersions`): its installer runs only on that ECharts runtime.
   An application that references another core version directly gets NU1608. WordCloud contains
@@ -384,7 +385,7 @@ stop the upward search, and the projects use `PackageReference` with
 | `Server` | Interactive Server | core + WordCloud |
 | `Wasm` | Web App host + Interactive WebAssembly client (untrimmed) | core + WordCloud |
 | `CoreOnly` | Interactive Server | core |
-| `Library` | Interactive Server; the application references only its own Razor class library | WordCloud only, through the library, on `Microsoft.AspNetCore.Components.Web` 10.0.0; core transitively |
+| `Library` | Interactive Server; the application references only its own Razor class library | WordCloud only, through the library, on `Microsoft.AspNetCore.Components.Web` 10.0.16; core transitively |
 | `Standalone` | Standalone WebAssembly on a static file host, published trimmed and AOT by `test-aot.ps1` only | core + WordCloud |
 
 A consumer builds for the framework that `-p:ConsumerFramework` names, `net11.0` without it.
@@ -399,7 +400,7 @@ framework than the one it stands for. `test-aot.ps1` publishes `Standalone` for 
 private cache `<WorkPath>/nuget-packages`, from which their entries are removed first. It checks
 that the restored graph takes both packages from the feed (`project.assets.json` and the cached
 `.nupkg.metadata` hash) and holds no library under its unprefixed name, that the `Library` consumer restored
-`Microsoft.AspNetCore.Components.Web` 10.0.0 and that the published output carries the engine
+`Microsoft.AspNetCore.Components.Web` 10.0.16 and that the published output carries the engine
 with the locked hash, then starts the published applications in Production and runs
 `tests/PackageConsumer/packages.spec.ts`. Restoring Microsoft packages needs nuget.org;
 the browser checks block every request that leaves localhost.
@@ -527,8 +528,8 @@ pack or push. To preview the site locally, run `publish-demo.ps1` and serve
 
 ### Vulnerable dependencies
 
-The core depends on the lowest patch of `Microsoft.AspNetCore.Components.Web` of each target
-framework, 10.0.0 and 11.0.0. Restore runs NuGetAudit with warnings as errors, so an advisory for
+The core depends on one patch of `Microsoft.AspNetCore.Components.Web` of each target framework,
+10.0.16 and 11.0.1. Restore runs NuGetAudit with warnings as errors, so an advisory for
 one of them fails the build of the core. Then release a patch that raises that lower bound to the
 first fixed version (`VersionOverride` in `src/BlazorECharts/BlazorECharts.csproj` and
 `$script:Frameworks` in `ReleaseTools.psm1`), so that no consumer resolves a vulnerable version

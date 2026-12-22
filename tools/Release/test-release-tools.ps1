@@ -92,10 +92,10 @@ try {
 
     $newerPatch = Edit-NuspecCopy 'core-components-web-newer-patch' Core {
         param($metadata)
-        $metadata.SelectSingleNode("*[local-name()='dependencies']/*[local-name()='group'][@targetFramework='net10.0']/*[local-name()='dependency'][@id='Microsoft.AspNetCore.Components.Web']").SetAttribute('version', '10.0.13')
+        $metadata.SelectSingleNode("*[local-name()='dependencies']/*[local-name()='group'][@targetFramework='net10.0']/*[local-name()='dependency'][@id='Microsoft.AspNetCore.Components.Web']").SetAttribute('version', '10.0.17')
     }
     $results += Assert-Rejected 'CoreComponentsWebAboveMinimumFailsInspection' `
-        (Test-NuGetPackage -Path $newerPatch -Kind Core -SourceRoot $SourceRoot -Version $Version) 'must depend on Microsoft\.AspNetCore\.Components\.Web 10\.0\.0, found ''10\.0\.13'' \(net10\.0\)'
+        (Test-NuGetPackage -Path $newerPatch -Kind Core -SourceRoot $SourceRoot -Version $Version) 'must depend on Microsoft\.AspNetCore\.Components\.Web 10\.0\.16, found ''10\.0\.17'' \(net10\.0\)'
 
     # Every target framework has its own assembly, its own dependency group and its own lowest Components.Web patch.
     $missingAssembly = Edit-PackageCopy 'core-without-net11-assembly' { param($zip) $zip.GetEntry('lib/net11.0/BlazorECharts.dll').Delete() }
@@ -110,10 +110,10 @@ try {
         (Test-NuGetPackage -Path $missingGroup -Kind Core -SourceRoot $SourceRoot -Version $Version) '^Dependencies must have exactly the groups net10\.0, net11\.0, found ''net10\.0''\.'
     $olderPatch = Edit-NuspecCopy 'core-net11-on-net10-components-web' Core {
         param($metadata)
-        $metadata.SelectSingleNode("*[local-name()='dependencies']/*[local-name()='group'][@targetFramework='net11.0']/*[local-name()='dependency'][@id='Microsoft.AspNetCore.Components.Web']").SetAttribute('version', '10.0.0')
+        $metadata.SelectSingleNode("*[local-name()='dependencies']/*[local-name()='group'][@targetFramework='net11.0']/*[local-name()='dependency'][@id='Microsoft.AspNetCore.Components.Web']").SetAttribute('version', '10.0.16')
     }
     $results += Assert-Rejected 'CoreFrameworkGroupOnAnotherFrameworksPatchFailsInspection' `
-        (Test-NuGetPackage -Path $olderPatch -Kind Core -SourceRoot $SourceRoot -Version $Version) 'must depend on Microsoft\.AspNetCore\.Components\.Web 11\.0\.0, found ''10\.0\.0'' \(net11\.0\)'
+        (Test-NuGetPackage -Path $olderPatch -Kind Core -SourceRoot $SourceRoot -Version $Version) 'must depend on Microsoft\.AspNetCore\.Components\.Web 11\.0\.1, found ''10\.0\.16'' \(net11\.0\)'
 
     # A stray PackageReference, a changed exclude or a new metadata element would enter the immutable nuspec unreviewed.
     foreach ($kind in @('Core', 'WordCloud')) {

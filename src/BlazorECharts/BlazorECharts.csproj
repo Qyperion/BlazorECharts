@@ -22,9 +22,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The lowest patch of each framework keeps applications on older patches restorable; the tests and samples run on the central version. -->
-    <PackageReference Include="Microsoft.AspNetCore.Components.Web" VersionOverride="10.0.0" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.Web" VersionOverride="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <!-- The lowest patch an application may use: raised only to leave a vulnerable version (docs/maintaining/release.md). -->
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" VersionOverride="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" VersionOverride="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
   </ItemGroup>
 
   <ItemGroup>
