@@ -10,6 +10,15 @@ file at the release tag.
   `net11.0`. The earlier patches bring `Microsoft.Extensions.Validation` with a known vulnerability,
   [GHSA-rqwp-67g9-2w53](https://github.com/advisories/GHSA-rqwp-67g9-2w53). An application that pins
   an older patch raises its own reference.
+- `EChart` reports a failed update once. Until now options that could not be serialized, such as a
+  `NaN` in the data, were tried again on every render: with an `OnError` handler of the page, which
+  renders the page, the error repeated without end and blocked the circuit or the browser.
+- A chart that failed because of its own input starts again with new `Options`, `RawOptions`,
+  `DefaultOptions`, `InitOptions` or `Theme`; until now only `InitializeAsync` did that. Failures of
+  another kind, such as scripts that did not load, still wait for `InitializeAsync`.
+- `FailedContent` no longer renders once with the previous failure when a retry fails.
+- With `AutoResize`, the first animation of a chart plays to its end. The first report of the
+  container size resized the chart to the size it already had, which ended the animation at once.
 
 ## 3.0.0
 

@@ -1,0 +1,47 @@
+@using BlazorECharts
+@using BlazorECharts.Options
+@using BlazorECharts.Runtime
+@using BlazorECharts.Values
+
+<h1>Chart component probe</h1>
+<p data-testid="interactive">@RendererInfo.IsInteractive</p>
+<p data-testid="ready-count">@_ready</p>
+<p data-testid="error-count">@_errors</p>
+<p data-testid="last-error">@_lastError</p>
+<button @onclick="() => _mounted = true">Mount chart</button>
+<button @onclick="() => _mounted = false">Unmount chart</button>
+<button @onclick="() => _width = 450">Narrow container</button>
+<button @onclick="() => _options = Bars(4, 8, double.NaN)">Broken options</button>
+<button @onclick="() => _options = Bars(1, 5, 2)">Valid options</button>
+
+@if (_mounted)
+{
+    <div class="component-host" style="width:@(_width)px">
+        <EChart Class="component-chart" Height="300" Options="_options" OnReady="() => _ready++" OnError="Failed" />
+    </div>
+}
+
+@code {
+    private ChartOptions _options = Bars(4, 8, 3);
+    private bool _mounted;
+    private int _width = 600;
+    private int _ready;
+    private int _errors;
+    private string? _lastError;
+
+    // Long enough to be running when a test looks at it.
+    private static ChartOptions Bars(params double[] values) => new()
+    {
+        AnimationDuration = 20_000,
+        XAxis = new XAxisCategoryOption { Data = ["A", "B", "C"] },
+        YAxis = new YAxisValueOption(),
+        Series = new BarSeriesOption { Id = "a", Data = [.. values.Select(value => (BarSeriesOptionDataItem?)value)] },
+    };
+
+    // Shows the error, as an application does: the handler of an EventCallback renders this page again.
+    private void Failed(EChartsError error)
+    {
+        _errors++;
+        _lastError = $"{error.Code} {error.Operation}";
+    }
+}

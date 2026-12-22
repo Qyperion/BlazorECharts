@@ -38,11 +38,24 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         internal string? AcceptedTheme;
         internal string? AcceptedInit;
         internal bool AcceptedAutoResize;
+
+        // The failures that OnError was handling when it rendered the input of this generation.
+        internal EChartsError[] Handling = [];
     }
+
+    // The input that a generation failed with; other input starts the next generation.
+    private sealed record FailedInput(ChartOptions? Typed, JsonElement? Raw, ChartOptions? Defaults, string? Init, string? Theme);
 
     private Resources? _resources;
     private Task? _retirement;
     private EChartsError? _failure;
+    private FailedInput? _failedInput;
+    private bool _recovers;
+
+    // OnError calls in progress. Input that a handler renders fails without a second report of the same failure:
+    // the handler renders the page again, and options built in markup are a new object in every render.
+    private readonly List<EChartsError> _handling = [];
+    private EChartsError[] _recoveryHandling = [];
     private Task? _initialization;
     private Task? _disposal;
     private Task? _allocation;
@@ -135,7 +148,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
 
     // Disposal and State must work even when the renderer rejected the parameters before OnInitialized.
     /// <summary>Creates the component; the renderer supplies its parameters.</summary>
-    public EChart() => _lifecycle = new((error, level) => NotifyErrorAsync(error, level), () => DisposeAsync().AsTask());
+    public EChart() => _lifecycle = new((error, level) => NotifyErrorAsync(error, level, []), () => DisposeAsync().AsTask());
 
     // Written in C# rather than Razor: Razor-generated code names the absolute source path, which the PDB embeds.
     /// <inheritdoc />
@@ -174,6 +187,32 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
 
         if (Instance is not null && State is ChartState.Initializing or ChartState.Ready)
             AcceptParameters();
+
+        if (State == ChartState.Failed && HasInput && _failedInput is { } failed && !IsCurrentInput(failed))
+        {
+            _recovers = true;
+            _recoveryHandling = [.. _handling];
+        }
+    }
+
+    private bool IsCurrentInput(FailedInput input) =>
+        ReferenceEquals(input.Typed, Options)
+        && Nullable.Equals(input.Raw, RawOptions)
+        && ReferenceEquals(input.Defaults, Defaults)
+        && input.Theme == Theme
+        && input.Init == InitText();
+
+    // Null for init options that cannot be serialized.
+    private string? InitText()
+    {
+        try
+        {
+            return PrepareInit().GetRawText();
+        }
+        catch (Exception exception) when (exception is OptionSerializationException or NotSupportedException)
+        {
+            return null;
+        }
     }
 
     private static string? CssLength(string parameter, string? value)
@@ -212,7 +251,9 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         _rendered = RendererInfo.IsInteractive;
-        if (_rendered && State == ChartState.NotInitialized && HasInput)
+        var recovers = _recovers && State == ChartState.Failed;
+        _recovers = false;
+        if (_rendered && HasInput && (State == ChartState.NotInitialized || recovers))
         {
             var attemptGeneration = Generation + 1;
             try
@@ -251,7 +292,9 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             var generation = _lifecycle.Begin();
             var allocation = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             _allocation = allocation.Task;
-            _resources = new(generation);
+            _resources = new(generation) { Handling = _recoveryHandling };
+            _recoveryHandling = [];
+            _failedInput = null;
             _initialization = InitializeCoreAsync(_resources, _lifecycle.Token, allocation);
         }
 
@@ -267,6 +310,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
     private async Task InitializeCoreAsync(Resources owner, CancellationToken cancellationToken, TaskCompletionSource allocation)
     {
         var generation = owner.Generation;
+        var usesInput = false;
         try
         {
             await InvokeAsync(StateHasChanged);
@@ -285,8 +329,10 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             {
                 await _lifecycle.Size.WaitAsync(cancellationToken);
                 await WaitForInputAsync(cancellationToken);
-                owner.AcceptedInit = PrepareInit().GetRawText();
+                usesInput = true;
+                AcceptInput(owner);
                 owner.AcceptedTheme = Theme;
+                owner.AcceptedInit = PrepareInit().GetRawText();
                 instance = await Runtime.TryCreateObservedInstanceAsync(_element, InitOptions, Theme, owner.Observation, cancellationToken);
                 if (instance is not null)
                     break;
@@ -303,9 +349,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             await WaitForInputAsync(cancellationToken);
 
             // Initial application bypasses the public readiness wait and uses the same command transport.
-            owner.AcceptedTyped = Options;
-            owner.AcceptedRaw = RawOptions;
-            owner.AcceptedDefaults = Defaults;
+            AcceptInput(owner);
             var initial = instance.SetInitialOptionAsync(Options, RawOptions, Defaults, UpdateOptions, cancellationToken);
 
             // Publish only after reserving the first queue slot. Public commands must never block the initial apply on Ready.
@@ -335,14 +379,17 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             if (!_lifecycle.IsCurrent(generation))
                 throw;
 
-            _lifecycle.Fail(generation, exception);
+            var error = new EChartsError(
+                exception is JSDisconnectedException ? "CircuitDisconnected" : "ChartInitializationFailed",
+                exception.Message,
+                exception)
+            {
+                Operation = "initialize",
+                ChartId = affectedChart,
+            };
+            Fail(owner, exception, error, usesInput);
             await InvokeAsync(StateHasChanged);
-            await NotifyErrorAsync(
-                new(exception is JSDisconnectedException ? "CircuitDisconnected" : "ChartInitializationFailed", exception.Message, exception)
-                {
-                    Operation = "initialize",
-                    ChartId = affectedChart,
-                });
+            await NotifyErrorAsync(error, LogLevel.Error, owner.Handling);
             throw;
         }
         finally
@@ -357,6 +404,23 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         }
     }
 
+    private void AcceptInput(Resources owner)
+    {
+        owner.AcceptedTyped = Options;
+        owner.AcceptedRaw = RawOptions;
+        owner.AcceptedDefaults = Defaults;
+    }
+
+    // New input recovers only a chart that its input could have broken: not a page without scripts or a lost circuit.
+    private void Fail(Resources owner, Exception exception, EChartsError error, bool usesInput)
+    {
+        _failedInput = usesInput && exception is not (JSDisconnectedException or TimeoutException or OperationCanceledException)
+            ? new(owner.AcceptedTyped, owner.AcceptedRaw, owner.AcceptedDefaults, owner.AcceptedInit, owner.AcceptedTheme)
+            : null;
+        _failure = Describe(error);
+        _lifecycle.Fail(owner.Generation, exception);
+    }
+
     private async Task WaitForInputAsync(CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -364,17 +428,31 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             await _inputAvailable.Task.WaitAsync(cancellationToken);
     }
 
-    private Task NotifyErrorAsync(EChartsError error) => NotifyErrorAsync(error, LogLevel.Error);
+    private EChartsError Describe(EChartsError error) =>
+        error with { ChartId = error.ChartId ?? Instance?.Id, DetailCode = error.DetailCode ?? EChartsError.CodeOf(error.Exception) };
+
+    private Task NotifyErrorAsync(EChartsError error) => NotifyErrorAsync(error, LogLevel.Error, []);
 
     // Browser-reported failures without a .NET caller log at Warning; the rest at Error.
-    private Task NotifyErrorAsync(EChartsError error, LogLevel level) => InvokeAsync(async () =>
+    private Task NotifyErrorAsync(EChartsError error, LogLevel level, EChartsError[] handling) => InvokeAsync(async () =>
     {
-        error = error with { ChartId = error.ChartId ?? Instance?.Id, DetailCode = error.DetailCode ?? EChartsError.CodeOf(error.Exception) };
-        if (State == ChartState.Failed)
+        error = Describe(error);
+        if (State == ChartState.Failed && _failure != error)
         {
             _failure = error;
             if (FailedContent is not null)
                 StateHasChanged();
+        }
+
+        if (handling.Any(handled => handled.Code == error.Code && handled.Operation == error.Operation && handled.Message == error.Message))
+        {
+            Logger.LogDebug(
+                "EChart {Code} during {Operation} (chart {ChartId}) repeats the failure that OnError is handling: {Message}",
+                error.Code,
+                error.Operation,
+                error.ChartId,
+                error.Message);
+            return;
         }
 
         if (!OnError.HasDelegate)
@@ -400,6 +478,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             error.Message);
 
         // A failing OnError handler is an application bug: report it to the renderer instead of swallowing it.
+        _handling.Add(error);
         try
         {
             await OnError.InvokeAsync(error);
@@ -408,7 +487,18 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         {
             await DispatchExceptionAsync(handler);
         }
+        finally
+        {
+            _ = HandledAsync(error);
+        }
     });
+
+    // A handler that ran during a render only queued the render of its page: that one follows before this continuation.
+    private async Task HandledAsync(EChartsError error)
+    {
+        await Task.Yield();
+        _handling.Remove(error);
+    }
 
     private JsonElement PrepareInit()
     {
@@ -449,36 +539,36 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             if (initText != owner.AcceptedInit || theme != owner.AcceptedTheme)
             {
                 var recreate = initText != owner.AcceptedInit;
-
-                // Accept before queuing: a browser rejection may be observed synchronously and reset the accepted init.
-                var (acceptedInit, acceptedTheme) = (owner.AcceptedInit, owner.AcceptedTheme);
-                (owner.AcceptedInit, owner.AcceptedTheme) = (initText, theme);
-                if (!TryAcceptUpdate(owner, instance, () => instance.ConfigureAsync(init, theme, recreate), recreate ? "recreate" : "setTheme"))
-                {
-                    (owner.AcceptedInit, owner.AcceptedTheme) = (acceptedInit, acceptedTheme);
+                if (!TryAcceptUpdate(
+                    owner,
+                    instance,
+                    () => instance.ConfigureAsync(init, theme, recreate),
+                    recreate ? "recreate" : "setTheme",
+                    () => (owner.AcceptedInit, owner.AcceptedTheme) = (initText, theme)))
                     return;
-                }
             }
         }
 
         if ((typed is not null || raw is not null)
             && (!ReferenceEquals(typed, owner.AcceptedTyped) || !Nullable.Equals(raw, owner.AcceptedRaw) || !ReferenceEquals(defaults, owner.AcceptedDefaults)))
         {
-            if (TryAcceptUpdate(owner, instance, () => instance.SetDeclarativeOptionAsync(typed, raw, defaults, settings), "setOption"))
-            {
-                owner.AcceptedTyped = typed;
-                owner.AcceptedRaw = raw;
-                owner.AcceptedDefaults = defaults;
-            }
+            TryAcceptUpdate(
+                owner,
+                instance,
+                () => instance.SetDeclarativeOptionAsync(typed, raw, defaults, settings),
+                "setOption",
+                () => (owner.AcceptedTyped, owner.AcceptedRaw, owner.AcceptedDefaults) = (typed, raw, defaults));
         }
     }
 
-    private bool TryAcceptUpdate(Resources owner, EChartInstance instance, Func<ValueTask> accept, string name)
+    // False only for a full queue. A failed update is accepted too: the same input fails the same way in every render.
+    private bool TryAcceptUpdate(Resources owner, EChartInstance instance, Func<ValueTask> accept, string name, Action accepted)
     {
+        EChartsError[] handling = [.. _handling];
+        ValueTask update;
         try
         {
-            _ = ObserveUpdateAsync(owner, accept(), name);
-            return true;
+            update = accept();
         }
         catch (ChartQueueFullException)
         {
@@ -487,9 +577,13 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         }
         catch (Exception exception)
         {
-            _ = ObserveUpdateAsync(owner, ValueTask.FromException(exception), name);
-            return false;
+            update = ValueTask.FromException(exception);
         }
+
+        // The failure may render this component again before the observer returns.
+        accepted();
+        _ = ObserveUpdateAsync(owner, update, name, handling);
+        return true;
     }
 
     private async Task SetAutoResizeAsync(Resources owner, string observation, bool autoResize)
@@ -613,7 +707,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         }
     }
 
-    private async Task ObserveUpdateAsync(Resources owner, ValueTask operation, string name)
+    private async Task ObserveUpdateAsync(Resources owner, ValueTask operation, string name, EChartsError[] handling)
     {
         try
         {
@@ -639,6 +733,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
                     return;
                 }
 
+                EChartsError Error() => new("ChartUpdateFailed", exception.Message, exception) { Operation = name, ChartId = chartId };
                 if (name == "recreate")
                 {
                     owner.Retiring = true;
@@ -659,7 +754,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
                             return;
 
                         // Failed becomes retryable only after this owner's cleanup has settled.
-                        _lifecycle.Fail(owner.Generation, exception);
+                        Fail(owner, exception, Error(), usesInput: true);
                     }
                     finally
                     {
@@ -669,10 +764,10 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
                     if (_disposal is not null)
                         return;
 
-                    await InvokeAsync(StateHasChanged);
+                    StateHasChanged();
                 }
 
-                await NotifyErrorAsync(new("ChartUpdateFailed", exception.Message, exception) { Operation = name, ChartId = chartId });
+                await NotifyErrorAsync(Error(), LogLevel.Error, handling);
             });
         }
     }
@@ -695,6 +790,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
                 var chartId = owner.Allocated?.Id;
                 const string message = "The chart handle was disposed outside its EChart component.";
                 Exception exception = new ObjectDisposedException(nameof(EChartInstance), message);
+                EChartsError Error() => new("ChartDisposed", message, exception) { Operation = "dispose", ChartId = chartId };
 
                 var retirement = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
                 _retirement = retirement.Task;
@@ -712,7 +808,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
                     if (_disposal is not null || !_lifecycle.IsCurrent(owner.Generation))
                         return;
 
-                    _lifecycle.Fail(owner.Generation, exception);
+                    Fail(owner, exception, Error(), usesInput: false);
                 }
                 finally
                 {
@@ -723,7 +819,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
                     return;
 
                 StateHasChanged();
-                await NotifyErrorAsync(new("ChartDisposed", message, exception) { Operation = "dispose", ChartId = chartId });
+                await NotifyErrorAsync(Error());
             });
         }
         catch (ObjectDisposedException)

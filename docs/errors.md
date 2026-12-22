@@ -30,12 +30,17 @@ recreation and browser resize failures:
 
 | Code | When |
 |---|---|
-| `ChartInitializationFailed` | The chart could not initialize. `State` becomes `Failed`; `InitializeAsync()` retries. |
+| `ChartInitializationFailed` | The chart could not initialize. `State` becomes `Failed`; `InitializeAsync()` retries, and [new input](#recovery) starts the chart again when the old one broke it. |
 | `ChartUpdateFailed` | An automatic update, a theme change, a recreation or `UpdateAsync` failed. |
 | `CircuitDisconnected` | Interactive Server lost the circuit during initialization. |
 | `CallbackFailed` | Browser event only: a .NET callback of the component, such as a size notification, failed while the circuit was connected. |
 | `ChartResizeFailed` | The browser could not resize the chart. |
 | `ChartDisposed` | `EChart.Instance` was disposed outside the component. `State` becomes `Failed`; `InitializeAsync()` creates a new chart. |
+
+A failed update is reported once for the options that caused it: rendering the component again with
+the same `Options` does not repeat it. A handler that renders the page, as the one above does, may
+also pass options that are built in markup and are a new object in every render. While `OnError` handles a
+failure, input that fails in the same way is not reported again and logs at `Debug`.
 
 `Operation` names the failed step (`initialize`, `setOption`, `setTheme`, `recreate`, `resize`,
 `dispose`), `ChartId` the chart when one was allocated, and `Exception` the original exception.
@@ -57,8 +62,7 @@ and the operation, and the server log has the details. WebAssembly logs to the b
 already.
 
 `FailedContent` is shown inside the container while the chart is `Failed`, in place of the chart
-that could not be drawn, and receives the `EChartsError`. A retry with `InitializeAsync` removes
-it.
+that could not be drawn, and receives the `EChartsError`. A retry removes it.
 
 <!-- snippet: Guides.Errors.FailedContent -->
 ```razor
@@ -78,6 +82,14 @@ An exception thrown by your
 `OnError` handler is not swallowed: it reaches the Blazor renderer like an exception in an event
 handler. Operations queued on `EChart.Instance` while the first initialization fails throw that
 failure instead of a cancellation.
+
+### Recovery
+
+A chart that is `Ready` keeps its last valid content after a failed update, and the next `Options`
+apply as usual. A chart that failed because of its own input, such as first options that ECharts or
+the serializer rejects, starts again when `Options`, `RawOptions`, `DefaultOptions`, `InitOptions`
+or `Theme` change. Other failures, such as scripts that did not load, a lost circuit or a reply that
+timed out, wait for `InitializeAsync`.
 
 ## Exceptions of awaited calls
 

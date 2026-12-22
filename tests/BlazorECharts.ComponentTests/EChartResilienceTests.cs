@@ -2,8 +2,10 @@ using System.Text.Json;
 using BlazorECharts.Options;
 using BlazorECharts.Runtime;
 using BlazorECharts.Serialization;
+using BlazorECharts.Values;
 using Bunit;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -477,6 +479,228 @@ public sealed class EChartResilienceTests : BunitContext
 
         // Assert
         Assert.True(_browser.OffDispatcherCalls == 0, $"{_browser.OffDispatcherCalls} interop calls ran off the renderer dispatcher.");
+    }
+
+    // A page that shows the error it received: an EventCallback of a component renders that component again.
+    private sealed class Page : ComponentBase
+    {
+        public Func<ChartOptions> Options { get; set; } = () => new();
+        public List<EChartsError> Errors { get; } = [];
+        public EChart Chart { get; private set; } = default!;
+        public Func<EChartsError, Task>? Handler { get; set; }
+
+        protected override void BuildRenderTree(RenderTreeBuilder builder)
+        {
+            builder.OpenComponent<EChart>(0);
+            builder.AddComponentParameter(1, nameof(EChart.Options), Options());
+            builder.AddComponentParameter(2, nameof(EChart.OnError), EventCallback.Factory.Create<EChartsError>(this, OnError));
+            builder.AddComponentParameter(3, nameof(EChart.FailedContent), (RenderFragment<EChartsError>)(error => content => content.AddContent(0, error.Message)));
+            builder.AddComponentReferenceCapture(4, chart => Chart = (EChart)chart);
+            builder.CloseComponent();
+            builder.AddContent(5, Errors.LastOrDefault()?.Message);
+        }
+
+        public void Show(Func<ChartOptions> options)
+        {
+            Options = options;
+            StateHasChanged();
+        }
+
+        private async Task OnError(EChartsError error)
+        {
+            Errors.Add(error);
+            if (Errors.Count > 50)
+                throw new InvalidOperationException("The error repeats without end.");
+
+            if (Handler is not null)
+                await Handler(error);
+        }
+    }
+
+    private static ChartOptions Unserializable()
+    {
+        var options = new ChartOptions();
+        options.AdditionalProperties["custom"] = EChartsValue.From(new Version(1, 0));
+        return options;
+    }
+
+    [Fact]
+    public async Task FailedUpdate_IsReportedOnce_WhenTheHandlerRendersThePage()
+    {
+        // Arrange
+        var page = Render<Page>();
+        page.WaitForAssertion(() => Assert.Equal(ChartState.Ready, page.Instance.Chart.State));
+        var broken = Unserializable();
+
+        // Act
+        await page.InvokeAsync(() => page.Instance.Show(() => broken));
+        await page.InvokeAsync(() => page.Instance.Show(() => broken));
+
+        // Assert
+        var error = Assert.Single(page.Instance.Errors);
+        Assert.Equal(("ChartUpdateFailed", "setOption"), (error.Code, error.Operation));
+        Assert.Equal(ChartState.Ready, page.Instance.Chart.State);
+
+        // Act
+        await page.InvokeAsync(() => page.Instance.Show(() => Titled(1)));
+        await Until(() => _browser.Options.Count == 2);
+
+        // Assert
+        Assert.Equal("1", Title(_browser.Options[^1]));
+        Assert.Single(page.Instance.Errors);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task FailedUpdate_OfOptionsBuiltInEveryRender_IsReportedOncePerPageRender(bool asynchronous)
+    {
+        // Arrange
+        var page = Render<Page>();
+        page.WaitForAssertion(() => Assert.Equal(ChartState.Ready, page.Instance.Chart.State));
+        page.Instance.Handler = asynchronous ? _ => Task.Delay(20) : null;
+
+        // Act
+        await page.InvokeAsync(() => page.Instance.Show(Unserializable));
+        await Task.Delay(100);
+
+        // Assert
+        Assert.Single(page.Instance.Errors);
+
+        // Act
+        await page.InvokeAsync(() => page.Instance.Show(Unserializable));
+        await Task.Delay(100);
+
+        // Assert
+        Assert.Equal(2, page.Instance.Errors.Count);
+        Assert.Equal(ChartState.Ready, page.Instance.Chart.State);
+    }
+
+    [Fact]
+    public async Task FailedBrowserUpdate_OfOptionsBuiltInEveryRender_IsReportedOnce()
+    {
+        // Arrange
+        var page = Render<Page>();
+        page.WaitForAssertion(() => Assert.Equal(ChartState.Ready, page.Instance.Chart.State));
+        _browser.FailApplication = true;
+
+        // Act
+        await page.InvokeAsync(() => page.Instance.Show(() => new()));
+        await Until(() => page.Instance.Errors.Count != 0);
+        await Task.Delay(100);
+
+        // Assert
+        Assert.Single(page.Instance.Errors);
+        Assert.Equal(ChartState.Ready, page.Instance.Chart.State);
+    }
+
+    [Fact]
+    public async Task NewOptions_RecoverAChartThatFailedWithItsFirstOptions()
+    {
+        // Arrange
+        var errors = new List<EChartsError>();
+        var broken = Unserializable();
+        var component = Render<EChart>(p => p.Add(x => x.Options, broken).Add(x => x.OnError, errors.Add));
+        component.WaitForAssertion(() => Assert.Equal(ChartState.Failed, component.Instance.State));
+
+        // Act
+        component.Render(p => p.Add(x => x.Options, broken));
+
+        // Assert
+        Assert.Equal((ChartState.Failed, 1), (component.Instance.State, component.Instance.Generation));
+
+        // Act
+        component.Render(p => p.Add(x => x.Options, Titled(7)));
+        await Until(() => component.Instance.State == ChartState.Ready);
+
+        // Assert
+        Assert.Equal((ChartState.Ready, 2), (component.Instance.State, component.Instance.Generation));
+        Assert.Equal("7", Title(_browser.Options[^1]));
+        Assert.Single(errors);
+    }
+
+    [Fact]
+    public async Task HandlerThatReplacesTheFailedOptions_RecoversTheChart()
+    {
+        // Arrange
+        ComponentFactories.Add(type => type == typeof(Page), _ => new Page { Options = Unserializable });
+
+        // Act
+        var page = Render<Page>();
+        page.WaitForAssertion(() => Assert.Equal(ChartState.Failed, page.Instance.Chart.State));
+        page.Instance.Handler = _ =>
+        {
+            page.Instance.Options = () => Titled(3);
+            return Task.CompletedTask;
+        };
+        await page.InvokeAsync(() => page.Instance.Show(Unserializable));
+        await Until(() => page.Instance.Chart.State == ChartState.Ready);
+
+        // Assert
+        Assert.Equal(ChartState.Ready, page.Instance.Chart.State);
+        Assert.Equal("3", Title(_browser.Options[^1]));
+        Assert.Equal(2, page.Instance.Errors.Count);
+    }
+
+    [Fact]
+    public async Task FirstOptionsBuiltInEveryRender_FailOnce_AndTheContentShowsTheCurrentFailure()
+    {
+        // Arrange
+        ComponentFactories.Add(type => type == typeof(Page), _ => new Page { Options = Unserializable });
+
+        // Act
+        var page = Render<Page>();
+        page.WaitForAssertion(() => Assert.Equal(ChartState.Failed, page.Instance.Chart.State));
+        await Task.Delay(100);
+
+        // Assert
+        var error = Assert.Single(page.Instance.Errors);
+        Assert.Equal(("ChartInitializationFailed", "initialize"), (error.Code, error.Operation));
+        Assert.Contains("System.Version", page.Find("[data-chart-state=Failed]").TextContent, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task NewOptions_DoNotRetryAPageWithoutScripts()
+    {
+        // Arrange
+        _browser.FailImport = true;
+        var errors = new List<EChartsError>();
+        var component = Render<EChart>(p => p.Add(x => x.Options, Titled(0)).Add(x => x.OnError, errors.Add));
+        component.WaitForAssertion(() => Assert.Equal(ChartState.Failed, component.Instance.State));
+
+        // Act
+        component.Render(p => p.Add(x => x.Options, Titled(1)));
+        await Task.Delay(100);
+
+        // Assert
+        Assert.Equal((ChartState.Failed, 1), (component.Instance.State, component.Instance.Generation));
+        Assert.Single(errors);
+    }
+
+    [Fact]
+    public async Task RepeatedFailure_RendersOnlyItsOwnContent()
+    {
+        // Arrange
+        var shown = new List<string>();
+        _browser.FailImport = true;
+        var component = Render<EChart>(p => p
+            .Add(x => x.Options, Unserializable())
+            .Add(x => x.OnError, _ => { })
+            .Add(x => x.FailedContent, error => content =>
+            {
+                shown.Add(error.Message);
+                content.AddContent(0, error.Message);
+            }));
+        component.WaitForAssertion(() => Assert.Equal(ChartState.Failed, component.Instance.State));
+        shown.Clear();
+        _browser.FailImport = false;
+
+        // Act
+        await Assert.ThrowsAnyAsync<Exception>(() => component.Instance.InitializeAsync().AsTask());
+
+        // Assert
+        Assert.NotEmpty(shown);
+        Assert.All(shown, message => Assert.Contains("System.Version", message, StringComparison.Ordinal));
     }
 
     private static async Task Until(Func<bool> condition)
