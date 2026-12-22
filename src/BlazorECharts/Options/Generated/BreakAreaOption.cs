@@ -14,30 +14,30 @@ namespace BlazorECharts.Options;
 public sealed partial class BreakAreaOption : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>expandOnClick</c>.</summary>
+    /// <summary>Gets or sets <c>expandOnClick</c>. Whether to expand the axis break area when clicking on it.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ExpandOnClick { get => _p0; set => SetProperty(ref _p0, value, "expandOnClick"); }
     private StaticItemStyleOption? _p1;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Style of the axis break area.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p1; set => SetProperty(ref _p1, value, "itemStyle"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the axis break area.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p2; set => SetProperty(ref _p2, value, "show"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>zigzagAmplitude</c>.</summary>
+    /// <summary>Gets or sets <c>zigzagAmplitude</c>. The amplitude (in the direction perpendicular to the coordinate axis) of the zigzag.</summary>
     /// <remarks>ECharts default: <c>4</c>.</remarks>
     public double? ZigzagAmplitude { get => _p3; set => SetProperty(ref _p3, value, "zigzagAmplitude"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>zigzagMaxSpan</c>.</summary>
+    /// <summary>Gets or sets <c>zigzagMaxSpan</c>. The maximum size of each tooth.</summary>
     /// <remarks>ECharts default: <c>20</c>.</remarks>
     public double? ZigzagMaxSpan { get => _p4; set => SetProperty(ref _p4, value, "zigzagMaxSpan"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>zigzagMinSpan</c>.</summary>
+    /// <summary>Gets or sets <c>zigzagMinSpan</c>. The minimum size of each tooth.</summary>
     /// <remarks>ECharts default: <c>4</c>.</remarks>
     public double? ZigzagMinSpan { get => _p5; set => SetProperty(ref _p5, value, "zigzagMinSpan"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>zigzagZ</c>.</summary>
+    /// <summary>Gets or sets <c>zigzagZ</c>. The <c>z</c> value of the zigzag.</summary>
     /// <remarks>ECharts default: <c>100</c>.</remarks>
     public double? ZigzagZ { get => _p6; set => SetProperty(ref _p6, value, "zigzagZ"); }
 }

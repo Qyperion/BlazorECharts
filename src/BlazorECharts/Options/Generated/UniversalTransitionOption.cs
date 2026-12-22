@@ -14,16 +14,16 @@ namespace BlazorECharts.Options;
 public sealed partial class UniversalTransitionOption : OptionObject
 {
     private JsFunction<UniversalTransitionOptionDelaySignature>? _p0;
-    /// <summary>Gets or sets <c>delay</c>.</summary>
+    /// <summary>Gets or sets <c>delay</c>. Configure the animation delay for each shape in a one-to-many or many-to-one animation.</summary>
     public JsFunction<UniversalTransitionOptionDelaySignature>? Delay { get => _p0; set => SetProperty(ref _p0, value, "delay"); }
     private UniversalTransitionOptionDivideShape? _p1;
-    /// <summary>Gets or sets <c>divideShape</c>.</summary>
+    /// <summary>Gets or sets <c>divideShape</c>. <c>divideShape</c> determines how the elements in the current series will split into multiple elements in a one-to-many or many-to-one animation.</summary>
     public UniversalTransitionOptionDivideShape? DivideShape { get => _p1; set => SetProperty(ref _p1, value, "divideShape"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>enabled</c>.</summary>
+    /// <summary>Gets or sets <c>enabled</c>. Whether to enable the universal transition animation.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Enabled { get => _p2; set => SetProperty(ref _p2, value, "enabled"); }
     private OneOrMany<string>? _p3;
-    /// <summary>Gets or sets <c>seriesKey</c>.</summary>
+    /// <summary>Gets or sets <c>seriesKey</c>. The <c>seriesKey</c> determines how the series to be animated is associated, it defaults to the <c>id</c> of the series when not configured.</summary>
     public OneOrMany<string>? SeriesKey { get => _p3; set => SetProperty(ref _p3, value, "seriesKey"); }
 }

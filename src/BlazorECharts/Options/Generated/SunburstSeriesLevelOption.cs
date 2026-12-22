@@ -14,20 +14,20 @@ namespace BlazorECharts.Options;
 public sealed partial class SunburstSeriesLevelOption : OptionObject
 {
     private SunburstStateOption? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state.</summary>
     public SunburstStateOption? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private SunburstSeriesEmphasisOption? _p1;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state.</summary>
     public SunburstSeriesEmphasisOption? Emphasis { get => _p1; set => SetProperty(ref _p1, value, "emphasis"); }
     private SunburstSeriesLevelOptionHighlight? _p2;
     /// <summary>Gets or sets <c>highlight</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SunburstSeriesLevelOptionHighlight? Highlight { get => _p2; set => SetProperty(ref _p2, value, "highlight"); }
     private SunburstItemStyleOption? _p3;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. To specify the style of the sector of the sunburst chart.</summary>
     public SunburstItemStyleOption? ItemStyle { get => _p3; set => SetProperty(ref _p3, value, "itemStyle"); }
     private SunburstLabelOption? _p4;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. To specify the style of the label of the sector.</summary>
     public SunburstLabelOption? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private NumberOrString? _p5;
     /// <summary>Gets or sets <c>r</c>.</summary>
@@ -40,12 +40,12 @@ public sealed partial class SunburstSeriesLevelOption : OptionObject
     [Obsolete("Deprecated in ECharts 6.1.0: use radius instead.")]
     public NumberOrString? R0 { get => _p6; set => SetProperty(ref _p6, value, "r0"); }
     private NumberOrString?[]? _p7;
-    /// <summary>Gets or sets <c>radius</c>.</summary>
+    /// <summary>Gets or sets <c>radius</c>. The inner and outer radius of the current layer, noting that the radius of other layers will not be adaptive.</summary>
     public NumberOrString?[]? Radius { get => _p7; set => SetProperty(ref _p7, value, "radius"); }
     private SunburstSeriesSelectOption? _p8;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state.</summary>
     public SunburstSeriesSelectOption? Select { get => _p8; set => SetProperty(ref _p8, value, "select"); }
     private LabelLineOption? _p9;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p9; set => SetProperty(ref _p9, value, "labelLine"); }
 }

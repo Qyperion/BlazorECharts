@@ -17,35 +17,35 @@ public sealed partial class MatrixDimensionOption : OptionObject
     public MatrixDimensionOption() : this(true) { }
     internal MatrixDimensionOption(bool initializeDefaults) { if (initializeDefaults) { Type = "category"; } }
     private string? _p0;
-    /// <summary>Gets or sets <c>cursor</c>.</summary>
+    /// <summary>Gets or sets <c>cursor</c>. Mouse cursor when hovering on the cell.</summary>
     public string? Cursor { get => _p0; set => SetProperty(ref _p0, value, "cursor"); }
     private MatrixDimensionOptionDataItem?[]? _p1;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Specifies the data for the x-axis cells.</summary>
     public MatrixDimensionOptionDataItem?[]? Data { get => _p1; set => SetProperty(ref _p1, value, "data"); }
     private LineStyleOption? _p2;
-    /// <summary>Gets or sets <c>dividerLineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>dividerLineStyle</c>. Header divider line style.</summary>
     public LineStyleOption? DividerLineStyle { get => _p2; set => SetProperty(ref _p2, value, "dividerLineStyle"); }
     private StaticItemStyleOption? _p3;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of x-axis cells, <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p3; set => SetProperty(ref _p3, value, "itemStyle"); }
     private MatrixLabelOption? _p4;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Text label of x-axis cells, to explain some data information about graphic item like value, name and so on.</summary>
     public MatrixLabelOption? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>length</c>.</summary>
+    /// <summary>Gets or sets <c>length</c>. Users can omit matrix.y.data but only provide a matrix.y.length, which defines the row number.</summary>
     public double? Length { get => _p5; set => SetProperty(ref _p5, value, "length"); }
     private NumberOrString? _p6;
-    /// <summary>Gets or sets <c>levelSize</c>.</summary>
+    /// <summary>Gets or sets <c>levelSize</c>. [[The rule of cell size]].</summary>
     public NumberOrString? LevelSize { get => _p6; set => SetProperty(ref _p6, value, "levelSize"); }
     private MatrixDimensionLevelOption?[]? _p7;
-    /// <summary>Gets or sets <c>levels</c>.</summary>
+    /// <summary>Gets or sets <c>levels</c>. Settings for each column(in <c>matrix.x</c>) or row(in <c>matrix.y</c>).</summary>
     public MatrixDimensionLevelOption?[]? Levels { get => _p7; set => SetProperty(ref _p7, value, "levels"); }
     private bool? _p8;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Determines whether to display the header row(in <c>matrix.x</c>)/column(in <c>matrix.y</c>).</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p8; set => SetProperty(ref _p8, value, "show"); }
     private bool? _p9;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p9; set => SetProperty(ref _p9, value, "silent"); }
     private CategoryAxisType? _p10;
@@ -53,6 +53,6 @@ public sealed partial class MatrixDimensionOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CategoryAxisType? Type { get => _p10; internal set => SetProperty(ref _p10, value, "type"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>z2</c>.</summary>
+    /// <summary>Gets or sets <c>z2</c>. Specify the z-index (z-order) of the cell.</summary>
     public double? Z2 { get => _p11; set => SetProperty(ref _p11, value, "z2"); }
 }

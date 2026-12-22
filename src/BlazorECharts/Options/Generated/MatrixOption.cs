@@ -14,16 +14,16 @@ namespace BlazorECharts.Options;
 public sealed partial class MatrixOption : OptionObject
 {
     private StaticItemStyleOption? _p0;
-    /// <summary>Gets or sets <c>backgroundStyle</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundStyle</c>. The style of the entire matrix area.</summary>
     public StaticItemStyleOption? BackgroundStyle { get => _p0; set => SetProperty(ref _p0, value, "backgroundStyle"); }
     private MatrixBodyOption? _p1;
-    /// <summary>Gets or sets <c>body</c>.</summary>
+    /// <summary>Gets or sets <c>body</c>. Body cells, which are the ones except header cells.</summary>
     public MatrixBodyOption? Body { get => _p1; set => SetProperty(ref _p1, value, "body"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>borderZ2</c>.</summary>
+    /// <summary>Gets or sets <c>borderZ2</c>. The secondary z-index of the outer border and the divider line.</summary>
     public double? BorderZ2 { get => _p2; set => SetProperty(ref _p2, value, "borderZ2"); }
     private NumberOrString? _p3;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between undefined component and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Bottom { get => _p3; set => SetProperty(ref _p3, value, "bottom"); }
     private CoordinateSystemDataCoord? _p4;
@@ -39,17 +39,17 @@ public sealed partial class MatrixOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p6; set => SetProperty(ref _p6, value, "coordinateSystemUsage"); }
     private MatrixCornerOption? _p7;
-    /// <summary>Gets or sets <c>corner</c>.</summary>
+    /// <summary>Gets or sets <c>corner</c>. Corner cells, which are the one at the intersection of x and y-axis.</summary>
     public MatrixCornerOption? Corner { get => _p7; set => SetProperty(ref _p7, value, "corner"); }
     private NumberOrString? _p8;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of matrix component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Height { get => _p8; set => SetProperty(ref _p8, value, "height"); }
     private NumberOrString? _p9;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p9; set => SetProperty(ref _p9, value, "id"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between undefined component and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>10%</c>.</remarks>
     public NumberOrString? Left { get => _p10; set => SetProperty(ref _p10, value, "left"); }
     private NumberOrString? _p11;
@@ -57,18 +57,18 @@ public sealed partial class MatrixOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p11; set => SetProperty(ref _p11, value, "name"); }
     private NumberOrString? _p12;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between undefined component and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Right { get => _p12; set => SetProperty(ref _p12, value, "right"); }
     private MatrixOptionTooltip? _p13;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. The tooltip for cells, follow the same option as tooltip.</summary>
     public MatrixOptionTooltip? Tooltip { get => _p13; set => SetProperty(ref _p13, value, "tooltip"); }
     private NumberOrString? _p14;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between undefined component and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>10%</c>.</remarks>
     public NumberOrString? Top { get => _p14; set => SetProperty(ref _p14, value, "top"); }
     private bool? _p15;
-    /// <summary>Gets or sets <c>triggerEvent</c>.</summary>
+    /// <summary>Gets or sets <c>triggerEvent</c>. Whether to enable to dispatch mouse/touch events to user-registered listeners (i.e., <c>chart.on('xxx', function (event) {})</c>).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? TriggerEvent { get => _p15; set => SetProperty(ref _p15, value, "triggerEvent"); }
     private string? _p16;
@@ -76,21 +76,21 @@ public sealed partial class MatrixOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p16; set => SetProperty(ref _p16, value, "type"); }
     private NumberOrString? _p17;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of matrix component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Width { get => _p17; set => SetProperty(ref _p17, value, "width"); }
     private MatrixDimensionOption? _p18;
-    /// <summary>Gets or sets <c>x</c>.</summary>
+    /// <summary>Gets or sets <c>x</c>. X-axis header region.</summary>
     public MatrixDimensionOption? X { get => _p18; set => SetProperty(ref _p18, value, "x"); }
     private MatrixDimensionOption? _p19;
-    /// <summary>Gets or sets <c>y</c>.</summary>
+    /// <summary>Gets or sets <c>y</c>. Y-axis header region.</summary>
     public MatrixDimensionOption? Y { get => _p19; set => SetProperty(ref _p19, value, "y"); }
     private double? _p20;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p20; set => SetProperty(ref _p20, value, "z"); }
     private double? _p21;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p21; set => SetProperty(ref _p21, value, "zlevel"); }
 }

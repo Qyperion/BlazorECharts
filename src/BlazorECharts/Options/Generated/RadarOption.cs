@@ -14,64 +14,64 @@ namespace BlazorECharts.Options;
 public sealed partial class RadarOption : OptionObject
 {
     private RadarOptionAxisLabel? _p0;
-    /// <summary>Gets or sets <c>axisLabel</c>.</summary>
+    /// <summary>Gets or sets <c>axisLabel</c>. Settings related to axis label.</summary>
     public RadarOptionAxisLabel? AxisLabel { get => _p0; set => SetProperty(ref _p0, value, "axisLabel"); }
     private AxisLineOption? _p1;
-    /// <summary>Gets or sets <c>axisLine</c>.</summary>
+    /// <summary>Gets or sets <c>axisLine</c>. Settings related to axis line.</summary>
     public AxisLineOption? AxisLine { get => _p1; set => SetProperty(ref _p1, value, "axisLine"); }
     private RadarOptionAxisName? _p2;
-    /// <summary>Gets or sets <c>axisName</c>.</summary>
+    /// <summary>Gets or sets <c>axisName</c>. Name options for radar indicators.</summary>
     public RadarOptionAxisName? AxisName { get => _p2; set => SetProperty(ref _p2, value, "axisName"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>axisNameGap</c>.</summary>
+    /// <summary>Gets or sets <c>axisNameGap</c>. Distance between the indicator's name and axis.</summary>
     /// <remarks>ECharts default: <c>15</c>.</remarks>
     public double? AxisNameGap { get => _p3; set => SetProperty(ref _p3, value, "axisNameGap"); }
     private RadarOptionAxisTick? _p4;
-    /// <summary>Gets or sets <c>axisTick</c>.</summary>
+    /// <summary>Gets or sets <c>axisTick</c>. Settings related to axis tick.</summary>
     public RadarOptionAxisTick? AxisTick { get => _p4; set => SetProperty(ref _p4, value, "axisTick"); }
     private RadarOptionBoundaryGap? _p5;
     /// <summary>Gets or sets <c>boundaryGap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public RadarOptionBoundaryGap? BoundaryGap { get => _p5; set => SetProperty(ref _p5, value, "boundaryGap"); }
     private NumberOrString? _p6;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p6; set => SetProperty(ref _p6, value, "calendarId"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p7; set => SetProperty(ref _p7, value, "calendarIndex"); }
     private NumberOrString?[]? _p8;
-    /// <summary>Gets or sets <c>center</c>.</summary>
+    /// <summary>Gets or sets <c>center</c>. Center position of , the first of which is the horizontal position, and the second is the vertical position.</summary>
     /// <remarks>ECharts default: <c>['50%', '50%']</c>.</remarks>
     public NumberOrString?[]? Center { get => _p8; set => SetProperty(ref _p8, value, "center"); }
     private bool? _p9;
-    /// <summary>Gets or sets <c>clockwise</c>.</summary>
+    /// <summary>Gets or sets <c>clockwise</c>. Whether to clockwise layout indicator axis.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Clockwise { get => _p9; set => SetProperty(ref _p9, value, "clockwise"); }
     private CoordinateSystemDataCoord? _p10;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p10; set => SetProperty(ref _p10, value, "coord"); }
     private string? _p11;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>radar</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p11; set => SetProperty(ref _p11, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p12;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>radar</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p12; set => SetProperty(ref _p12, value, "coordinateSystemUsage"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p13; set => SetProperty(ref _p13, value, "id"); }
     private RadarIndicatorOption?[]? _p14;
-    /// <summary>Gets or sets <c>indicator</c>.</summary>
+    /// <summary>Gets or sets <c>indicator</c>. Indicator of radar chart, which is used to assign multiple variables(dimensions) in radar chart.</summary>
     public RadarIndicatorOption?[]? Indicator { get => _p14; set => SetProperty(ref _p14, value, "indicator"); }
     private NumberOrString? _p15;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p15; set => SetProperty(ref _p15, value, "matrixId"); }
     private double? _p16;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p16; set => SetProperty(ref _p16, value, "matrixIndex"); }
     private NumberOrString? _p17;
@@ -83,29 +83,29 @@ public sealed partial class RadarOption : OptionObject
     /// <remarks>ECharts default: <c>75%</c>.</remarks>
     public NumberOrStringOneOrMany? Radius { get => _p18; set => SetProperty(ref _p18, value, "radius"); }
     private bool? _p19;
-    /// <summary>Gets or sets <c>scale</c>.</summary>
+    /// <summary>Gets or sets <c>scale</c>. Whether to prevent calculating the scaling relative to zero.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Scale { get => _p19; set => SetProperty(ref _p19, value, "scale"); }
     private RadarOptionShape? _p20;
-    /// <summary>Gets or sets <c>shape</c>.</summary>
+    /// <summary>Gets or sets <c>shape</c>. Radar render type, in which <c>'polygon'</c> and <c>'circle'</c> are supported.</summary>
     /// <remarks>ECharts default: <c>'polygon'</c>.</remarks>
     public RadarOptionShape? Shape { get => _p20; set => SetProperty(ref _p20, value, "shape"); }
     private SplitAreaOption? _p21;
-    /// <summary>Gets or sets <c>splitArea</c>.</summary>
+    /// <summary>Gets or sets <c>splitArea</c>. Split area of axis in grid area, not shown by default.</summary>
     public SplitAreaOption? SplitArea { get => _p21; set => SetProperty(ref _p21, value, "splitArea"); }
     private SplitLineOption? _p22;
-    /// <summary>Gets or sets <c>splitLine</c>.</summary>
+    /// <summary>Gets or sets <c>splitLine</c>. Split line of axis in grid area.</summary>
     public SplitLineOption? SplitLine { get => _p22; set => SetProperty(ref _p22, value, "splitLine"); }
     private double? _p23;
-    /// <summary>Gets or sets <c>splitNumber</c>.</summary>
+    /// <summary>Gets or sets <c>splitNumber</c>. Segments of indicator axis.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public double? SplitNumber { get => _p23; set => SetProperty(ref _p23, value, "splitNumber"); }
     private double? _p24;
-    /// <summary>Gets or sets <c>startAngle</c>.</summary>
+    /// <summary>Gets or sets <c>startAngle</c>. The start angle of coordinate, which is the angle of the first indicator axis.</summary>
     /// <remarks>ECharts default: <c>90</c>.</remarks>
     public double? StartAngle { get => _p24; set => SetProperty(ref _p24, value, "startAngle"); }
     private bool? _p25;
-    /// <summary>Gets or sets <c>triggerEvent</c>.</summary>
+    /// <summary>Gets or sets <c>triggerEvent</c>. Whether to enable to dispatch mouse/touch events to user-registered listeners (i.e., <c>chart.on('xxx', function (event) {})</c>).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? TriggerEvent { get => _p25; set => SetProperty(ref _p25, value, "triggerEvent"); }
     private string? _p26;
@@ -113,15 +113,15 @@ public sealed partial class RadarOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p26; set => SetProperty(ref _p26, value, "type"); }
     private double? _p27;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p27; set => SetProperty(ref _p27, value, "z"); }
     private double? _p28;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p28; set => SetProperty(ref _p28, value, "zlevel"); }
     private bool? _p29;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Set this to <c>true</c>, to prevent interaction with the axis.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p29; set => SetProperty(ref _p29, value, "silent"); }
 }

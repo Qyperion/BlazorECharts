@@ -18,42 +18,42 @@ public sealed partial class ElementTextConfig : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? AutoOverflowArea { get => _p0; set => SetProperty(ref _p0, value, "autoOverflowArea"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>distance</c>.</summary>
+    /// <summary>Gets or sets <c>distance</c>. Distance to the <c>layoutRect</c>.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public double? Distance { get => _p1; set => SetProperty(ref _p1, value, "distance"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>inside</c>.</summary>
+    /// <summary>Gets or sets <c>inside</c>. Tell echarts that I can make sure this text is inside or not.</summary>
     public bool? Inside { get => _p2; set => SetProperty(ref _p2, value, "inside"); }
     private string? _p3;
-    /// <summary>Gets or sets <c>insideFill</c>.</summary>
+    /// <summary>Gets or sets <c>insideFill</c>. <c>insideFill</c> is a color string or left empty.</summary>
     public string? InsideFill { get => _p3; set => SetProperty(ref _p3, value, "insideFill"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>insideStroke</c>.</summary>
+    /// <summary>Gets or sets <c>insideStroke</c>. <c>insideStroke</c> is a color string or left empty.</summary>
     public string? InsideStroke { get => _p4; set => SetProperty(ref _p4, value, "insideStroke"); }
     private ElementTextConfigLayoutRect? _p5;
-    /// <summary>Gets or sets <c>layoutRect</c>.</summary>
+    /// <summary>Gets or sets <c>layoutRect</c>. Rect that <c>textContent</c> will be positioned.</summary>
     public ElementTextConfigLayoutRect? LayoutRect { get => _p5; set => SetProperty(ref _p5, value, "layoutRect"); }
     private bool? _p6;
-    /// <summary>Gets or sets <c>local</c>.</summary>
+    /// <summary>Gets or sets <c>local</c>. If <c>true</c>, it will apply host's transform.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Local { get => _p6; set => SetProperty(ref _p6, value, "local"); }
     private double?[]? _p7;
-    /// <summary>Gets or sets <c>offset</c>.</summary>
+    /// <summary>Gets or sets <c>offset</c>. Offset of the <c>textContent</c>.</summary>
     public double?[]? Offset { get => _p7; set => SetProperty(ref _p7, value, "offset"); }
     private ElementTextConfigOrigin? _p8;
-    /// <summary>Gets or sets <c>origin</c>.</summary>
+    /// <summary>Gets or sets <c>origin</c>. <c>origin</c> is relative to the bounding box of the host element.</summary>
     public ElementTextConfigOrigin? Origin { get => _p8; set => SetProperty(ref _p8, value, "origin"); }
     private string? _p9;
-    /// <summary>Gets or sets <c>outsideFill</c>.</summary>
+    /// <summary>Gets or sets <c>outsideFill</c>. <c>outsideFill</c> is a color string or left empty.</summary>
     public string? OutsideFill { get => _p9; set => SetProperty(ref _p9, value, "outsideFill"); }
     private string? _p10;
-    /// <summary>Gets or sets <c>outsideStroke</c>.</summary>
+    /// <summary>Gets or sets <c>outsideStroke</c>. <c>outsideStroke</c> is a color string or left empty.</summary>
     public string? OutsideStroke { get => _p10; set => SetProperty(ref _p10, value, "outsideStroke"); }
     private TextPosition? _p11;
-    /// <summary>Gets or sets <c>position</c>.</summary>
+    /// <summary>Gets or sets <c>position</c>. Position of <c>textContent</c>.</summary>
     /// <remarks>ECharts default: <c>'inside'</c>.</remarks>
     public TextPosition? Position { get => _p11; set => SetProperty(ref _p11, value, "position"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>rotation</c>.</summary>
+    /// <summary>Gets or sets <c>rotation</c>. Rotation of <c>textContent</c>.</summary>
     public double? Rotation { get => _p12; set => SetProperty(ref _p12, value, "rotation"); }
 }

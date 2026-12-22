@@ -2,7 +2,12 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <summary>Runs in each frame of a transition of a graphic element, and may change the element. Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>params</c>: <c>getShape</c>, <c>setShape</c>, <c>getStyle</c>, <c>setStyle</c>, <c>getTransform</c>, <c>setTransform</c>, <c>getExtra</c> and <c>setExtra</c>, each by the name of a property.</description></item>
+/// </list>
+/// </remarks>
 public readonly struct GraphicPolylineOptionDuringSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

@@ -2,7 +2,17 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>point</c>, <c>params</c>, <c>el</c>, <c>rect</c>, <c>size</c>.</summary>
+/// <summary>Places the tooltip. Marks a browser callback with the parameters <c>point</c>, <c>params</c>, <c>el</c>, <c>rect</c>, <c>size</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>point</c>: <c>[x, y]</c> of the pointer in the chart.</description></item>
+/// <item><description><c>params</c>: the parameters of the tooltip formatter.</description></item>
+/// <item><description><c>el</c>: the DOM element of the tooltip.</description></item>
+/// <item><description><c>rect</c>: <c>{ x, y, width, height }</c> of the graphic element under the pointer, or <c>null</c>.</description></item>
+/// <item><description><c>size</c>: <c>{ contentSize: [width, height], viewSize: [width, height] }</c> of the tooltip and of the chart.</description></item>
+/// </list>
+/// <para>Returns: <c>[x, y]</c> in pixels or percentages, an object with <c>left</c>, <c>top</c>, <c>right</c> or <c>bottom</c>, or a side of the element such as <c>top</c>.</para>
+/// </remarks>
 public readonly struct ShowTipPositionAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

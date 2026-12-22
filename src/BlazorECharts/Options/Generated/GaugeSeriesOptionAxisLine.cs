@@ -14,14 +14,14 @@ namespace BlazorECharts.Options;
 public sealed partial class GaugeSeriesOptionAxisLine : OptionObject
 {
     private GaugeSeriesOptionAxisLineLineStyle? _p0;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. The style of the axis line of gauge chart.</summary>
     public GaugeSeriesOptionAxisLineLineStyle? LineStyle { get => _p0; set => SetProperty(ref _p0, value, "lineStyle"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>roundCap</c>.</summary>
+    /// <summary>Gets or sets <c>roundCap</c>. Whether to add round caps at the end.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? RoundCap { get => _p1; set => SetProperty(ref _p1, value, "roundCap"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the axis line of gauge chart.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p2; set => SetProperty(ref _p2, value, "show"); }
 }

@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>outStream</c>.</summary>
+/// <summary>Projects geometry as a stream, as <c>projection.stream</c> of d3-geo does. Marks a browser callback with the parameters <c>outStream</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>outStream</c>: the stream that receives the projected geometry: <c>point</c>, <c>lineStart</c>, <c>lineEnd</c>, <c>polygonStart</c>, <c>polygonEnd</c> and <c>sphere</c>.</description></item>
+/// </list>
+/// <para>Returns: a stream with the same functions.</para>
+/// </remarks>
 public readonly struct GeoProjectionStreamSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

@@ -13,6 +13,7 @@ running application.
 | Apache ECharts | 6.1.0 | Apache-2.0 | https://github.com/apache/echarts | `js/echarts-6.1.0.js`, the unmodified `dist/echarts.esm.min.mjs` |
 | ZRender | 6.1.0 | BSD-3-Clause | https://github.com/ecomfe/zrender | bundled inside the ECharts module |
 | tslib | 2.3.0 | 0BSD | https://github.com/microsoft/tslib | bundled inside the ECharts module |
+| Apache ECharts documentation | commit 2e15d7c | Apache-2.0 | https://github.com/apache/echarts-doc | first sentences of option, event and action descriptions in the XML documentation, `BlazorECharts.xml` |
 
 Apache ECharts NOTICE:
 

@@ -14,9 +14,9 @@ namespace BlazorECharts.Options;
 public sealed partial class ToolboxDataZoomFeatureOptionIcon : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>back</c>.</summary>
+    /// <summary>Gets or sets <c>back</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Back { get => _p0; set => SetProperty(ref _p0, value, "back"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>zoom</c>.</summary>
+    /// <summary>Gets or sets <c>zoom</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Zoom { get => _p1; set => SetProperty(ref _p1, value, "zoom"); }
 }

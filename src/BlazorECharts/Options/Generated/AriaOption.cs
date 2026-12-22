@@ -18,14 +18,14 @@ public sealed partial class AriaOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public DataOption? Data { get => _p0; set => SetProperty(ref _p0, value, "data"); }
     private AriaOptionDecal? _p1;
-    /// <summary>Gets or sets <c>decal</c>.</summary>
+    /// <summary>Gets or sets <c>decal</c>. Decal patterns are added to series data as an additional hint other than colors to help differentiate the data.</summary>
     public AriaOptionDecal? Decal { get => _p1; set => SetProperty(ref _p1, value, "decal"); }
     private string? _p2;
     /// <summary>Gets or sets <c>description</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Description { get => _p2; set => SetProperty(ref _p2, value, "description"); }
     private bool? _p3;
-    /// <summary>Gets or sets <c>enabled</c>.</summary>
+    /// <summary>Gets or sets <c>enabled</c>. Whether or not aria is turned on.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Enabled { get => _p3; set => SetProperty(ref _p3, value, "enabled"); }
     private GeneralOption? _p4;
@@ -33,7 +33,7 @@ public sealed partial class AriaOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GeneralOption? General { get => _p4; set => SetProperty(ref _p4, value, "general"); }
     private AriaLabelOption? _p5;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. If aria.enabled is set to <c>true</c>, <c>label</c> is enabled by default.</summary>
     public AriaLabelOption? Label { get => _p5; set => SetProperty(ref _p5, value, "label"); }
     private AriaSeriesOption? _p6;
     /// <summary>Gets or sets <c>series</c>.</summary>

@@ -14,52 +14,52 @@ namespace BlazorECharts.Options;
 public sealed partial class LineStyleOption : OptionObject
 {
     private CanvasLineCap? _p0;
-    /// <summary>Gets or sets <c>cap</c>.</summary>
+    /// <summary>Gets or sets <c>cap</c>. To specify how to draw the end points of the line.</summary>
     /// <remarks>ECharts default: <c>'butt'</c>.</remarks>
     public CanvasLineCap? Cap { get => _p0; set => SetProperty(ref _p0, value, "cap"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Line color.</summary>
     /// <remarks>ECharts default: <c>#555</c>.</remarks>
     public ZRColor? Color { get => _p1; set => SetProperty(ref _p1, value, "color"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>dashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>dashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? DashOffset { get => _p2; set => SetProperty(ref _p2, value, "dashOffset"); }
     private CanvasLineJoin? _p3;
-    /// <summary>Gets or sets <c>join</c>.</summary>
+    /// <summary>Gets or sets <c>join</c>. To determine the shape used to join two line segments where they meet.</summary>
     /// <remarks>ECharts default: <c>'bevel'</c>.</remarks>
     public CanvasLineJoin? Join { get => _p3; set => SetProperty(ref _p3, value, "join"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>miterLimit</c>.</summary>
+    /// <summary>Gets or sets <c>miterLimit</c>. To set the miter limit ratio.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? MiterLimit { get => _p4; set => SetProperty(ref _p4, value, "miterLimit"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of the component.</summary>
     public double? Opacity { get => _p5; set => SetProperty(ref _p5, value, "opacity"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     public double? ShadowBlur { get => _p6; set => SetProperty(ref _p6, value, "shadowBlur"); }
     private string? _p7;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p7; set => SetProperty(ref _p7, value, "shadowColor"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p8; set => SetProperty(ref _p8, value, "shadowOffsetX"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p9; set => SetProperty(ref _p9, value, "shadowOffsetY"); }
     private ZRLineType? _p10;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. Line type.</summary>
     /// <remarks>ECharts default: <c>solid</c>.</remarks>
     public ZRLineType? Type { get => _p10; set => SetProperty(ref _p10, value, "type"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Line width.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Width { get => _p11; set => SetProperty(ref _p11, value, "width"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>curveness</c>.</summary>
+    /// <summary>Gets or sets <c>curveness</c>. Edge curvature, which supports value from 0 to 1. The larger the value, the greater the curvature.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Curveness { get => _p12; set => SetProperty(ref _p12, value, "curveness"); }
 }

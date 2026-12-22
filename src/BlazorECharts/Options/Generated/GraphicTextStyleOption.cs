@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class GraphicTextStyleOption : OptionObject
 {
     private TextAlign? _p0;
-    /// <summary>Gets or sets <c>align</c>.</summary>
+    /// <summary>Gets or sets <c>align</c>. Text horizontal alignment.</summary>
     /// <remarks>ECharts default: <c>'left'</c>.</remarks>
     public TextAlign? Align { get => _p0; set => SetProperty(ref _p0, value, "align"); }
     private BackgroundColor? _p1;
@@ -42,7 +42,7 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? BorderWidth { get => _p6; set => SetProperty(ref _p6, value, "borderWidth"); }
     private string? _p7;
-    /// <summary>Gets or sets <c>ellipsis</c>.</summary>
+    /// <summary>Gets or sets <c>ellipsis</c>. When overflow is set to <c>'truncate'</c>, the default is <c>...</c>.</summary>
     public string? Ellipsis { get => _p7; set => SetProperty(ref _p7, value, "ellipsis"); }
     private AnimationOption? _p8;
     /// <summary>Gets or sets <c>enterAnimation</c>.</summary>
@@ -53,7 +53,7 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TextStyleProps? EnterFrom { get => _p9; set => SetProperty(ref _p9, value, "enterFrom"); }
     private string? _p10;
-    /// <summary>Gets or sets <c>fill</c>.</summary>
+    /// <summary>Gets or sets <c>fill</c>. Color filled in this element.</summary>
     /// <remarks>ECharts default: <c>'#000'</c>.</remarks>
     public string? Fill { get => _p10; set => SetProperty(ref _p10, value, "fill"); }
     private double? _p11;
@@ -61,7 +61,7 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? FillOpacity { get => _p11; set => SetProperty(ref _p11, value, "fillOpacity"); }
     private string? _p12;
-    /// <summary>Gets or sets <c>font</c>.</summary>
+    /// <summary>Gets or sets <c>font</c>. Font size, font type, font weight, font color, follow the form of css font.</summary>
     public string? Font { get => _p12; set => SetProperty(ref _p12, value, "font"); }
     private string? _p13;
     /// <summary>Gets or sets <c>fontFamily</c>.</summary>
@@ -92,11 +92,11 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TextStyleProps? LeaveTo { get => _p19; set => SetProperty(ref _p19, value, "leaveTo"); }
     private BorderDash? _p20;
-    /// <summary>Gets or sets <c>lineDash</c>.</summary>
+    /// <summary>Gets or sets <c>lineDash</c>. Sets the line dash pattern used when stroking lines.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public BorderDash? LineDash { get => _p20; set => SetProperty(ref _p20, value, "lineDash"); }
     private double? _p21;
-    /// <summary>Gets or sets <c>lineDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>lineDashOffset</c>. Sets the line dash offset used when stroking lines.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? LineDashOffset { get => _p21; set => SetProperty(ref _p21, value, "lineDashOffset"); }
     private double? _p22;
@@ -108,7 +108,7 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public LineOverflow? LineOverflow { get => _p23; set => SetProperty(ref _p23, value, "lineOverflow"); }
     private double? _p24;
-    /// <summary>Gets or sets <c>lineWidth</c>.</summary>
+    /// <summary>Gets or sets <c>lineWidth</c>. Width of stroke.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? LineWidth { get => _p24; set => SetProperty(ref _p24, value, "lineWidth"); }
     private OneOrMany<double?>? _p25;
@@ -116,11 +116,11 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OneOrMany<double?>? Margin { get => _p25; set => SetProperty(ref _p25, value, "margin"); }
     private double? _p26;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of this element.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Opacity { get => _p26; set => SetProperty(ref _p26, value, "opacity"); }
     private TextOverflow? _p27;
-    /// <summary>Gets or sets <c>overflow</c>.</summary>
+    /// <summary>Gets or sets <c>overflow</c>. When the text content exceeds the width, the text display strategy is: <c>'break'</c>, <c>'breakAll'</c>, <c>'truncate'</c>, <c>'none'</c>.</summary>
     public TextOverflow? Overflow { get => _p27; set => SetProperty(ref _p27, value, "overflow"); }
     private OneOrMany<double?>? _p28;
     /// <summary>Gets or sets <c>padding</c>.</summary>
@@ -131,26 +131,26 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Placeholder { get => _p29; set => SetProperty(ref _p29, value, "placeholder"); }
     private OptionDictionary<TextStylePropsPart?>? _p30;
-    /// <summary>Gets or sets <c>rich</c>.</summary>
+    /// <summary>Gets or sets <c>rich</c>. Rich text styles.</summary>
     public OptionDictionary<TextStylePropsPart?>? Rich { get => _p30; set => SetProperty(ref _p30, value, "rich"); }
     private double? _p31;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Width of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? ShadowBlur { get => _p31; set => SetProperty(ref _p31, value, "shadowBlur"); }
     private string? _p32;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Color of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public string? ShadowColor { get => _p32; set => SetProperty(ref _p32, value, "shadowColor"); }
     private double? _p33;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. X offset of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? ShadowOffsetX { get => _p33; set => SetProperty(ref _p33, value, "shadowOffsetX"); }
     private double? _p34;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Y offset of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? ShadowOffsetY { get => _p34; set => SetProperty(ref _p34, value, "shadowOffsetY"); }
     private string? _p35;
-    /// <summary>Gets or sets <c>stroke</c>.</summary>
+    /// <summary>Gets or sets <c>stroke</c>. Color of stroke.</summary>
     public string? Stroke { get => _p35; set => SetProperty(ref _p35, value, "stroke"); }
     private bool? _p36;
     /// <summary>Gets or sets <c>strokeNoScale</c>.</summary>
@@ -165,7 +165,7 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Tag { get => _p38; set => SetProperty(ref _p38, value, "tag"); }
     private string? _p39;
-    /// <summary>Gets or sets <c>text</c>.</summary>
+    /// <summary>Gets or sets <c>text</c>. Text content.</summary>
     /// <remarks>ECharts default: <c>''</c>.</remarks>
     public string? Text { get => _p39; set => SetProperty(ref _p39, value, "text"); }
     private string? _p40;
@@ -189,7 +189,7 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? TextShadowOffsetY { get => _p44; set => SetProperty(ref _p44, value, "textShadowOffsetY"); }
     private GraphicTextStyleOptionTransition? _p45;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. Can be a single property name or an array of property names.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public GraphicTextStyleOptionTransition? Transition { get => _p45; set => SetProperty(ref _p45, value, "transition"); }
     private double? _p46;
@@ -201,17 +201,17 @@ public sealed partial class GraphicTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? UpdateAnimation { get => _p47; set => SetProperty(ref _p47, value, "updateAnimation"); }
     private TextVerticalAlign? _p48;
-    /// <summary>Gets or sets <c>verticalAlign</c>.</summary>
+    /// <summary>Gets or sets <c>verticalAlign</c>. Text vertical alignment.</summary>
     public TextVerticalAlign? VerticalAlign { get => _p48; set => SetProperty(ref _p48, value, "verticalAlign"); }
     private double? _p49;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Text block width.</summary>
     public double? Width { get => _p49; set => SetProperty(ref _p49, value, "width"); }
     private double? _p50;
-    /// <summary>Gets or sets <c>x</c>.</summary>
+    /// <summary>Gets or sets <c>x</c>. The x value of the left-top corner of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? X { get => _p50; set => SetProperty(ref _p50, value, "x"); }
     private double? _p51;
-    /// <summary>Gets or sets <c>y</c>.</summary>
+    /// <summary>Gets or sets <c>y</c>. The y value of the left-top corner of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Y { get => _p51; set => SetProperty(ref _p51, value, "y"); }
 }

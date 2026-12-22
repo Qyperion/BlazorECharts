@@ -28,10 +28,10 @@ public sealed partial class OptionEncode : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? ItemId { get => _p2; set => SetProperty(ref _p2, value, "itemId"); }
     private NumberOrStringOneOrMany? _p3;
-    /// <summary>Gets or sets <c>itemName</c>.</summary>
+    /// <summary>Gets or sets <c>itemName</c>. Specify the dimension used as the data item name.</summary>
     public NumberOrStringOneOrMany? ItemName { get => _p3; set => SetProperty(ref _p3, value, "itemName"); }
     private NumberOrStringOneOrMany? _p4;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Specify the dimension or dimensions used for the default label content.</summary>
     public NumberOrStringOneOrMany? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private NumberOrStringOneOrMany? _p5;
     /// <summary>Gets or sets <c>seriesName</c>.</summary>

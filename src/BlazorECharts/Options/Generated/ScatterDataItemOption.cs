@@ -14,61 +14,61 @@ namespace BlazorECharts.Options;
 public sealed partial class ScatterDataItemOption : OptionObject
 {
     private ScatterDataItemOptionBlur? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state of single data.</summary>
     public ScatterDataItemOptionBlur? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>childGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>childGroupId</c>. The group ID of the child data of a data item.</summary>
     public NumberOrString? ChildGroupId { get => _p1; set => SetProperty(ref _p1, value, "childGroupId"); }
     private ScatterDataItemOptionEmphasis? _p2;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of single data.</summary>
     public ScatterDataItemOptionEmphasis? Emphasis { get => _p2; set => SetProperty(ref _p2, value, "emphasis"); }
     private NumberOrString? _p3;
-    /// <summary>Gets or sets <c>groupId</c>.</summary>
+    /// <summary>Gets or sets <c>groupId</c>. The group ID of a data item.</summary>
     public NumberOrString? GroupId { get => _p3; set => SetProperty(ref _p3, value, "groupId"); }
     private NumberOrString? _p4;
     /// <summary>Gets or sets <c>id</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p4; set => SetProperty(ref _p4, value, "id"); }
     private StaticItemStyleOption? _p5;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style setting about single data point(bubble).</summary>
     public StaticItemStyleOption? ItemStyle { get => _p5; set => SetProperty(ref _p5, value, "itemStyle"); }
     private SeriesLabelOption? _p6;
     /// <summary>Gets or sets <c>label</c>.</summary>
     public SeriesLabelOption? Label { get => _p6; set => SetProperty(ref _p6, value, "label"); }
     private NumberOrString? _p7;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. The name of data item.</summary>
     public NumberOrString? Name { get => _p7; set => SetProperty(ref _p7, value, "name"); }
     private ScatterDataItemOptionSelect? _p8;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of single data.</summary>
     public ScatterDataItemOptionSelect? Select { get => _p8; set => SetProperty(ref _p8, value, "select"); }
     private bool? _p9;
     /// <summary>Gets or sets <c>selected</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Selected { get => _p9; set => SetProperty(ref _p9, value, "selected"); }
     private string? _p10;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. Symbol of single data.</summary>
     public string? Symbol { get => _p10; set => SetProperty(ref _p10, value, "symbol"); }
     private bool? _p11;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether to keep aspect for symbols in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p11; set => SetProperty(ref _p11, value, "symbolKeepAspect"); }
     private NumberOrStringOneOrMany? _p12;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Offset of single data symbol relative to original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public NumberOrStringOneOrMany? SymbolOffset { get => _p12; set => SetProperty(ref _p12, value, "symbolOffset"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotate degree of single data symbol.</summary>
     public double? SymbolRotate { get => _p13; set => SetProperty(ref _p13, value, "symbolRotate"); }
     private OneOrMany<double?>? _p14;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Single data symbol size.</summary>
     public OneOrMany<double?>? SymbolSize { get => _p14; set => SetProperty(ref _p14, value, "symbolSize"); }
     private OptionDataItemValue? _p15;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. The value of data item.</summary>
     public OptionDataItemValue? Value { get => _p15; set => SetProperty(ref _p15, value, "value"); }
     private LabelLineOption? _p16;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p16; set => SetProperty(ref _p16, value, "labelLine"); }
     private TooltipOption? _p17;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p17; set => SetProperty(ref _p17, value, "tooltip"); }
 }

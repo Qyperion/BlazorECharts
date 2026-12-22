@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>name</c>.</summary>
+/// <summary>Formats a legend item. Marks a browser callback with the parameters <c>name</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>name</c>: the name of the item.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct LegendFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

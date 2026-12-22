@@ -18,7 +18,7 @@ public sealed partial class ChordSeriesOptionEmphasis : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLabelOption? EdgeLabel { get => _p0; set => SetProperty(ref _p0, value, "edgeLabel"); }
     private OptionEmphasisFocus? _p1;
-    /// <summary>Gets or sets <c>focus</c>.</summary>
+    /// <summary>Gets or sets <c>focus</c>. When the data is highlighted, whether to fade out of other data to focus the highlighted.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public OptionEmphasisFocus? Focus { get => _p1; set => SetProperty(ref _p1, value, "focus"); }
     private StaticItemStyleOption? _p2;
@@ -38,11 +38,11 @@ public sealed partial class ChordSeriesOptionEmphasis : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public BooleanOrNumber? Scale { get => _p5; set => SetProperty(ref _p5, value, "scale"); }
     private BlurScope? _p6;
-    /// <summary>Gets or sets <c>blurScope</c>.</summary>
+    /// <summary>Gets or sets <c>blurScope</c>. The range of fade out when <c>focus</c> is enabled.</summary>
     /// <remarks>ECharts default: <c>'coordinateSystem'</c>.</remarks>
     public BlurScope? BlurScope { get => _p6; set => SetProperty(ref _p6, value, "blurScope"); }
     private bool? _p7;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. Whether to disable the emphasis state.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p7; set => SetProperty(ref _p7, value, "disabled"); }
 }

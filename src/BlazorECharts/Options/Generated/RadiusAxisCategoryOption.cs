@@ -19,51 +19,51 @@ public sealed partial class RadiusAxisCategoryOption : OptionObject
     /// <summary>Converts the variant to a single component, as <c>OneOrMany&lt;RadiusAxisOption?>.One</c> does; null converts to a null component.</summary>
     public static implicit operator OneOrMany<RadiusAxisOption?>(RadiusAxisCategoryOption? value) => OneOrMany<RadiusAxisOption?>.One(value);
     private bool? _p0;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Animation { get => _p0; set => SetProperty(ref _p0, value, "animation"); }
     private AnimationDelay? _p1;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p1; set => SetProperty(ref _p1, value, "animationDelay"); }
     private AnimationDelay? _p2;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p2; set => SetProperty(ref _p2, value, "animationDelayUpdate"); }
     private AnimationDuration? _p3;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p3; set => SetProperty(ref _p3, value, "animationDuration"); }
     private AnimationDuration? _p4;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p4; set => SetProperty(ref _p4, value, "animationDurationUpdate"); }
     private AnimationEasing? _p5;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p5; set => SetProperty(ref _p5, value, "animationEasing"); }
     private AnimationEasing? _p6;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p6; set => SetProperty(ref _p6, value, "animationEasingUpdate"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p7; set => SetProperty(ref _p7, value, "animationThreshold"); }
     private CategoryAxisLabelOption? _p8;
-    /// <summary>Gets or sets <c>axisLabel</c>.</summary>
+    /// <summary>Gets or sets <c>axisLabel</c>. Settings related to axis label.</summary>
     public CategoryAxisLabelOption? AxisLabel { get => _p8; set => SetProperty(ref _p8, value, "axisLabel"); }
     private AxisLineOption? _p9;
-    /// <summary>Gets or sets <c>axisLine</c>.</summary>
+    /// <summary>Gets or sets <c>axisLine</c>. Settings related to axis line.</summary>
     public AxisLineOption? AxisLine { get => _p9; set => SetProperty(ref _p9, value, "axisLine"); }
     private CommonAxisPointerOption? _p10;
-    /// <summary>Gets or sets <c>axisPointer</c>.</summary>
+    /// <summary>Gets or sets <c>axisPointer</c>. axisPointer settings on the axis.</summary>
     public CommonAxisPointerOption? AxisPointer { get => _p10; set => SetProperty(ref _p10, value, "axisPointer"); }
     private CategoryAxisTickOption? _p11;
-    /// <summary>Gets or sets <c>axisTick</c>.</summary>
+    /// <summary>Gets or sets <c>axisTick</c>. Settings related to axis tick.</summary>
     public CategoryAxisTickOption? AxisTick { get => _p11; set => SetProperty(ref _p11, value, "axisTick"); }
     private bool? _p12;
-    /// <summary>Gets or sets <c>boundaryGap</c>.</summary>
+    /// <summary>Gets or sets <c>boundaryGap</c>. The boundary gap on both sides of a coordinate axis.</summary>
     public bool? BoundaryGap { get => _p12; set => SetProperty(ref _p12, value, "boundaryGap"); }
     private BreakAreaOption? _p13;
     /// <summary>Gets or sets <c>breakArea</c>.</summary>
@@ -78,7 +78,7 @@ public sealed partial class RadiusAxisCategoryOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AxisBreakOption?[]? Breaks { get => _p15; set => SetProperty(ref _p15, value, "breaks"); }
     private bool? _p16;
-    /// <summary>Gets or sets <c>containShape</c>.</summary>
+    /// <summary>Gets or sets <c>containShape</c>. Whether series shapes should be prevented from overflowing the coordinate system by adding extra margin at the axes edges.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ContainShape { get => _p16; set => SetProperty(ref _p16, value, "containShape"); }
     private CoordinateSystemDataCoord? _p17;
@@ -94,17 +94,17 @@ public sealed partial class RadiusAxisCategoryOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p19; set => SetProperty(ref _p19, value, "coordinateSystemUsage"); }
     private CategoryAxisDataItemOption?[]? _p20;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Category data, available in type: 'category' axis.</summary>
     public CategoryAxisDataItemOption?[]? Data { get => _p20; set => SetProperty(ref _p20, value, "data"); }
     private bool? _p21;
     /// <summary>Gets or sets <c>deduplication</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Deduplication { get => _p21; set => SetProperty(ref _p21, value, "deduplication"); }
     private NumberOrString? _p22;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p22; set => SetProperty(ref _p22, value, "id"); }
     private bool? _p23;
-    /// <summary>Gets or sets <c>inverse</c>.</summary>
+    /// <summary>Gets or sets <c>inverse</c>. Set this to <c>true</c> to invert the axis.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Inverse { get => _p23; set => SetProperty(ref _p23, value, "inverse"); }
     private double? _p24;
@@ -120,26 +120,26 @@ public sealed partial class RadiusAxisCategoryOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? JitterOverlap { get => _p26; set => SetProperty(ref _p26, value, "jitterOverlap"); }
     private Max? _p27;
-    /// <summary>Gets or sets <c>max</c>.</summary>
+    /// <summary>Gets or sets <c>max</c>. The maximum value of axis.</summary>
     public Max? Max { get => _p27; set => SetProperty(ref _p27, value, "max"); }
     private Min? _p28;
-    /// <summary>Gets or sets <c>min</c>.</summary>
+    /// <summary>Gets or sets <c>min</c>. The minimum value of axis.</summary>
     public Min? Min { get => _p28; set => SetProperty(ref _p28, value, "min"); }
     private MinorSplitLineOption? _p29;
-    /// <summary>Gets or sets <c>minorSplitLine</c>.</summary>
+    /// <summary>Gets or sets <c>minorSplitLine</c>. Minor split lines of axis in the grid area.</summary>
     public MinorSplitLineOption? MinorSplitLine { get => _p29; set => SetProperty(ref _p29, value, "minorSplitLine"); }
     private MinorTickOption? _p30;
-    /// <summary>Gets or sets <c>minorTick</c>.</summary>
+    /// <summary>Gets or sets <c>minorTick</c>. Settings related minor ticks.</summary>
     public MinorTickOption? MinorTick { get => _p30; set => SetProperty(ref _p30, value, "minorTick"); }
     private string? _p31;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name of axis.</summary>
     public string? Name { get => _p31; set => SetProperty(ref _p31, value, "name"); }
     private double? _p32;
-    /// <summary>Gets or sets <c>nameGap</c>.</summary>
+    /// <summary>Gets or sets <c>nameGap</c>. Gap between axis name and axis line.</summary>
     /// <remarks>ECharts default: <c>15</c>.</remarks>
     public double? NameGap { get => _p32; set => SetProperty(ref _p32, value, "nameGap"); }
     private NameLocation? _p33;
-    /// <summary>Gets or sets <c>nameLocation</c>.</summary>
+    /// <summary>Gets or sets <c>nameLocation</c>. Location of axis name.</summary>
     /// <remarks>ECharts default: <c>'end'</c>.</remarks>
     public NameLocation? NameLocation { get => _p33; set => SetProperty(ref _p33, value, "nameLocation"); }
     private BooleanOrAuto? _p34;
@@ -147,20 +147,20 @@ public sealed partial class RadiusAxisCategoryOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public BooleanOrAuto? NameMoveOverlap { get => _p34; set => SetProperty(ref _p34, value, "nameMoveOverlap"); }
     private double? _p35;
-    /// <summary>Gets or sets <c>nameRotate</c>.</summary>
+    /// <summary>Gets or sets <c>nameRotate</c>. Rotation of axis name.</summary>
     public double? NameRotate { get => _p35; set => SetProperty(ref _p35, value, "nameRotate"); }
     private AxisNameTextStyleOption? _p36;
-    /// <summary>Gets or sets <c>nameTextStyle</c>.</summary>
+    /// <summary>Gets or sets <c>nameTextStyle</c>. Text style of axis name.</summary>
     public AxisNameTextStyleOption? NameTextStyle { get => _p36; set => SetProperty(ref _p36, value, "nameTextStyle"); }
     private NameTruncateOption? _p37;
-    /// <summary>Gets or sets <c>nameTruncate</c>.</summary>
+    /// <summary>Gets or sets <c>nameTruncate</c>. Truncation of the axis name.</summary>
     public NameTruncateOption? NameTruncate { get => _p37; set => SetProperty(ref _p37, value, "nameTruncate"); }
     private string? _p38;
     /// <summary>Gets or sets <c>polarId</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? PolarId { get => _p38; set => SetProperty(ref _p38, value, "polarId"); }
     private double? _p39;
-    /// <summary>Gets or sets <c>polarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>polarIndex</c>. Index of radial axis in polor coordinate.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? PolarIndex { get => _p39; set => SetProperty(ref _p39, value, "polarIndex"); }
     private bool? _p40;
@@ -168,24 +168,24 @@ public sealed partial class RadiusAxisCategoryOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Show { get => _p40; set => SetProperty(ref _p40, value, "show"); }
     private bool? _p41;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Set this to <c>true</c>, to prevent interaction with the axis.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p41; set => SetProperty(ref _p41, value, "silent"); }
     private SplitAreaOption? _p42;
-    /// <summary>Gets or sets <c>splitArea</c>.</summary>
+    /// <summary>Gets or sets <c>splitArea</c>. Split area of axis in grid area, not shown by default.</summary>
     public SplitAreaOption? SplitArea { get => _p42; set => SetProperty(ref _p42, value, "splitArea"); }
     private SplitLineOption? _p43;
-    /// <summary>Gets or sets <c>splitLine</c>.</summary>
+    /// <summary>Gets or sets <c>splitLine</c>. Split line of axis in grid area.</summary>
     public SplitLineOption? SplitLine { get => _p43; set => SetProperty(ref _p43, value, "splitLine"); }
     private double? _p44;
-    /// <summary>Gets or sets <c>startValue</c>.</summary>
+    /// <summary>Gets or sets <c>startValue</c>. This is the start value of series shapes.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? StartValue { get => _p44; set => SetProperty(ref _p44, value, "startValue"); }
     private AxisTooltipOption? _p45;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. The tooltip configuration for radiusAxis, must set triggerEvent as <c>true</c> and enable global option.tooltip component.</summary>
     public AxisTooltipOption? Tooltip { get => _p45; set => SetProperty(ref _p45, value, "tooltip"); }
     private bool? _p46;
-    /// <summary>Gets or sets <c>triggerEvent</c>.</summary>
+    /// <summary>Gets or sets <c>triggerEvent</c>. Whether to enable to dispatch mouse/touch events to user-registered listeners (i.e., <c>chart.on('xxx', function (event) {})</c>).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? TriggerEvent { get => _p46; set => SetProperty(ref _p46, value, "triggerEvent"); }
     private CategoryAxisType? _p47;
@@ -193,11 +193,11 @@ public sealed partial class RadiusAxisCategoryOption : OptionObject
     /// <remarks>ECharts default: <c>'value'</c>.</remarks>
     public CategoryAxisType? Type { get => _p47; internal set => SetProperty(ref _p47, value, "type"); }
     private double? _p48;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in Radial axis, which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Z { get => _p48; set => SetProperty(ref _p48, value, "z"); }
     private double? _p49;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in Radial axis.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p49; set => SetProperty(ref _p49, value, "zlevel"); }
 }

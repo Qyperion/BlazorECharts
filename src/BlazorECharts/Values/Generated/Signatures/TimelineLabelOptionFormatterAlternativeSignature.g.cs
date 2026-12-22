@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>value</c>, <c>index</c>.</summary>
+/// <summary>Formats a label of the timeline. Marks a browser callback with the parameters <c>value</c>, <c>index</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>value</c>: the item of the timeline data.</description></item>
+/// <item><description><c>index</c>: the index of the item.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct TimelineLabelOptionFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

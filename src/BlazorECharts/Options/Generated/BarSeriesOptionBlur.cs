@@ -14,12 +14,12 @@ namespace BlazorECharts.Options;
 public sealed partial class BarSeriesOptionBlur : OptionObject
 {
     private BarItemStyleOption? _p0;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of , <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public BarItemStyleOption? ItemStyle { get => _p0; set => SetProperty(ref _p0, value, "itemStyle"); }
     private BarLabelOption? _p1;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Text label of , to explain some data information about graphic item like value, name and so on.</summary>
     public BarLabelOption? Label { get => _p1; set => SetProperty(ref _p1, value, "label"); }
     private LabelLineOption? _p2;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p2; set => SetProperty(ref _p2, value, "labelLine"); }
 }

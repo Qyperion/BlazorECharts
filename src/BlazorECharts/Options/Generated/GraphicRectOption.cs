@@ -19,7 +19,7 @@ public sealed partial class GraphicRectOption : OptionObject
     /// <summary>Converts the variant to a single component, as <c>OneOrMany&lt;GraphicOption?>.One</c> does; null converts to a null component.</summary>
     public static implicit operator OneOrMany<GraphicOption?>(GraphicRectOption? value) => OneOrMany<GraphicOption?>.One(value);
     private GraphicElementAction? _p0;
-    /// <summary>Gets or sets <c>$action</c>.</summary>
+    /// <summary>Gets or sets <c>$action</c>. Specify the operation should be performed to the element when calling <c>setOption</c>.</summary>
     /// <remarks>ECharts default: <c>'merge'</c>.</remarks>
     public GraphicElementAction? Action { get => _p0; set => SetProperty(ref _p0, value, "$action"); }
     private double? _p1;
@@ -31,11 +31,11 @@ public sealed partial class GraphicRectOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? AnchorY { get => _p2; set => SetProperty(ref _p2, value, "anchorY"); }
     private NumberOrString? _p3;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Specify how to be positioned in its parent.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? Bottom { get => _p3; set => SetProperty(ref _p3, value, "bottom"); }
     private Bounding? _p4;
-    /// <summary>Gets or sets <c>bounding</c>.</summary>
+    /// <summary>Gets or sets <c>bounding</c>. Used to specify whether the entire transformed element (containing children if is group) is confined in its container.</summary>
     /// <remarks>ECharts default: <c>'all'</c>.</remarks>
     public Bounding? Bounding { get => _p4; set => SetProperty(ref _p4, value, "bounding"); }
     private GraphicElementItem?[]? _p5;
@@ -47,48 +47,48 @@ public sealed partial class GraphicRectOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ClipPath? ClipPath { get => _p6; set => SetProperty(ref _p6, value, "clipPath"); }
     private string? _p7;
-    /// <summary>Gets or sets <c>cursor</c>.</summary>
+    /// <summary>Gets or sets <c>cursor</c>. The mouse style when mouse hovers over an element, the same as <c>cursor</c> property in <c>CSS</c>.</summary>
     /// <remarks>ECharts default: <c>pointer</c>.</remarks>
     public string? Cursor { get => _p7; set => SetProperty(ref _p7, value, "cursor"); }
     private Draggable? _p8;
-    /// <summary>Gets or sets <c>draggable</c>.</summary>
+    /// <summary>Gets or sets <c>draggable</c>. Whether the element is draggable.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public Draggable? Draggable { get => _p8; set => SetProperty(ref _p8, value, "draggable"); }
     private AnimationOption? _p9;
-    /// <summary>Gets or sets <c>enterAnimation</c>.</summary>
+    /// <summary>Gets or sets <c>enterAnimation</c>. Configurations of enter animation.</summary>
     public AnimationOption? EnterAnimation { get => _p9; set => SetProperty(ref _p9, value, "enterAnimation"); }
     private GraphicRectOptionEnterFrom? _p10;
-    /// <summary>Gets or sets <c>enterFrom</c>.</summary>
+    /// <summary>Gets or sets <c>enterFrom</c>. Initial properties for enter animation.</summary>
     public GraphicRectOptionEnterFrom? EnterFrom { get => _p10; set => SetProperty(ref _p10, value, "enterFrom"); }
     private Hv? _p11;
     /// <summary>Gets or sets <c>hv</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public Hv? Hv { get => _p11; set => SetProperty(ref _p11, value, "hv"); }
     private NumberOrString? _p12;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p12; set => SetProperty(ref _p12, value, "id"); }
     private bool? _p13;
-    /// <summary>Gets or sets <c>ignore</c>.</summary>
+    /// <summary>Gets or sets <c>ignore</c>. Whether the element is totally ignored (neither render nor listen events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Ignore { get => _p13; set => SetProperty(ref _p13, value, "ignore"); }
     private InfoOption? _p14;
-    /// <summary>Gets or sets <c>info</c>.</summary>
+    /// <summary>Gets or sets <c>info</c>. User defined data, can be visited in event listeners.</summary>
     public InfoOption? Info { get => _p14; set => SetProperty(ref _p14, value, "info"); }
     private bool? _p15;
-    /// <summary>Gets or sets <c>invisible</c>.</summary>
+    /// <summary>Gets or sets <c>invisible</c>. Whether the element is invisible.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Invisible { get => _p15; set => SetProperty(ref _p15, value, "invisible"); }
     private OneOrMany<GraphicRectOptionKeyframeAnimationItem>? _p16;
-    /// <summary>Gets or sets <c>keyframeAnimation</c>.</summary>
+    /// <summary>Gets or sets <c>keyframeAnimation</c>. Configurations of keyframe based animation.</summary>
     public OneOrMany<GraphicRectOptionKeyframeAnimationItem>? KeyframeAnimation { get => _p16; set => SetProperty(ref _p16, value, "keyframeAnimation"); }
     private AnimationOption? _p17;
-    /// <summary>Gets or sets <c>leaveAnimation</c>.</summary>
+    /// <summary>Gets or sets <c>leaveAnimation</c>. Configurations of leave animation.</summary>
     public AnimationOption? LeaveAnimation { get => _p17; set => SetProperty(ref _p17, value, "leaveAnimation"); }
     private GraphicRectOptionEnterFrom? _p18;
-    /// <summary>Gets or sets <c>leaveTo</c>.</summary>
+    /// <summary>Gets or sets <c>leaveTo</c>. End properties for leave animation.</summary>
     public GraphicRectOptionEnterFrom? LeaveTo { get => _p18; set => SetProperty(ref _p18, value, "leaveTo"); }
     private NumberOrString? _p19;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Specify how to be positioned in its parent.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? Left { get => _p19; set => SetProperty(ref _p19, value, "left"); }
     private string? _p20;
@@ -143,11 +143,11 @@ public sealed partial class GraphicRectOption : OptionObject
     /// <summary>Gets or sets <c>onmousewheel</c>.</summary>
     public JsFunction<GraphicOnClickSignature>? OnMouseWheel { get => _p35; set => SetProperty(ref _p35, value, "onmousewheel"); }
     private double? _p36;
-    /// <summary>Gets or sets <c>originX</c>.</summary>
+    /// <summary>Gets or sets <c>originX</c>. X value of element scale and rotation origin.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? OriginX { get => _p36; set => SetProperty(ref _p36, value, "originX"); }
     private double? _p37;
-    /// <summary>Gets or sets <c>originY</c>.</summary>
+    /// <summary>Gets or sets <c>originY</c>. Y value of element scale and rotation origin.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? OriginY { get => _p37; set => SetProperty(ref _p37, value, "originY"); }
     private NumberOrString? _p38;
@@ -159,26 +159,26 @@ public sealed partial class GraphicRectOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GraphicElementItem? ParentOption { get => _p39; set => SetProperty(ref _p39, value, "parentOption"); }
     private NumberOrString? _p40;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Specify how to be positioned in its parent.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? Right { get => _p40; set => SetProperty(ref _p40, value, "right"); }
     private double? _p41;
-    /// <summary>Gets or sets <c>rotation</c>.</summary>
+    /// <summary>Gets or sets <c>rotation</c>. Degree value of rotation.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Rotation { get => _p41; set => SetProperty(ref _p41, value, "rotation"); }
     private double? _p42;
-    /// <summary>Gets or sets <c>scaleX</c>.</summary>
+    /// <summary>Gets or sets <c>scaleX</c>. Scale on x.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? ScaleX { get => _p42; set => SetProperty(ref _p42, value, "scaleX"); }
     private double? _p43;
-    /// <summary>Gets or sets <c>scaleY</c>.</summary>
+    /// <summary>Gets or sets <c>scaleY</c>. Scale on y.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? ScaleY { get => _p43; set => SetProperty(ref _p43, value, "scaleY"); }
     private GraphicRectShape? _p44;
     /// <summary>Gets or sets <c>shape</c>.</summary>
     public GraphicRectShape? Shape { get => _p44; set => SetProperty(ref _p44, value, "shape"); }
     private bool? _p45;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether response to mouse events / touch events.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p45; set => SetProperty(ref _p45, value, "silent"); }
     private double? _p46;
@@ -190,24 +190,24 @@ public sealed partial class GraphicRectOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? SkewY { get => _p47; set => SetProperty(ref _p47, value, "skewY"); }
     private PathStyleOption? _p48;
-    /// <summary>Gets or sets <c>style</c>.</summary>
+    /// <summary>Gets or sets <c>style</c>. More attributes in <c>style</c> (for example, rich text), see the <c>style</c> related attributes in zrender/graphic/Displayable.</summary>
     public PathStyleOption? Style { get => _p48; set => SetProperty(ref _p48, value, "style"); }
     private ElementTextConfig? _p49;
     /// <summary>Gets or sets <c>textConfig</c>.</summary>
     public ElementTextConfig? TextConfig { get => _p49; set => SetProperty(ref _p49, value, "textConfig"); }
     private GraphicComponentZRPathOptionTextContent? _p50;
-    /// <summary>Gets or sets <c>textContent</c>.</summary>
+    /// <summary>Gets or sets <c>textContent</c>. Text block attached to an element and layout based on the element by <c>textConfig</c>.</summary>
     public GraphicComponentZRPathOptionTextContent? TextContent { get => _p50; set => SetProperty(ref _p50, value, "textContent"); }
     private GraphicTextOptionTooltip? _p51;
     /// <summary>Gets or sets <c>tooltip</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GraphicTextOptionTooltip? Tooltip { get => _p51; set => SetProperty(ref _p51, value, "tooltip"); }
     private NumberOrString? _p52;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Specify how to be positioned in its parent.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? Top { get => _p52; set => SetProperty(ref _p52, value, "top"); }
     private PathTransition? _p53;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. You can specify that all properties have transition animations turned on with `'all'', or you can specify a single property or an array of properties.</summary>
     /// <remarks>ECharts default: <c>['x', 'y']</c>.</remarks>
     public PathTransition? Transition { get => _p53; set => SetProperty(ref _p53, value, "transition"); }
     private GraphicRectOptionType? _p54;
@@ -215,18 +215,18 @@ public sealed partial class GraphicRectOption : OptionObject
     /// <remarks>ECharts default: <c>rect</c>.</remarks>
     public GraphicRectOptionType? Type { get => _p54; internal set => SetProperty(ref _p54, value, "type"); }
     private AnimationOption? _p55;
-    /// <summary>Gets or sets <c>updateAnimation</c>.</summary>
+    /// <summary>Gets or sets <c>updateAnimation</c>. Configurations of update animation.</summary>
     public AnimationOption? UpdateAnimation { get => _p55; set => SetProperty(ref _p55, value, "updateAnimation"); }
     private double? _p56;
-    /// <summary>Gets or sets <c>x</c>.</summary>
+    /// <summary>Gets or sets <c>x</c>. X position of element.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? X { get => _p56; set => SetProperty(ref _p56, value, "x"); }
     private double? _p57;
-    /// <summary>Gets or sets <c>y</c>.</summary>
+    /// <summary>Gets or sets <c>y</c>. Y position of element.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Y { get => _p57; set => SetProperty(ref _p57, value, "y"); }
     private double? _p58;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. Z value of the elements, determine the overlap order.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Z { get => _p58; set => SetProperty(ref _p58, value, "z"); }
     private double? _p59;
@@ -234,13 +234,13 @@ public sealed partial class GraphicRectOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Z2 { get => _p59; set => SetProperty(ref _p59, value, "z2"); }
     private double? _p60;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. Determine which canvas layer this element should be in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p60; set => SetProperty(ref _p60, value, "zlevel"); }
     private JsFunction<GraphicOnClickSignature>? _p61;
     /// <summary>Gets or sets <c>onmouseover</c>.</summary>
     public JsFunction<GraphicOnClickSignature>? OnMouseOver { get => _p61; set => SetProperty(ref _p61, value, "onmouseover"); }
     private JsFunction<GraphicRectOptionDuringSignature>? _p62;
-    /// <summary>Gets or sets <c>during</c>.</summary>
+    /// <summary>Gets or sets <c>during</c>. <c>during</c> callback enable users to set props to an element in each animation frame.</summary>
     public JsFunction<GraphicRectOptionDuringSignature>? During { get => _p62; set => SetProperty(ref _p62, value, "during"); }
 }

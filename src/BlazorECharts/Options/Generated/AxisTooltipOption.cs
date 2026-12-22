@@ -14,45 +14,45 @@ namespace BlazorECharts.Options;
 public sealed partial class AxisTooltipOption : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the tooltip.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Show { get => _p0; set => SetProperty(ref _p0, value, "show"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. The background color of tooltip's floating layer.</summary>
     /// <remarks>ECharts default: <c>'rgba(50,50,50,0.7)'</c>.</remarks>
     public string? BackgroundColor { get => _p1; set => SetProperty(ref _p1, value, "backgroundColor"); }
     private string? _p2;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. The border color of tooltip's floating layer.</summary>
     /// <remarks>ECharts default: <c>'#333'</c>.</remarks>
     public string? BorderColor { get => _p2; set => SetProperty(ref _p2, value, "borderColor"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. The border width of tooltip's floating layer.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderWidth { get => _p3; set => SetProperty(ref _p3, value, "borderWidth"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>extraCssText</c>.</summary>
+    /// <summary>Gets or sets <c>extraCssText</c>. Extra CSS style for floating layer.</summary>
     public string? ExtraCssText { get => _p4; set => SetProperty(ref _p4, value, "extraCssText"); }
     private TooltipFormatter? _p5;
-    /// <summary>Gets or sets <c>formatter</c>.</summary>
+    /// <summary>Gets or sets <c>formatter</c>. The content formatter of tooltip's floating layer which supports string template and callback function.</summary>
     public TooltipFormatter? Formatter { get => _p5; set => SetProperty(ref _p5, value, "formatter"); }
     private OneOrMany<double?>? _p6;
-    /// <summary>Gets or sets <c>padding</c>.</summary>
+    /// <summary>Gets or sets <c>padding</c>. The spacing around the The floating layer of tooltip content, specified in pixels (<c>px</c>).</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public OneOrMany<double?>? Padding { get => _p6; set => SetProperty(ref _p6, value, "padding"); }
     private TooltipPosition? _p7;
-    /// <summary>Gets or sets <c>position</c>.</summary>
+    /// <summary>Gets or sets <c>position</c>. The position of the tooltip's floating layer, which would follow the position of mouse by default.</summary>
     public TooltipPosition? Position { get => _p7; set => SetProperty(ref _p7, value, "position"); }
     private TooltipTextStyleOption? _p8;
-    /// <summary>Gets or sets <c>textStyle</c>.</summary>
+    /// <summary>Gets or sets <c>textStyle</c>. The text style of tooltip's floating layer.</summary>
     public TooltipTextStyleOption? TextStyle { get => _p8; set => SetProperty(ref _p8, value, "textStyle"); }
     private TooltipAxisPointerOption? _p9;
-    /// <summary>Gets or sets <c>axisPointer</c>.</summary>
+    /// <summary>Gets or sets <c>axisPointer</c>. Configuration item for axisPointer.</summary>
     public TooltipAxisPointerOption? AxisPointer { get => _p9; set => SetProperty(ref _p9, value, "axisPointer"); }
     private TooltipTrigger? _p10;
-    /// <summary>Gets or sets <c>trigger</c>.</summary>
+    /// <summary>Gets or sets <c>trigger</c>. Type of triggering.</summary>
     /// <remarks>ECharts default: <c>'item'</c>.</remarks>
     public TooltipTrigger? Trigger { get => _p10; set => SetProperty(ref _p10, value, "trigger"); }
     private JsFunction<TooltipValueFormatterSignature>? _p11;
-    /// <summary>Gets or sets <c>valueFormatter</c>.</summary>
+    /// <summary>Gets or sets <c>valueFormatter</c>. Callback function for formatting the value section in tooltip.</summary>
     public JsFunction<TooltipValueFormatterSignature>? ValueFormatter { get => _p11; set => SetProperty(ref _p11, value, "valueFormatter"); }
 }

@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>value</c>, <c>valueStr</c>.</summary>
+/// <summary>Formats a label of the data zoom slider. Marks a browser callback with the parameters <c>value</c>, <c>valueStr</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>value</c>: the value on the axis; on a category axis the index of the category.</description></item>
+/// <item><description><c>valueStr</c>: its default text.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct SliderDataZoomOptionLabelFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

@@ -21,7 +21,7 @@ public sealed partial class SankeyEdgeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? ChildGroupId { get => _p1; set => SetProperty(ref _p1, value, "childGroupId"); }
     private SeriesLabelOption? _p2;
-    /// <summary>Gets or sets <c>edgeLabel</c>.</summary>
+    /// <summary>Gets or sets <c>edgeLabel</c>. The label style of each edge/link.</summary>
     public SeriesLabelOption? EdgeLabel { get => _p2; set => SetProperty(ref _p2, value, "edgeLabel"); }
     private SankeyEdgeItemOptionEmphasis? _p3;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
@@ -39,7 +39,7 @@ public sealed partial class SankeyEdgeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p6; set => SetProperty(ref _p6, value, "id"); }
     private SankeyEdgeStyleOption? _p7;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. The line style of edge.</summary>
     public SankeyEdgeStyleOption? LineStyle { get => _p7; set => SetProperty(ref _p7, value, "lineStyle"); }
     private NumberOrString? _p8;
     /// <summary>Gets or sets <c>name</c>.</summary>
@@ -53,15 +53,15 @@ public sealed partial class SankeyEdgeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Selected { get => _p10; set => SetProperty(ref _p10, value, "selected"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>source</c>.</summary>
+    /// <summary>Gets or sets <c>source</c>. The name of source node of edge.</summary>
     public NumberOrString? Source { get => _p11; set => SetProperty(ref _p11, value, "source"); }
     private NumberOrString? _p12;
-    /// <summary>Gets or sets <c>target</c>.</summary>
+    /// <summary>Gets or sets <c>target</c>. The name of target node of edge.</summary>
     public NumberOrString? Target { get => _p12; set => SetProperty(ref _p12, value, "target"); }
     private OptionDataValueNumericOneOrMany? _p13;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. The value of edge, which decides the width of edge.</summary>
     public OptionDataValueNumericOneOrMany? Value { get => _p13; set => SetProperty(ref _p13, value, "value"); }
     private TooltipOption? _p14;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p14; set => SetProperty(ref _p14, value, "tooltip"); }
 }

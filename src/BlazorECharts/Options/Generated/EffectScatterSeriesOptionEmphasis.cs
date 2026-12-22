@@ -14,15 +14,15 @@ namespace BlazorECharts.Options;
 public sealed partial class EffectScatterSeriesOptionEmphasis : OptionObject
 {
     private BlurScope? _p0;
-    /// <summary>Gets or sets <c>blurScope</c>.</summary>
+    /// <summary>Gets or sets <c>blurScope</c>. The range of fade out when <c>focus</c> is enabled.</summary>
     /// <remarks>ECharts default: <c>'coordinateSystem'</c>.</remarks>
     public BlurScope? BlurScope { get => _p0; set => SetProperty(ref _p0, value, "blurScope"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. Whether to disable the emphasis state.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p1; set => SetProperty(ref _p1, value, "disabled"); }
     private EmphasisFocus? _p2;
-    /// <summary>Gets or sets <c>focus</c>.</summary>
+    /// <summary>Gets or sets <c>focus</c>. When the data is highlighted, whether to fade out of other data to focus the highlighted.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public EmphasisFocus? Focus { get => _p2; set => SetProperty(ref _p2, value, "focus"); }
     private ItemStyleOption? _p3;
@@ -32,10 +32,10 @@ public sealed partial class EffectScatterSeriesOptionEmphasis : OptionObject
     /// <summary>Gets or sets <c>label</c>.</summary>
     public SeriesLabelOption? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private BooleanOrNumber? _p5;
-    /// <summary>Gets or sets <c>scale</c>.</summary>
+    /// <summary>Gets or sets <c>scale</c>. Whether to scale to highlight the data in emphasis state.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public BooleanOrNumber? Scale { get => _p5; set => SetProperty(ref _p5, value, "scale"); }
     private LabelLineOption? _p6;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p6; set => SetProperty(ref _p6, value, "labelLine"); }
 }

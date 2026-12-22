@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>index</c>, <c>count</c>.</summary>
+/// <summary>Computes the delay of an element of a universal transition. Marks a browser callback with the parameters <c>index</c>, <c>count</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>index</c>: the index of the element.</description></item>
+/// <item><description><c>count</c>: the number of elements.</description></item>
+/// </list>
+/// <para>Returns: milliseconds.</para>
+/// </remarks>
 public readonly struct UniversalTransitionOptionDelaySignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

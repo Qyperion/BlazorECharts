@@ -17,33 +17,33 @@ public sealed partial class ToolboxMagicTypeFeatureOption : OptionObject
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
     public ToolboxFeatureEmphasisOption? Emphasis { get => _p0; set => SetProperty(ref _p0, value, "emphasis"); }
     private ToolboxMagicTypeFeatureOptionIcon? _p1;
-    /// <summary>Gets or sets <c>icon</c>.</summary>
+    /// <summary>Gets or sets <c>icon</c>. The different types of icon path , which could be configurated individually.</summary>
     public ToolboxMagicTypeFeatureOptionIcon? Icon { get => _p1; set => SetProperty(ref _p1, value, "icon"); }
     private OptionDictionary<DisplayState?>? _p2;
     /// <summary>Gets or sets <c>iconStatus</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDictionary<DisplayState?>? IconStatus { get => _p2; set => SetProperty(ref _p2, value, "iconStatus"); }
     private IconStyle? _p3;
-    /// <summary>Gets or sets <c>iconStyle</c>.</summary>
+    /// <summary>Gets or sets <c>iconStyle</c>. The style setting of magic type switching icon.</summary>
     public IconStyle? IconStyle { get => _p3; set => SetProperty(ref _p3, value, "iconStyle"); }
     private JsFunction<OnClickSignature>? _p4;
     /// <summary>Gets or sets <c>onclick</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public JsFunction<OnClickSignature>? OnClick { get => _p4; set => SetProperty(ref _p4, value, "onclick"); }
     private ToolboxMagicTypeFeatureOptionOption? _p5;
-    /// <summary>Gets or sets <c>option</c>.</summary>
+    /// <summary>Gets or sets <c>option</c>. Configuration item for each type, which will be used when switching to certain type.</summary>
     public ToolboxMagicTypeFeatureOptionOption? Option { get => _p5; set => SetProperty(ref _p5, value, "option"); }
     private ToolboxMagicTypeFeatureOptionSeriesIndex? _p6;
-    /// <summary>Gets or sets <c>seriesIndex</c>.</summary>
+    /// <summary>Gets or sets <c>seriesIndex</c>. Series list for each type.</summary>
     public ToolboxMagicTypeFeatureOptionSeriesIndex? SeriesIndex { get => _p6; set => SetProperty(ref _p6, value, "seriesIndex"); }
     private bool? _p7;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the tool.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p7; set => SetProperty(ref _p7, value, "show"); }
     private ToolboxMagicTypeFeatureOptionTitle? _p8;
-    /// <summary>Gets or sets <c>title</c>.</summary>
+    /// <summary>Gets or sets <c>title</c>. Title for different types, can be configured separately.</summary>
     public ToolboxMagicTypeFeatureOptionTitle? Title { get => _p8; set => SetProperty(ref _p8, value, "title"); }
     private ToolboxMagicTypeFeatureOptionTypeItem?[]? _p9;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. Enabled magic types, including <c>'line'</c> (for line charts), <c>'bar'</c> (for bar charts), <c>'stack'</c> (for stacked charts).</summary>
     public ToolboxMagicTypeFeatureOptionTypeItem?[]? Type { get => _p9; set => SetProperty(ref _p9, value, "type"); }
 }

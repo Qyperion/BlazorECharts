@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>name</c>, <c>indicatorOpt</c>.</summary>
+/// <summary>Formats the name of a radar indicator. Marks a browser callback with the parameters <c>name</c>, <c>indicatorOpt</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>name</c>: the name.</description></item>
+/// <item><description><c>indicatorOpt</c>: the option of the indicator, such as <c>min</c> and <c>max</c>.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct RadarOptionAxisNameFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

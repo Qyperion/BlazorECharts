@@ -26,17 +26,17 @@ public sealed partial class BrushOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? BmapName { get => _p2; set => SetProperty(ref _p2, value, "bmapName"); }
     private BrushOptionBrushLink? _p3;
-    /// <summary>Gets or sets <c>brushLink</c>.</summary>
+    /// <summary>Gets or sets <c>brushLink</c>. Links interaction between selected items in different series.</summary>
     public BrushOptionBrushLink? BrushLink { get => _p3; set => SetProperty(ref _p3, value, "brushLink"); }
     private BrushMode? _p4;
-    /// <summary>Gets or sets <c>brushMode</c>.</summary>
+    /// <summary>Gets or sets <c>brushMode</c>. Default brush mode, whose value can be.</summary>
     /// <remarks>ECharts default: <c>'single'</c>.</remarks>
     public BrushMode? BrushMode { get => _p4; set => SetProperty(ref _p4, value, "brushMode"); }
     private BrushOptionBrushStyle? _p5;
-    /// <summary>Gets or sets <c>brushStyle</c>.</summary>
+    /// <summary>Gets or sets <c>brushStyle</c>. Default brush style, whose value is.</summary>
     public BrushOptionBrushStyle? BrushStyle { get => _p5; set => SetProperty(ref _p5, value, "brushStyle"); }
     private BrushTypeUncertain? _p6;
-    /// <summary>Gets or sets <c>brushType</c>.</summary>
+    /// <summary>Gets or sets <c>brushType</c>. Default type of brush.</summary>
     /// <remarks>ECharts default: <c>'rect'</c>.</remarks>
     public BrushTypeUncertain? BrushType { get => _p6; set => SetProperty(ref _p6, value, "brushType"); }
     private CoordinateSystemDataCoord? _p7;
@@ -68,7 +68,7 @@ public sealed partial class BrushOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? GeoId { get => _p13; set => SetProperty(ref _p13, value, "geoId"); }
     private ModelFinderIndexQuery? _p14;
-    /// <summary>Gets or sets <c>geoIndex</c>.</summary>
+    /// <summary>Gets or sets <c>geoIndex</c>. Assigns which of the geo can use brush selecting.</summary>
     public ModelFinderIndexQuery? GeoIndex { get => _p14; set => SetProperty(ref _p14, value, "geoIndex"); }
     private NumberOrStringOneOrMany? _p15;
     /// <summary>Gets or sets <c>geoName</c>.</summary>
@@ -87,10 +87,10 @@ public sealed partial class BrushOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? GridName { get => _p18; set => SetProperty(ref _p18, value, "gridName"); }
     private NumberOrString? _p19;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p19; set => SetProperty(ref _p19, value, "id"); }
     private VisualOptionUnit? _p20;
-    /// <summary>Gets or sets <c>inBrush</c>.</summary>
+    /// <summary>Gets or sets <c>inBrush</c>. Defines visual effects of items in selection.</summary>
     public VisualOptionUnit? InBrush { get => _p20; set => SetProperty(ref _p20, value, "inBrush"); }
     private NumberOrStringOneOrMany? _p21;
     /// <summary>Gets or sets <c>matrixId</c>.</summary>
@@ -109,10 +109,10 @@ public sealed partial class BrushOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p24; set => SetProperty(ref _p24, value, "name"); }
     private VisualOptionUnit? _p25;
-    /// <summary>Gets or sets <c>outOfBrush</c>.</summary>
+    /// <summary>Gets or sets <c>outOfBrush</c>. Defines visual effects of items out of selection.</summary>
     public VisualOptionUnit? OutOfBrush { get => _p25; set => SetProperty(ref _p25, value, "outOfBrush"); }
     private bool? _p26;
-    /// <summary>Gets or sets <c>removeOnClick</c>.</summary>
+    /// <summary>Gets or sets <c>removeOnClick</c>. Defined whether clearing all select-boxes on click is enabled when brush.brushMode is <c>'single'</c>.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? RemoveOnClick { get => _p26; set => SetProperty(ref _p26, value, "removeOnClick"); }
     private NumberOrStringOneOrMany? _p27;
@@ -120,7 +120,7 @@ public sealed partial class BrushOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? SeriesId { get => _p27; set => SetProperty(ref _p27, value, "seriesId"); }
     private ModelFinderIndexQuery? _p28;
-    /// <summary>Gets or sets <c>seriesIndex</c>.</summary>
+    /// <summary>Gets or sets <c>seriesIndex</c>. Assigns which of the series can use brush selecting, whose value can be.</summary>
     /// <remarks>ECharts default: <c>'all'</c>.</remarks>
     public ModelFinderIndexQuery? SeriesIndex { get => _p28; set => SetProperty(ref _p28, value, "seriesIndex"); }
     private NumberOrStringOneOrMany? _p29;
@@ -128,19 +128,19 @@ public sealed partial class BrushOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? SeriesName { get => _p29; set => SetProperty(ref _p29, value, "seriesName"); }
     private double? _p30;
-    /// <summary>Gets or sets <c>throttleDelay</c>.</summary>
+    /// <summary>Gets or sets <c>throttleDelay</c>. <c>0</c> for disabling throttle.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ThrottleDelay { get => _p30; set => SetProperty(ref _p30, value, "throttleDelay"); }
     private BrushOptionThrottleType? _p31;
-    /// <summary>Gets or sets <c>throttleType</c>.</summary>
+    /// <summary>Gets or sets <c>throttleType</c>. By default, <c>brushSelected</c> is always triggered when selection-box is selected or moved, to tell the outside about the event.</summary>
     /// <remarks>ECharts default: <c>'fixRate'</c>.</remarks>
     public BrushOptionThrottleType? ThrottleType { get => _p31; set => SetProperty(ref _p31, value, "throttleType"); }
     private BrushToolboxIconType?[]? _p32;
-    /// <summary>Gets or sets <c>toolbox</c>.</summary>
+    /// <summary>Gets or sets <c>toolbox</c>. Use the buttons in toolbox.</summary>
     /// <remarks>ECharts default: <c>['rect', 'polygon', 'keep', 'clear']</c>.</remarks>
     public BrushToolboxIconType?[]? Toolbox { get => _p32; set => SetProperty(ref _p32, value, "toolbox"); }
     private bool? _p33;
-    /// <summary>Gets or sets <c>transformable</c>.</summary>
+    /// <summary>Gets or sets <c>transformable</c>. Determines whether a selected box can be changed in shape or translated.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Transformable { get => _p33; set => SetProperty(ref _p33, value, "transformable"); }
     private string? _p34;
@@ -152,7 +152,7 @@ public sealed partial class BrushOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? XAxisId { get => _p35; set => SetProperty(ref _p35, value, "xAxisId"); }
     private ModelFinderIndexQuery? _p36;
-    /// <summary>Gets or sets <c>xAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>xAxisIndex</c>. Assigns which of the xAxisIndex can use brush selecting.</summary>
     public ModelFinderIndexQuery? XAxisIndex { get => _p36; set => SetProperty(ref _p36, value, "xAxisIndex"); }
     private NumberOrStringOneOrMany? _p37;
     /// <summary>Gets or sets <c>xAxisName</c>.</summary>
@@ -163,14 +163,14 @@ public sealed partial class BrushOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? YAxisId { get => _p38; set => SetProperty(ref _p38, value, "yAxisId"); }
     private ModelFinderIndexQuery? _p39;
-    /// <summary>Gets or sets <c>yAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>yAxisIndex</c>. Assigns which of the yAxisIndex can use brush selecting.</summary>
     public ModelFinderIndexQuery? YAxisIndex { get => _p39; set => SetProperty(ref _p39, value, "yAxisIndex"); }
     private NumberOrStringOneOrMany? _p40;
     /// <summary>Gets or sets <c>yAxisName</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? YAxisName { get => _p40; set => SetProperty(ref _p40, value, "yAxisName"); }
     private double? _p41;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. z-index of brush cover box.</summary>
     /// <remarks>ECharts default: <c>10000</c>.</remarks>
     public double? Z { get => _p41; set => SetProperty(ref _p41, value, "z"); }
     private double? _p42;

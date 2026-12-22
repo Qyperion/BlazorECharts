@@ -23,7 +23,8 @@ import {
 } from './generation-model.ts';
 import { shardJson } from './sharded-json.ts';
 import { anyOf, emitRegistry, emitSerializer, matches, nullOr, read } from './emit-serializers.ts';
-import { emitSignature } from './emit-signatures.ts';
+import { optionDocs } from './api-docs.ts';
+import { emitSignature, signatureDocs } from './emit-signatures.ts';
 import { emitEventsActions } from './emit-events-actions.ts';
 import { createInstanceMethodReport, instanceMethodMarkdown } from './instance-methods.ts';
 import { emitGlobalMethods } from './global-methods.ts';
@@ -659,6 +660,7 @@ export function generate(
   const documentedMembers = new Map<string, MemberDoc>();
   const modelPaths = new Map<string, Map<string, number>>();
   const optionRoot = records.get(config.roots[0].recordId)!.type;
+  const summaryOf = optionDocs();
   for (const r of schema.records)
     if (r.kind === 'documented' && r.publicPath.startsWith('option.')) {
       const route = componentRoute(types, optionRoot, r.publicPath, config.componentVariants, config.optionRouteAliases);
@@ -669,6 +671,12 @@ export function generate(
         if (e.name !== '@' && (!doc.path || path.length < doc.path.length || path.length === doc.path.length && path < doc.path)) {
           doc.path = path;
           doc.defaultValue = r.inventory?.defaultValue;
+        }
+
+        const summary = e.name === '@' ? undefined : summaryOf(r.publicPath, r.inventory?.descriptionHash);
+        if (summary) {
+          doc.summaries ??= new Map();
+          doc.summaries.set(summary, (doc.summaries.get(summary) ?? 0) + 1);
         }
 
         documentedMembers.set(key, doc);
@@ -684,6 +692,7 @@ export function generate(
     (a, b) => a.name!.localeCompare(b.name!, 'en')
   );
   const models = unique.filter(s => s.kind === 'model');
+  const callbackDocs = signatureDocs(unique, config.signatureDocs);
 
   // A locked name stays published: keep its route while the type is still reached through it.
   const lockOut: TypeNameLock = {};
@@ -737,7 +746,7 @@ export function generate(
       files.set(shape.file, emitValue(shape));
     } else if (shape.kind === 'function') {
       shape.file = valueDir + 'Signatures/' + shape.name + '.g.cs';
-      files.set(shape.file, emitSignature(shape));
+      files.set(shape.file, emitSignature(shape, callbackDocs.get(shape.name!)));
     }
   }
 
@@ -1027,6 +1036,7 @@ export function generate(
   const warnings = [
     ...config.names.filter(n => !emittedNames.has(n.name)).map(n => `UNUSED_CSHARP_NAME ${n.name} ${n.typeId}`),
     ...config.defaults.filter(d => !usedDefaults.has(d)).map(d => `UNUSED_CSHARP_DEFAULT ${d.typeId}/${d.property}`),
+    ...unique.filter(s => s.kind === 'function' && !callbackDocs.has(s.name!)).map(s => `UNDOCUMENTED_CSHARP_SIGNATURE ${s.name}`),
     ...(config.collectionArrays ?? []).filter(c => shapes.get(c.typeId)?.collectionArray !== c.arrayTypeId).map(c => `UNUSED_CSHARP_COLLECTION_ARRAY ${c.typeId}`),
     ...(config.variantDefaults ?? []).filter(d => !usedVariantDefaults.has(d)).map(d => `UNUSED_CSHARP_VARIANT_DEFAULT ${d.typeId}`),
     ...scope.warnings,
@@ -1047,6 +1057,10 @@ const escapeXml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('
 
 interface MemberDoc {
   path?: string;
+
+  /** The echarts-doc summaries of the options that end at the member, with the number of options. */
+  summaries?: Map<string, number>;
+
   defaultValue?: unknown;
 }
 
@@ -1060,6 +1074,13 @@ const optionPage = (path: string) => 'https://echarts.apache.org/en/option.html'
 const defaultRemark = (value?: unknown) => {
   const text = value === undefined || value === null ? undefined : String(value).replace(/\s+/g, ' ').trim();
   return text && text !== '-' && text.length <= 80 ? `ECharts default: <c>${escapeXml(text)}</c>.` : '';
+};
+
+/** The echarts-doc text of a member. A type may serve options of many components: a text that fewer than half of them share describes one of them. */
+const memberSummary = (doc?: MemberDoc) => {
+  const summaries = [...doc?.summaries ?? []].sort(([a, x], [b, y]) => y - x || a.length - b.length || a.localeCompare(b, 'en'));
+  const total = summaries.reduce((sum, [, count]) => sum + count, 0);
+  return summaries.length && summaries[0][1] * 2 >= total ? ' ' + memberRemark(summaries[0][0]) : '';
 };
 
 /** A hand-written remark of csharp.memberRemarks: `code` spans become <c>. */
@@ -1139,7 +1160,7 @@ function emitModel(shape: Shape, documented: Map<string, MemberDoc>, paths: Map<
       const variantType = !!shape.initialValues && p.name === 'type';
       const summary = p.summary
         ? escapeXml(p.summary)
-        : variantType ? 'Gets <c>type</c>, which the variant writes itself.' : `Gets or sets <c>${escapeXml(p.name)}</c>.`;
+        : variantType ? 'Gets <c>type</c>, which the variant writes itself.' : `Gets or sets <c>${escapeXml(p.name)}</c>.${memberSummary(documented.get(`${shape.id}/${p.name}`))}`;
       const obsolete = p.deprecated === undefined
         ? ''
         : `\n    [Obsolete(${quote(`Deprecated in ECharts 6.1.0${p.deprecated ? ': ' + p.deprecated : '.'}`)})]`;

@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <summary>Formats the label of the axis pointer. Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>params</c>: <c>value</c> on the axis, <c>axisDimension</c>, <c>axisIndex</c> and <c>seriesData</c>, the data items at that value.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct AxisPointerLabelOptionFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

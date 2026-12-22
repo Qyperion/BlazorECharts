@@ -14,12 +14,12 @@ namespace BlazorECharts.Options;
 public sealed partial class ToolboxMagicTypeFeatureOptionIcon : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>bar</c>.</summary>
+    /// <summary>Gets or sets <c>bar</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Bar { get => _p0; set => SetProperty(ref _p0, value, "bar"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>line</c>.</summary>
+    /// <summary>Gets or sets <c>line</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Line { get => _p1; set => SetProperty(ref _p1, value, "line"); }
     private string? _p2;
-    /// <summary>Gets or sets <c>stack</c>.</summary>
+    /// <summary>Gets or sets <c>stack</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Stack { get => _p2; set => SetProperty(ref _p2, value, "stack"); }
 }

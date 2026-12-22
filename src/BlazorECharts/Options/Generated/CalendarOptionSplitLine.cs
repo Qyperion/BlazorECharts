@@ -17,7 +17,7 @@ public sealed partial class CalendarOptionSplitLine : OptionObject
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineStyleOption? LineStyle { get => _p0; set => SetProperty(ref _p0, value, "lineStyle"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Set this to <c>false</c> to prevent the splitLine from showing.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p1; set => SetProperty(ref _p1, value, "show"); }
 }

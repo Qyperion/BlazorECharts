@@ -18,28 +18,28 @@ public sealed partial class DataItem : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public LegendFormatter? Formatter { get => _p0; set => SetProperty(ref _p0, value, "formatter"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>icon</c>.</summary>
+    /// <summary>Gets or sets <c>icon</c>. Icon of the legend.</summary>
     public string? Icon { get => _p1; set => SetProperty(ref _p1, value, "icon"); }
     private string? _p2;
-    /// <summary>Gets or sets <c>inactiveBorderColor</c>.</summary>
+    /// <summary>Gets or sets <c>inactiveBorderColor</c>. Legend border color when not selected.</summary>
     /// <remarks>ECharts default: <c>'#ccc'</c>.</remarks>
     public string? InactiveBorderColor { get => _p2; set => SetProperty(ref _p2, value, "inactiveBorderColor"); }
     private NumberOrAuto? _p3;
-    /// <summary>Gets or sets <c>inactiveBorderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>inactiveBorderWidth</c>. Legend border width when not selected.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrAuto? InactiveBorderWidth { get => _p3; set => SetProperty(ref _p3, value, "inactiveBorderWidth"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>inactiveColor</c>.</summary>
+    /// <summary>Gets or sets <c>inactiveColor</c>. Legend color when not selected.</summary>
     /// <remarks>ECharts default: <c>'#ccc'</c>.</remarks>
     public string? InactiveColor { get => _p4; set => SetProperty(ref _p4, value, "inactiveColor"); }
     private LegendItemStyleOption? _p5;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Legend Item item style.</summary>
     public LegendItemStyleOption? ItemStyle { get => _p5; set => SetProperty(ref _p5, value, "itemStyle"); }
     private LegendLineStyleOption? _p6;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Legend Item line style.</summary>
     public LegendLineStyleOption? LineStyle { get => _p6; set => SetProperty(ref _p6, value, "lineStyle"); }
     private string? _p7;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name of legend, which should be the <c>name</c> value of a certain series.</summary>
     public string? Name { get => _p7; set => SetProperty(ref _p7, value, "name"); }
     private bool? _p8;
     /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
@@ -47,11 +47,11 @@ public sealed partial class DataItem : OptionObject
     [Obsolete("Deprecated in ECharts 6.1.0.")]
     public bool? SymbolKeepAspect { get => _p8; set => SetProperty(ref _p8, value, "symbolKeepAspect"); }
     private NumberOrInherit? _p9;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotation of the symbol, which can be <c>number | 'inherit'</c>.</summary>
     /// <remarks>ECharts default: <c>'inherit'</c>.</remarks>
     public NumberOrInherit? SymbolRotate { get => _p9; set => SetProperty(ref _p9, value, "symbolRotate"); }
     private LabelOption? _p10;
-    /// <summary>Gets or sets <c>textStyle</c>.</summary>
+    /// <summary>Gets or sets <c>textStyle</c>. Text style of legend.</summary>
     public LabelOption? TextStyle { get => _p10; set => SetProperty(ref _p10, value, "textStyle"); }
     private EChartsValue? _p11;
     /// <summary>Gets or sets <c>tooltip</c>.</summary>

@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>a</c>, <c>b</c>.</summary>
+/// <summary>Orders the children of a sunburst node, as the comparator of <c>Array.prototype.sort</c>. Marks a browser callback with the parameters <c>a</c>, <c>b</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>a</c>: one node: <c>getValue()</c>, <c>dataIndex</c>, <c>depth</c> and <c>height</c>.</description></item>
+/// <item><description><c>b</c>: the other.</description></item>
+/// </list>
+/// <para>Returns: a negative number to put <c>a</c> first, a positive one to put <c>b</c> first.</para>
+/// </remarks>
 public readonly struct SunburstSeriesOptionSortAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

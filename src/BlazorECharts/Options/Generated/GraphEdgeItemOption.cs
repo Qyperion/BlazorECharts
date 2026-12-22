@@ -14,14 +14,14 @@ namespace BlazorECharts.Options;
 public sealed partial class GraphEdgeItemOption : OptionObject
 {
     private GraphEdgeStateOption? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state of specified edge.</summary>
     public GraphEdgeStateOption? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private NumberOrString? _p1;
     /// <summary>Gets or sets <c>childGroupId</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? ChildGroupId { get => _p1; set => SetProperty(ref _p1, value, "childGroupId"); }
     private GraphEdgeItemOptionEmphasis? _p2;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of specified edge.</summary>
     public GraphEdgeItemOptionEmphasis? Emphasis { get => _p2; set => SetProperty(ref _p2, value, "emphasis"); }
     private NumberOrString? _p3;
     /// <summary>Gets or sets <c>groupId</c>.</summary>
@@ -32,42 +32,42 @@ public sealed partial class GraphEdgeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p4; set => SetProperty(ref _p4, value, "id"); }
     private bool? _p5;
-    /// <summary>Gets or sets <c>ignoreForceLayout</c>.</summary>
+    /// <summary>Gets or sets <c>ignoreForceLayout</c>. Prevent this edge from force layout calculating.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? IgnoreForceLayout { get => _p5; set => SetProperty(ref _p5, value, "ignoreForceLayout"); }
     private SeriesLineLabelOption? _p6;
     /// <summary>Gets or sets <c>label</c>.</summary>
     public SeriesLineLabelOption? Label { get => _p6; set => SetProperty(ref _p6, value, "label"); }
     private GraphEdgeLineStyleOption? _p7;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Line style of edges.</summary>
     public GraphEdgeLineStyleOption? LineStyle { get => _p7; set => SetProperty(ref _p7, value, "lineStyle"); }
     private NumberOrString? _p8;
     /// <summary>Gets or sets <c>name</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p8; set => SetProperty(ref _p8, value, "name"); }
     private GraphEdgeItemOptionSelect? _p9;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of specified edge.</summary>
     public GraphEdgeItemOptionSelect? Select { get => _p9; set => SetProperty(ref _p9, value, "select"); }
     private bool? _p10;
     /// <summary>Gets or sets <c>selected</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Selected { get => _p10; set => SetProperty(ref _p10, value, "selected"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>source</c>.</summary>
+    /// <summary>Gets or sets <c>source</c>. A string representing the name of source node on edge.</summary>
     public NumberOrString? Source { get => _p11; set => SetProperty(ref _p11, value, "source"); }
     private OneOrMany<string>? _p12;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. Symbol of edge ends.</summary>
     public OneOrMany<string>? Symbol { get => _p12; set => SetProperty(ref _p12, value, "symbol"); }
     private OneOrMany<double?>? _p13;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Symbol size of edge ends.</summary>
     public OneOrMany<double?>? SymbolSize { get => _p13; set => SetProperty(ref _p13, value, "symbolSize"); }
     private NumberOrString? _p14;
-    /// <summary>Gets or sets <c>target</c>.</summary>
+    /// <summary>Gets or sets <c>target</c>. A string representing the name of target node on edge.</summary>
     public NumberOrString? Target { get => _p14; set => SetProperty(ref _p14, value, "target"); }
     private double? _p15;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Value of edge, can be mapped to edge length in force graph.</summary>
     public double? Value { get => _p15; set => SetProperty(ref _p15, value, "value"); }
     private TooltipOption? _p16;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p16; set => SetProperty(ref _p16, value, "tooltip"); }
 }

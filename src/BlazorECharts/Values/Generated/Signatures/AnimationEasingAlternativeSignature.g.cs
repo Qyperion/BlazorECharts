@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>percent</c>.</summary>
+/// <summary>An easing function of an animation. Marks a browser callback with the parameters <c>percent</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>percent</c>: the elapsed part of the duration, from 0 to 1.</description></item>
+/// </list>
+/// <para>Returns: the progress of the animation: 0 at the start, 1 at the end.</para>
+/// </remarks>
 public readonly struct AnimationEasingAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

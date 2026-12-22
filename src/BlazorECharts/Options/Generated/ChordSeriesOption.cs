@@ -60,19 +60,19 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Bottom { get => _p10; set => SetProperty(ref _p10, value, "bottom"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p11; set => SetProperty(ref _p11, value, "calendarId"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p12; set => SetProperty(ref _p12, value, "calendarIndex"); }
     private NumberOrString?[]? _p13;
-    /// <summary>Gets or sets <c>center</c>.</summary>
+    /// <summary>Gets or sets <c>center</c>. Center position of Chord Diagram, the first of which is the horizontal position, and the second is the vertical position.</summary>
     /// <remarks>ECharts default: <c>['50%', '50%']</c>.</remarks>
     public NumberOrString?[]? Center { get => _p13; set => SetProperty(ref _p13, value, "center"); }
     private bool? _p14;
-    /// <summary>Gets or sets <c>clockwise</c>.</summary>
+    /// <summary>Gets or sets <c>clockwise</c>. Whether the sectors are arranged clockwise.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Clockwise { get => _p14; set => SetProperty(ref _p14, value, "clockwise"); }
     private ZRColorOneOrMany? _p15;
@@ -88,14 +88,14 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p17; set => SetProperty(ref _p17, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p18;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p18; set => SetProperty(ref _p18, value, "coord"); }
     private ChordSeriesOptionCoordinateSystem? _p19;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-chord</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public ChordSeriesOptionCoordinateSystem? CoordinateSystem { get => _p19; set => SetProperty(ref _p19, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p20;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-chord</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p20; set => SetProperty(ref _p20, value, "coordinateSystemUsage"); }
     private string? _p21;
@@ -103,7 +103,7 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p21; set => SetProperty(ref _p21, value, "cursor"); }
     private ChordSeriesOptionDataItem?[]? _p22;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. List of node data for the chord diagram.</summary>
     public ChordSeriesOptionDataItem?[]? Data { get => _p22; set => SetProperty(ref _p22, value, "data"); }
     private NumberOrString? _p23;
     /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
@@ -118,7 +118,7 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ChordEdgeItemOption?[]? Edges { get => _p25; set => SetProperty(ref _p25, value, "edges"); }
     private ChordSeriesOptionEmphasis? _p26;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Styles for emphasized sectors and labels.</summary>
     public ChordSeriesOptionEmphasis? Emphasis { get => _p26; set => SetProperty(ref _p26, value, "emphasis"); }
     private NumberOrAuto? _p27;
     /// <summary>Gets or sets <c>endAngle</c>.</summary>
@@ -141,10 +141,10 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p31; set => SetProperty(ref _p31, value, "hoverLayerThreshold"); }
     private NumberOrString? _p32;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p32; set => SetProperty(ref _p32, value, "id"); }
     private ChordSeriesOptionItemStyle? _p33;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of , <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public ChordSeriesOptionItemStyle? ItemStyle { get => _p33; set => SetProperty(ref _p33, value, "itemStyle"); }
     private ChordNodeLabelOption? _p34;
     /// <summary>Gets or sets <c>label</c>.</summary>
@@ -170,7 +170,7 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public ChordEdgeLineStyleOption? LineStyle { get => _p39; set => SetProperty(ref _p39, value, "lineStyle"); }
     private ChordEdgeItemOption?[]? _p40;
-    /// <summary>Gets or sets <c>links</c>.</summary>
+    /// <summary>Gets or sets <c>links</c>. Relationship data between nodes.</summary>
     public ChordEdgeItemOption?[]? Links { get => _p40; set => SetProperty(ref _p40, value, "links"); }
     private MarkAreaOption? _p41;
     /// <summary>Gets or sets <c>markArea</c>.</summary>
@@ -185,29 +185,29 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MarkPointOption? MarkPoint { get => _p43; set => SetProperty(ref _p43, value, "markPoint"); }
     private NumberOrString? _p44;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p44; set => SetProperty(ref _p44, value, "matrixId"); }
     private double? _p45;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p45; set => SetProperty(ref _p45, value, "matrixIndex"); }
     private double? _p46;
-    /// <summary>Gets or sets <c>minAngle</c>.</summary>
+    /// <summary>Gets or sets <c>minAngle</c>. Minimum sector angle (0 ~ 360), used to prevent very small values from producing sectors that are too small and affect interaction.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MinAngle { get => _p46; set => SetProperty(ref _p46, value, "minAngle"); }
     private NumberOrString? _p47;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p47; set => SetProperty(ref _p47, value, "name"); }
     private double? _p48;
     /// <summary>Gets or sets <c>nodeScaleRatio</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? NodeScaleRatio { get => _p48; set => SetProperty(ref _p48, value, "nodeScaleRatio"); }
     private ChordSeriesOptionDataItem?[]? _p49;
-    /// <summary>Gets or sets <c>nodes</c>.</summary>
+    /// <summary>Gets or sets <c>nodes</c>. Alias, same as data.</summary>
     public ChordSeriesOptionDataItem?[]? Nodes { get => _p49; set => SetProperty(ref _p49, value, "nodes"); }
     private double? _p50;
-    /// <summary>Gets or sets <c>padAngle</c>.</summary>
+    /// <summary>Gets or sets <c>padAngle</c>. The gap angle between sectors (0 ~ 360).</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? PadAngle { get => _p50; set => SetProperty(ref _p50, value, "padAngle"); }
     private NumberOrString? _p51;
@@ -231,7 +231,7 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ProgressiveThreshold { get => _p55; set => SetProperty(ref _p55, value, "progressiveThreshold"); }
     private NumberOrStringOneOrMany? _p56;
-    /// <summary>Gets or sets <c>radius</c>.</summary>
+    /// <summary>Gets or sets <c>radius</c>. Radius of Chord Diagram.</summary>
     /// <remarks>ECharts default: <c>['70%', '80%']</c>.</remarks>
     public NumberOrStringOneOrMany? Radius { get => _p56; set => SetProperty(ref _p56, value, "radius"); }
     private NumberOrString? _p57;
@@ -279,7 +279,7 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? SingleAxisIndex { get => _p67; set => SetProperty(ref _p67, value, "singleAxisIndex"); }
     private double? _p68;
-    /// <summary>Gets or sets <c>startAngle</c>.</summary>
+    /// <summary>Gets or sets <c>startAngle</c>. Starting angle, supported range [0, 360].</summary>
     /// <remarks>ECharts default: <c>90</c>.</remarks>
     public double? StartAngle { get => _p68; set => SetProperty(ref _p68, value, "startAngle"); }
     private AnimationOption? _p69;
@@ -339,11 +339,11 @@ public sealed partial class ChordSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? YAxisIndex { get => _p82; set => SetProperty(ref _p82, value, "yAxisIndex"); }
     private double? _p83;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p83; set => SetProperty(ref _p83, value, "z"); }
     private double? _p84;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p84; set => SetProperty(ref _p84, value, "zlevel"); }
     private double? _p85;

@@ -14,12 +14,12 @@ namespace BlazorECharts.Options;
 public sealed partial class SunburstStateOption : OptionObject
 {
     private SunburstItemStyleOption? _p0;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. To specify the style of the sector of the sunburst chart.</summary>
     public SunburstItemStyleOption? ItemStyle { get => _p0; set => SetProperty(ref _p0, value, "itemStyle"); }
     private SunburstLabelOption? _p1;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. To specify the style of the label of the sector.</summary>
     public SunburstLabelOption? Label { get => _p1; set => SetProperty(ref _p1, value, "label"); }
     private LabelLineOption? _p2;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p2; set => SetProperty(ref _p2, value, "labelLine"); }
 }

@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class ThemeRiverSeriesOptionSelect : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. If data can be selected.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p0; set => SetProperty(ref _p0, value, "disabled"); }
     private ItemStyleOption? _p1;
@@ -24,6 +24,6 @@ public sealed partial class ThemeRiverSeriesOptionSelect : OptionObject
     /// <summary>Gets or sets <c>label</c>.</summary>
     public ThemeRiverSeriesLabelOption? Label { get => _p2; set => SetProperty(ref _p2, value, "label"); }
     private LabelLineOption? _p3;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p3; set => SetProperty(ref _p3, value, "labelLine"); }
 }

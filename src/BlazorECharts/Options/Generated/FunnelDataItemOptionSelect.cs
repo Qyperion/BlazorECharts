@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class FunnelDataItemOptionSelect : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. If data can be selected.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p0; set => SetProperty(ref _p0, value, "disabled"); }
     private StaticItemStyleOption? _p1;

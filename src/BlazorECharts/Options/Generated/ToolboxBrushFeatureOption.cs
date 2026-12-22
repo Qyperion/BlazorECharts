@@ -18,7 +18,7 @@ public sealed partial class ToolboxBrushFeatureOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ToolboxFeatureEmphasisOption? Emphasis { get => _p0; set => SetProperty(ref _p0, value, "emphasis"); }
     private ToolboxBrushFeatureOptionIcon? _p1;
-    /// <summary>Gets or sets <c>icon</c>.</summary>
+    /// <summary>Gets or sets <c>icon</c>. Icon path for each icon.</summary>
     public ToolboxBrushFeatureOptionIcon? Icon { get => _p1; set => SetProperty(ref _p1, value, "icon"); }
     private OptionDictionary<DisplayState?>? _p2;
     /// <summary>Gets or sets <c>iconStatus</c>.</summary>
@@ -40,6 +40,6 @@ public sealed partial class ToolboxBrushFeatureOption : OptionObject
     /// <summary>Gets or sets <c>title</c>.</summary>
     public ToolboxBrushFeatureOptionTitle? Title { get => _p6; set => SetProperty(ref _p6, value, "title"); }
     private BrushToolboxIconType?[]? _p7;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. Icons used, whose values are.</summary>
     public BrushToolboxIconType?[]? Type { get => _p7; set => SetProperty(ref _p7, value, "type"); }
 }

@@ -14,45 +14,45 @@ namespace BlazorECharts.Options;
 public sealed partial class LabelLayoutOption : OptionObject
 {
     private TextAlign? _p0;
-    /// <summary>Gets or sets <c>align</c>.</summary>
+    /// <summary>Gets or sets <c>align</c>. The horizontal alignment of the label.</summary>
     public TextAlign? Align { get => _p0; set => SetProperty(ref _p0, value, "align"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>draggable</c>.</summary>
+    /// <summary>Gets or sets <c>draggable</c>. Whether to allow the user to adjust the position by dragging.</summary>
     public bool? Draggable { get => _p1; set => SetProperty(ref _p1, value, "draggable"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>dx</c>.</summary>
+    /// <summary>Gets or sets <c>dx</c>. The pixel offset of the label in the x direction.</summary>
     public double? Dx { get => _p2; set => SetProperty(ref _p2, value, "dx"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>dy</c>.</summary>
+    /// <summary>Gets or sets <c>dy</c>. The pixel offset of the label in the y direction.</summary>
     public double? Dy { get => _p3; set => SetProperty(ref _p3, value, "dy"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>fontSize</c>.</summary>
+    /// <summary>Gets or sets <c>fontSize</c>. The text size of the label.</summary>
     public double? FontSize { get => _p4; set => SetProperty(ref _p4, value, "fontSize"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. The height of displayed label.</summary>
     public double? Height { get => _p5; set => SetProperty(ref _p5, value, "height"); }
     private bool? _p6;
-    /// <summary>Gets or sets <c>hideOverlap</c>.</summary>
+    /// <summary>Gets or sets <c>hideOverlap</c>. If hide the overlapped labels.</summary>
     public bool? HideOverlap { get => _p6; set => SetProperty(ref _p6, value, "hideOverlap"); }
     private double?[]?[]? _p7;
-    /// <summary>Gets or sets <c>labelLinePoints</c>.</summary>
+    /// <summary>Gets or sets <c>labelLinePoints</c>. The array of the three points of the label guide line.</summary>
     public double?[]?[]? LabelLinePoints { get => _p7; set => SetProperty(ref _p7, value, "labelLinePoints"); }
     private LabelLayoutOptionMoveOverlap? _p8;
-    /// <summary>Gets or sets <c>moveOverlap</c>.</summary>
+    /// <summary>Gets or sets <c>moveOverlap</c>. If move the overlapped labels to avoid overlapping.</summary>
     public LabelLayoutOptionMoveOverlap? MoveOverlap { get => _p8; set => SetProperty(ref _p8, value, "moveOverlap"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>rotate</c>.</summary>
+    /// <summary>Gets or sets <c>rotate</c>. Label rotation angle.</summary>
     public double? Rotate { get => _p9; set => SetProperty(ref _p9, value, "rotate"); }
     private TextVerticalAlign? _p10;
-    /// <summary>Gets or sets <c>verticalAlign</c>.</summary>
+    /// <summary>Gets or sets <c>verticalAlign</c>. The vertical alignment of the label.</summary>
     public TextVerticalAlign? VerticalAlign { get => _p10; set => SetProperty(ref _p10, value, "verticalAlign"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. The width of displayed label.</summary>
     public double? Width { get => _p11; set => SetProperty(ref _p11, value, "width"); }
     private NumberOrString? _p12;
-    /// <summary>Gets or sets <c>x</c>.</summary>
+    /// <summary>Gets or sets <c>x</c>. The x position of the label.</summary>
     public NumberOrString? X { get => _p12; set => SetProperty(ref _p12, value, "x"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>y</c>.</summary>
+    /// <summary>Gets or sets <c>y</c>. The y position of the label.</summary>
     public NumberOrString? Y { get => _p13; set => SetProperty(ref _p13, value, "y"); }
 }

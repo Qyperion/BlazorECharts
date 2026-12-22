@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>value</c>, <c>index</c>.</summary>
+/// <summary>Chooses the color of an axis label. Marks a browser callback with the parameters <c>value</c>, <c>index</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>value</c>: the category or value of the tick.</description></item>
+/// <item><description><c>index</c>: the index of the tick.</description></item>
+/// </list>
+/// <para>Returns: a CSS color string.</para>
+/// </remarks>
 public readonly struct AxisLabelColorAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

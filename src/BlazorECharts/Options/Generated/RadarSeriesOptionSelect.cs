@@ -17,7 +17,7 @@ public sealed partial class RadarSeriesOptionSelect : OptionObject
     /// <summary>Gets or sets <c>areaStyle</c>.</summary>
     public AreaStyleOption? AreaStyle { get => _p0; set => SetProperty(ref _p0, value, "areaStyle"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. If data can be selected.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p1; set => SetProperty(ref _p1, value, "disabled"); }
     private StaticItemStyleOption? _p2;

@@ -14,21 +14,21 @@ namespace BlazorECharts.Options;
 public sealed partial class ToolboxBrushFeatureOptionIcon : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>clear</c>.</summary>
+    /// <summary>Gets or sets <c>clear</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Clear { get => _p0; set => SetProperty(ref _p0, value, "clear"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>keep</c>.</summary>
+    /// <summary>Gets or sets <c>keep</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Keep { get => _p1; set => SetProperty(ref _p1, value, "keep"); }
     private string? _p2;
-    /// <summary>Gets or sets <c>lineX</c>.</summary>
+    /// <summary>Gets or sets <c>lineX</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? LineX { get => _p2; set => SetProperty(ref _p2, value, "lineX"); }
     private string? _p3;
-    /// <summary>Gets or sets <c>lineY</c>.</summary>
+    /// <summary>Gets or sets <c>lineY</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? LineY { get => _p3; set => SetProperty(ref _p3, value, "lineY"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>polygon</c>.</summary>
+    /// <summary>Gets or sets <c>polygon</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Polygon { get => _p4; set => SetProperty(ref _p4, value, "polygon"); }
     private string? _p5;
-    /// <summary>Gets or sets <c>rect</c>.</summary>
+    /// <summary>Gets or sets <c>rect</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Rect { get => _p5; set => SetProperty(ref _p5, value, "rect"); }
 }

@@ -16,35 +16,35 @@ public sealed partial class SunburstSeriesOption : SeriesOption
     /// <summary>Creates the sunburst series.</summary>
     public SunburstSeriesOption() : base("sunburst") { }
     private bool? _p0;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Animation { get => _p0; set => SetProperty(ref _p0, value, "animation"); }
     private AnimationDelay? _p1;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p1; set => SetProperty(ref _p1, value, "animationDelay"); }
     private AnimationDelay? _p2;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p2; set => SetProperty(ref _p2, value, "animationDelayUpdate"); }
     private AnimationDuration? _p3;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p3; set => SetProperty(ref _p3, value, "animationDuration"); }
     private AnimationDuration? _p4;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>500</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p4; set => SetProperty(ref _p4, value, "animationDurationUpdate"); }
     private AnimationEasing? _p5;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p5; set => SetProperty(ref _p5, value, "animationEasing"); }
     private AnimationEasing? _p6;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p6; set => SetProperty(ref _p6, value, "animationEasingUpdate"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p7; set => SetProperty(ref _p7, value, "animationThreshold"); }
     private AnimationType? _p8;
@@ -56,22 +56,22 @@ public sealed partial class SunburstSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? BlendMode { get => _p9; set => SetProperty(ref _p9, value, "blendMode"); }
     private SunburstStateOption? _p10;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public SunburstStateOption? Blur { get => _p10; set => SetProperty(ref _p10, value, "blur"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p11; set => SetProperty(ref _p11, value, "calendarId"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p12; set => SetProperty(ref _p12, value, "calendarIndex"); }
     private NumberOrString?[]? _p13;
-    /// <summary>Gets or sets <c>center</c>.</summary>
+    /// <summary>Gets or sets <c>center</c>. Center position of Sunburst chart, the first of which is the horizontal position, and the second is the vertical position.</summary>
     /// <remarks>ECharts default: <c>['50%', '50%']</c>.</remarks>
     public NumberOrString?[]? Center { get => _p13; set => SetProperty(ref _p13, value, "center"); }
     private bool? _p14;
-    /// <summary>Gets or sets <c>clockwise</c>.</summary>
+    /// <summary>Gets or sets <c>clockwise</c>. Whether the layout of sectors of sunburst chart is clockwise.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Clockwise { get => _p14; set => SetProperty(ref _p14, value, "clockwise"); }
     private ZRColorOneOrMany? _p15;
@@ -87,14 +87,14 @@ public sealed partial class SunburstSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p17; set => SetProperty(ref _p17, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p18;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p18; set => SetProperty(ref _p18, value, "coord"); }
     private string? _p19;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-sunburst</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p19; set => SetProperty(ref _p19, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p20;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-sunburst</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p20; set => SetProperty(ref _p20, value, "coordinateSystemUsage"); }
     private string? _p21;
@@ -102,40 +102,40 @@ public sealed partial class SunburstSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p21; set => SetProperty(ref _p21, value, "cursor"); }
     private SunburstSeriesNodeItemOption?[]? _p22;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. The data structure of series-sunburst.data is like tree.</summary>
     public SunburstSeriesNodeItemOption?[]? Data { get => _p22; set => SetProperty(ref _p22, value, "data"); }
     private NumberOrString? _p23;
     /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? DataGroupId { get => _p23; set => SetProperty(ref _p23, value, "dataGroupId"); }
     private SunburstSeriesEmphasisOption? _p24;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public SunburstSeriesEmphasisOption? Emphasis { get => _p24; set => SetProperty(ref _p24, value, "emphasis"); }
     private double? _p25;
     /// <summary>Gets or sets <c>hoverLayerThreshold</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p25; set => SetProperty(ref _p25, value, "hoverLayerThreshold"); }
     private NumberOrString? _p26;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p26; set => SetProperty(ref _p26, value, "id"); }
     private SunburstItemStyleOption? _p27;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. To specify the style of the sector of the sunburst chart.</summary>
     public SunburstItemStyleOption? ItemStyle { get => _p27; set => SetProperty(ref _p27, value, "itemStyle"); }
     private SunburstLabelOption? _p28;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. To specify the style of the label of the sector.</summary>
     public SunburstLabelOption? Label { get => _p28; set => SetProperty(ref _p28, value, "label"); }
     private LabelLayout? _p29;
-    /// <summary>Gets or sets <c>labelLayout</c>.</summary>
+    /// <summary>Gets or sets <c>labelLayout</c>. Unified layout configuration of labels.</summary>
     public LabelLayout? LabelLayout { get => _p29; set => SetProperty(ref _p29, value, "labelLayout"); }
     private LabelLineOption? _p30;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p30; set => SetProperty(ref _p30, value, "labelLine"); }
     private bool? _p31;
     /// <summary>Gets or sets <c>legendHoverLink</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? LegendHoverLink { get => _p31; set => SetProperty(ref _p31, value, "legendHoverLink"); }
     private SunburstSeriesLevelOption?[]? _p32;
-    /// <summary>Gets or sets <c>levels</c>.</summary>
+    /// <summary>Gets or sets <c>levels</c>. Multiple levels.</summary>
     public SunburstSeriesLevelOption?[]? Levels { get => _p32; set => SetProperty(ref _p32, value, "levels"); }
     private MarkAreaOption? _p33;
     /// <summary>Gets or sets <c>markArea</c>.</summary>
@@ -150,11 +150,11 @@ public sealed partial class SunburstSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MarkPointOption? MarkPoint { get => _p35; set => SetProperty(ref _p35, value, "markPoint"); }
     private NumberOrString? _p36;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p36; set => SetProperty(ref _p36, value, "matrixId"); }
     private double? _p37;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p37; set => SetProperty(ref _p37, value, "matrixIndex"); }
     private double? _p38;
@@ -162,10 +162,10 @@ public sealed partial class SunburstSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? MinAngle { get => _p38; set => SetProperty(ref _p38, value, "minAngle"); }
     private NumberOrString? _p39;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p39; set => SetProperty(ref _p39, value, "name"); }
     private NodeClick? _p40;
-    /// <summary>Gets or sets <c>nodeClick</c>.</summary>
+    /// <summary>Gets or sets <c>nodeClick</c>. The action of clicking a sector, which can be.</summary>
     /// <remarks>ECharts default: <c>'rootToNode'</c>.</remarks>
     public NodeClick? NodeClick { get => _p40; set => SetProperty(ref _p40, value, "nodeClick"); }
     private Progressive? _p41;
@@ -181,22 +181,22 @@ public sealed partial class SunburstSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ProgressiveThreshold { get => _p43; set => SetProperty(ref _p43, value, "progressiveThreshold"); }
     private NumberOrStringOneOrMany? _p44;
-    /// <summary>Gets or sets <c>radius</c>.</summary>
+    /// <summary>Gets or sets <c>radius</c>. Radius of Sunburst chart.</summary>
     /// <remarks>ECharts default: <c>[0, '75%']</c>.</remarks>
     public NumberOrStringOneOrMany? Radius { get => _p44; set => SetProperty(ref _p44, value, "radius"); }
     private bool? _p45;
-    /// <summary>Gets or sets <c>renderLabelForZeroData</c>.</summary>
+    /// <summary>Gets or sets <c>renderLabelForZeroData</c>. If there is no <c>name</c>, whether need to render it.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? RenderLabelForZeroData { get => _p45; set => SetProperty(ref _p45, value, "renderLabelForZeroData"); }
     private SunburstSeriesSelectOption? _p46;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Configurations of select state.</summary>
     public SunburstSeriesSelectOption? Select { get => _p46; set => SetProperty(ref _p46, value, "select"); }
     private SelectedMap? _p47;
     /// <summary>Gets or sets <c>selectedMap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SelectedMap? SelectedMap { get => _p47; set => SetProperty(ref _p47, value, "selectedMap"); }
     private SeriesSelectedMode? _p48;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected mode.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public SeriesSelectedMode? SelectedMode { get => _p48; set => SetProperty(ref _p48, value, "selectedMode"); }
     private SeriesLayoutBy? _p49;
@@ -208,11 +208,11 @@ public sealed partial class SunburstSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Silent { get => _p50; set => SetProperty(ref _p50, value, "silent"); }
     private SunburstSeriesOptionSort? _p51;
-    /// <summary>Gets or sets <c>sort</c>.</summary>
+    /// <summary>Gets or sets <c>sort</c>. Sorting method that sectors use based on <c>value</c>, which is the sum of children when not set.</summary>
     /// <remarks>ECharts default: <c>'desc'</c>.</remarks>
     public SunburstSeriesOptionSort? Sort { get => _p51; set => SetProperty(ref _p51, value, "sort"); }
     private double? _p52;
-    /// <summary>Gets or sets <c>startAngle</c>.</summary>
+    /// <summary>Gets or sets <c>startAngle</c>. The start angle, which range is [0, 360].</summary>
     /// <remarks>ECharts default: <c>90</c>.</remarks>
     public double? StartAngle { get => _p52; set => SetProperty(ref _p52, value, "startAngle"); }
     private AnimationOption? _p53;
@@ -224,18 +224,18 @@ public sealed partial class SunburstSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? StillShowZeroSum { get => _p54; set => SetProperty(ref _p54, value, "stillShowZeroSum"); }
     private SeriesTooltipOption? _p55;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series.</summary>
     public SeriesTooltipOption? Tooltip { get => _p55; set => SetProperty(ref _p55, value, "tooltip"); }
     private UniversalTransition? _p56;
     /// <summary>Gets or sets <c>universalTransition</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public UniversalTransition? UniversalTransition { get => _p56; set => SetProperty(ref _p56, value, "universalTransition"); }
     private double? _p57;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p57; set => SetProperty(ref _p57, value, "z"); }
     private double? _p58;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p58; set => SetProperty(ref _p58, value, "zlevel"); }
 }

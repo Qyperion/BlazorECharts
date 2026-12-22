@@ -18,7 +18,7 @@ public sealed partial class ParallelSeriesDataItemOptionEmphasis : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public BlurScope? BlurScope { get => _p0; set => SetProperty(ref _p0, value, "blurScope"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. Whether to disable the emphasis state.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p1; set => SetProperty(ref _p1, value, "disabled"); }
     private EmphasisFocus? _p2;
@@ -30,6 +30,6 @@ public sealed partial class ParallelSeriesDataItemOptionEmphasis : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLabelOption? Label { get => _p3; set => SetProperty(ref _p3, value, "label"); }
     private LineStyleOption? _p4;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Line style in emphasis state.</summary>
     public LineStyleOption? LineStyle { get => _p4; set => SetProperty(ref _p4, value, "lineStyle"); }
 }

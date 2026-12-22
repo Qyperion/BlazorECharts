@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>viewMain</c>, <c>oldOption</c>.</summary>
+/// <summary>Reads the option from the edited content of the data view. Marks a browser callback with the parameters <c>viewMain</c>, <c>oldOption</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>viewMain</c>: the DOM element with the content of <c>optionToContent</c>.</description></item>
+/// <item><description><c>oldOption</c>: the current option of the chart.</description></item>
+/// </list>
+/// <para>Returns: the option to merge into the chart.</para>
+/// </remarks>
 public readonly struct ToolboxDataViewFeatureOptionContentToOptionSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

@@ -14,32 +14,32 @@ namespace BlazorECharts.Options;
 public sealed partial class RegionOption : OptionObject
 {
     private GeoStateOption? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Style of blurred region.</summary>
     public GeoStateOption? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private GeoOptionEmphasis? _p1;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Style of emphasis region.</summary>
     public GeoOptionEmphasis? Emphasis { get => _p1; set => SetProperty(ref _p1, value, "emphasis"); }
     private StaticGeoItemStyleOption? _p2;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Item style of this area.</summary>
     public StaticGeoItemStyleOption? ItemStyle { get => _p2; set => SetProperty(ref _p2, value, "itemStyle"); }
     private GeoLabelOption? _p3;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Text label of , to explain some data information about graphic item like value, name and so on.</summary>
     public GeoLabelOption? Label { get => _p3; set => SetProperty(ref _p3, value, "label"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name of area in map, like <c>'Guangdong'</c>, or <c>'Zhejiang'</c>.</summary>
     public string? Name { get => _p4; set => SetProperty(ref _p4, value, "name"); }
     private RegionOptionSelect? _p5;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Style of selected region.</summary>
     public RegionOptionSelect? Select { get => _p5; set => SetProperty(ref _p5, value, "select"); }
     private bool? _p6;
-    /// <summary>Gets or sets <c>selected</c>.</summary>
+    /// <summary>Gets or sets <c>selected</c>. Whether this area is selected.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Selected { get => _p6; set => SetProperty(ref _p6, value, "selected"); }
     private bool? _p7;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p7; set => SetProperty(ref _p7, value, "silent"); }
     private GeoTooltipOption? _p8;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this region.</summary>
     public GeoTooltipOption? Tooltip { get => _p8; set => SetProperty(ref _p8, value, "tooltip"); }
 }

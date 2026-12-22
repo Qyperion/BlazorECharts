@@ -18,26 +18,26 @@ public sealed partial class TooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TextAlign? Align { get => _p0; set => SetProperty(ref _p0, value, "align"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>alwaysShowContent</c>.</summary>
+    /// <summary>Gets or sets <c>alwaysShowContent</c>. Whether to show tooltip content all the time.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? AlwaysShowContent { get => _p1; set => SetProperty(ref _p1, value, "alwaysShowContent"); }
     private TooltipOptionAppendTo? _p2;
-    /// <summary>Gets or sets <c>appendTo</c>.</summary>
+    /// <summary>Gets or sets <c>appendTo</c>. Which DOM element to append the tooltip to.</summary>
     public TooltipOptionAppendTo? AppendTo { get => _p2; set => SetProperty(ref _p2, value, "appendTo"); }
     private bool? _p3;
-    /// <summary>Gets or sets <c>appendToBody</c>.</summary>
+    /// <summary>Gets or sets <c>appendToBody</c>. (DEPRECATED since <c>v5.5.0</c>, use appendTo instead.).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     [Obsolete("Deprecated in ECharts 6.1.0: use appendTo: 'body' instead.")]
     public bool? AppendToBody { get => _p3; set => SetProperty(ref _p3, value, "appendToBody"); }
     private TooltipAxisPointerOption? _p4;
-    /// <summary>Gets or sets <c>axisPointer</c>.</summary>
+    /// <summary>Gets or sets <c>axisPointer</c>. Configuration item for axisPointer.</summary>
     public TooltipAxisPointerOption? AxisPointer { get => _p4; set => SetProperty(ref _p4, value, "axisPointer"); }
     private string? _p5;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. The background color of tooltip's floating layer.</summary>
     /// <remarks>ECharts default: <c>'rgba(50,50,50,0.7)'</c>.</remarks>
     public string? BackgroundColor { get => _p5; set => SetProperty(ref _p5, value, "backgroundColor"); }
     private string? _p6;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. The border color of tooltip's floating layer.</summary>
     /// <remarks>ECharts default: <c>'#333'</c>.</remarks>
     public string? BorderColor { get => _p6; set => SetProperty(ref _p6, value, "borderColor"); }
     private double? _p7;
@@ -45,14 +45,14 @@ public sealed partial class TooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? BorderRadius { get => _p7; set => SetProperty(ref _p7, value, "borderRadius"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. The border width of tooltip's floating layer.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderWidth { get => _p8; set => SetProperty(ref _p8, value, "borderWidth"); }
     private string? _p9;
-    /// <summary>Gets or sets <c>className</c>.</summary>
+    /// <summary>Gets or sets <c>className</c>. Specify the classes for the tooltip root DOM.</summary>
     public string? ClassName { get => _p9; set => SetProperty(ref _p9, value, "className"); }
     private bool? _p10;
-    /// <summary>Gets or sets <c>confine</c>.</summary>
+    /// <summary>Gets or sets <c>confine</c>. Whether confine tooltip content in the view rect of chart instance.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Confine { get => _p10; set => SetProperty(ref _p10, value, "confine"); }
     private CoordinateSystemDataCoord? _p11;
@@ -72,21 +72,21 @@ public sealed partial class TooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? DefaultBorderColor { get => _p14; set => SetProperty(ref _p14, value, "defaultBorderColor"); }
     private bool? _p15;
-    /// <summary>Gets or sets <c>displayTransition</c>.</summary>
+    /// <summary>Gets or sets <c>displayTransition</c>. Whether to enable the display transition.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? DisplayTransition { get => _p15; set => SetProperty(ref _p15, value, "displayTransition"); }
     private bool? _p16;
-    /// <summary>Gets or sets <c>enterable</c>.</summary>
+    /// <summary>Gets or sets <c>enterable</c>. Whether the mouse can enter the tooltip floating layer.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Enterable { get => _p16; set => SetProperty(ref _p16, value, "enterable"); }
     private string? _p17;
-    /// <summary>Gets or sets <c>extraCssText</c>.</summary>
+    /// <summary>Gets or sets <c>extraCssText</c>. Extra CSS style for floating layer.</summary>
     public string? ExtraCssText { get => _p17; set => SetProperty(ref _p17, value, "extraCssText"); }
     private TooltipFormatter? _p18;
-    /// <summary>Gets or sets <c>formatter</c>.</summary>
+    /// <summary>Gets or sets <c>formatter</c>. The content formatter of tooltip's floating layer which supports string template and callback function.</summary>
     public TooltipFormatter? Formatter { get => _p18; set => SetProperty(ref _p18, value, "formatter"); }
     private double? _p19;
-    /// <summary>Gets or sets <c>hideDelay</c>.</summary>
+    /// <summary>Gets or sets <c>hideDelay</c>. Delay time for hiding tooltip, in ms.</summary>
     /// <remarks>ECharts default: <c>100</c>.</remarks>
     public double? HideDelay { get => _p19; set => SetProperty(ref _p19, value, "hideDelay"); }
     private NumberOrString? _p20;
@@ -98,18 +98,18 @@ public sealed partial class TooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p21; set => SetProperty(ref _p21, value, "name"); }
     private TooltipOrderMode? _p22;
-    /// <summary>Gets or sets <c>order</c>.</summary>
+    /// <summary>Gets or sets <c>order</c>. Tooltip order for multiple series.</summary>
     /// <remarks>ECharts default: <c>'seriesAsc'</c>.</remarks>
     public TooltipOrderMode? Order { get => _p22; set => SetProperty(ref _p22, value, "order"); }
     private OneOrMany<double?>? _p23;
-    /// <summary>Gets or sets <c>padding</c>.</summary>
+    /// <summary>Gets or sets <c>padding</c>. The spacing around the The floating layer of tooltip content, specified in pixels (<c>px</c>).</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public OneOrMany<double?>? Padding { get => _p23; set => SetProperty(ref _p23, value, "padding"); }
     private TooltipPosition? _p24;
-    /// <summary>Gets or sets <c>position</c>.</summary>
+    /// <summary>Gets or sets <c>position</c>. The position of the tooltip's floating layer, which would follow the position of mouse by default.</summary>
     public TooltipPosition? Position { get => _p24; set => SetProperty(ref _p24, value, "position"); }
     private TooltipOptionRenderMode? _p25;
-    /// <summary>Gets or sets <c>renderMode</c>.</summary>
+    /// <summary>Gets or sets <c>renderMode</c>. Render mode for tooltip.</summary>
     /// <remarks>ECharts default: <c>'html'</c>.</remarks>
     public TooltipOptionRenderMode? RenderMode { get => _p25; set => SetProperty(ref _p25, value, "renderMode"); }
     private double? _p26;
@@ -129,30 +129,30 @@ public sealed partial class TooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ShadowOffsetY { get => _p29; set => SetProperty(ref _p29, value, "shadowOffsetY"); }
     private bool? _p30;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the tooltip.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p30; set => SetProperty(ref _p30, value, "show"); }
     private bool? _p31;
-    /// <summary>Gets or sets <c>showContent</c>.</summary>
+    /// <summary>Gets or sets <c>showContent</c>. Whether to show the tooltip floating layer, whose default value is true.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ShowContent { get => _p31; set => SetProperty(ref _p31, value, "showContent"); }
     private double? _p32;
-    /// <summary>Gets or sets <c>showDelay</c>.</summary>
+    /// <summary>Gets or sets <c>showDelay</c>. Delay time for showing tooltip, in ms.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShowDelay { get => _p32; set => SetProperty(ref _p32, value, "showDelay"); }
     private TooltipTextStyleOption? _p33;
-    /// <summary>Gets or sets <c>textStyle</c>.</summary>
+    /// <summary>Gets or sets <c>textStyle</c>. The text style of tooltip's floating layer.</summary>
     public TooltipTextStyleOption? TextStyle { get => _p33; set => SetProperty(ref _p33, value, "textStyle"); }
     private double? _p34;
-    /// <summary>Gets or sets <c>transitionDuration</c>.</summary>
+    /// <summary>Gets or sets <c>transitionDuration</c>. The transition duration of tooltip's animation, in seconds.</summary>
     /// <remarks>ECharts default: <c>0.4</c>.</remarks>
     public double? TransitionDuration { get => _p34; set => SetProperty(ref _p34, value, "transitionDuration"); }
     private TooltipTrigger? _p35;
-    /// <summary>Gets or sets <c>trigger</c>.</summary>
+    /// <summary>Gets or sets <c>trigger</c>. Type of triggering.</summary>
     /// <remarks>ECharts default: <c>'item'</c>.</remarks>
     public TooltipTrigger? Trigger { get => _p35; set => SetProperty(ref _p35, value, "trigger"); }
     private TooltipTriggerOn? _p36;
-    /// <summary>Gets or sets <c>triggerOn</c>.</summary>
+    /// <summary>Gets or sets <c>triggerOn</c>. Conditions to trigger tooltip.</summary>
     /// <remarks>ECharts default: <c>'mousemove|click'</c>.</remarks>
     public TooltipTriggerOn? TriggerOn { get => _p36; set => SetProperty(ref _p36, value, "triggerOn"); }
     private string? _p37;
@@ -160,7 +160,7 @@ public sealed partial class TooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p37; set => SetProperty(ref _p37, value, "type"); }
     private JsFunction<TooltipValueFormatterSignature>? _p38;
-    /// <summary>Gets or sets <c>valueFormatter</c>.</summary>
+    /// <summary>Gets or sets <c>valueFormatter</c>. Callback function for formatting the value section in tooltip.</summary>
     public JsFunction<TooltipValueFormatterSignature>? ValueFormatter { get => _p38; set => SetProperty(ref _p38, value, "valueFormatter"); }
     private TextVerticalAlign? _p39;
     /// <summary>Gets or sets <c>verticalAlign</c>.</summary>

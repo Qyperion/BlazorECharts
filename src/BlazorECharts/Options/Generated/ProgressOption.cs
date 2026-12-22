@@ -14,26 +14,26 @@ namespace BlazorECharts.Options;
 public sealed partial class ProgressOption : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>clip</c>.</summary>
+    /// <summary>Gets or sets <c>clip</c>. Whether to clip overflow.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Clip { get => _p0; set => SetProperty(ref _p0, value, "clip"); }
     private StaticItemStyleOption? _p1;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of progress.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p1; set => SetProperty(ref _p1, value, "itemStyle"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>overlap</c>.</summary>
+    /// <summary>Gets or sets <c>overlap</c>. Whether the progress overlaps when there are multiple groups of data.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Overlap { get => _p2; set => SetProperty(ref _p2, value, "overlap"); }
     private bool? _p3;
-    /// <summary>Gets or sets <c>roundCap</c>.</summary>
+    /// <summary>Gets or sets <c>roundCap</c>. Whether to add round caps at the end.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? RoundCap { get => _p3; set => SetProperty(ref _p3, value, "roundCap"); }
     private bool? _p4;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the progress of gauge chart.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Show { get => _p4; set => SetProperty(ref _p4, value, "show"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. The width of progress.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? Width { get => _p5; set => SetProperty(ref _p5, value, "width"); }
 }

@@ -14,22 +14,22 @@ namespace BlazorECharts.Options;
 public sealed partial class TreeSeriesLeavesOption : OptionObject
 {
     private TreeSeriesStateOption? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state of leaves nodes.</summary>
     public TreeSeriesStateOption? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private TreeSeriesEmphasisOption? _p1;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of leaves nodes.</summary>
     public TreeSeriesEmphasisOption? Emphasis { get => _p1; set => SetProperty(ref _p1, value, "emphasis"); }
     private StaticItemStyleOption? _p2;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of the leaf node in the tree.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p2; set => SetProperty(ref _p2, value, "itemStyle"); }
     private SeriesLabelOption? _p3;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Describes the style of the text label corresponding to the leaf node.</summary>
     public SeriesLabelOption? Label { get => _p3; set => SetProperty(ref _p3, value, "label"); }
     private CurveLineStyleOption? _p4;
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CurveLineStyleOption? LineStyle { get => _p4; set => SetProperty(ref _p4, value, "lineStyle"); }
     private TreeSeriesSelectOption? _p5;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of leaves nodes.</summary>
     public TreeSeriesSelectOption? Select { get => _p5; set => SetProperty(ref _p5, value, "select"); }
 }

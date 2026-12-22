@@ -14,14 +14,14 @@ namespace BlazorECharts.Options;
 public sealed partial class SplitAreaOption : OptionObject
 {
     private SplitAreaOptionAreaStyle? _p0;
-    /// <summary>Gets or sets <c>areaStyle</c>.</summary>
+    /// <summary>Gets or sets <c>areaStyle</c>. Split area style.</summary>
     public SplitAreaOptionAreaStyle? AreaStyle { get => _p0; set => SetProperty(ref _p0, value, "areaStyle"); }
     private CategoryTickLabelSplitIntervalOption? _p1;
-    /// <summary>Gets or sets <c>interval</c>.</summary>
+    /// <summary>Gets or sets <c>interval</c>. Interval of Axis splitArea, which is available in category axis.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public CategoryTickLabelSplitIntervalOption? Interval { get => _p1; set => SetProperty(ref _p1, value, "interval"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Set this to <c>true</c> to show the splitArea.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p2; set => SetProperty(ref _p2, value, "show"); }
 }

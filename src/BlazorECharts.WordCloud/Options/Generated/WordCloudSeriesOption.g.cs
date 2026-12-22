@@ -14,116 +14,116 @@ public sealed class WordCloudSeriesOption : SeriesOption
     /// <summary>Creates the exact wordCloud series discriminator.</summary>
     public WordCloudSeriesOption() : base("wordCloud") { }
     private bool? _silent;
-    /// <summary>Gets or sets the exact upstream silent value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether the words ignore the mouse.</summary>
     public bool? Silent { get => _silent; set { SetProperty(ref _silent, value, "silent"); } }
     private string? _blendMode;
-    /// <summary>Gets or sets the exact upstream blendMode value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>blendMode</c>. The canvas blend mode of the words, such as <c>source-over</c> or <c>lighter</c>.</summary>
     /// <remarks>No effect in @qyperion/echarts-wordcloud 3.0.0: ECharts applies blendMode to the elements present at render; words are drawn after the series render.</remarks>
     public string? BlendMode { get => _blendMode; set { SetProperty(ref _blendMode, value, "blendMode"); } }
     private string? _cursor;
-    /// <summary>Gets or sets the exact upstream cursor value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>cursor</c>. The CSS cursor over a word.</summary>
     /// <remarks>No effect in @qyperion/echarts-wordcloud 3.0.0: WordCloudView never sets the cursor of a word; ZRender shows its default pointer.</remarks>
     public string? Cursor { get => _cursor; set { SetProperty(ref _cursor, value, "cursor"); } }
     private NumberOrString? _width;
-    /// <summary>Gets or sets the exact upstream width value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>width</c>. The width of the cloud, in pixels or as a percentage of the chart.</summary>
     public NumberOrString? Width { get => _width; set { SetProperty(ref _width, value, "width"); } }
     private NumberOrString? _height;
-    /// <summary>Gets or sets the exact upstream height value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>height</c>. The height of the cloud, in pixels or as a percentage of the chart.</summary>
     public NumberOrString? Height { get => _height; set { SetProperty(ref _height, value, "height"); } }
     private NumberOrString? _top;
-    /// <summary>Gets or sets the exact upstream top value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>top</c>. The distance from the top of the chart, in pixels or as a percentage, or <c>top</c>, <c>middle</c> or <c>bottom</c>.</summary>
     public NumberOrString? Top { get => _top; set { SetProperty(ref _top, value, "top"); } }
     private NumberOrString? _right;
-    /// <summary>Gets or sets the exact upstream right value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>right</c>. The distance from the right side of the chart, in pixels or as a percentage.</summary>
     public NumberOrString? Right { get => _right; set { SetProperty(ref _right, value, "right"); } }
     private NumberOrString? _bottom;
-    /// <summary>Gets or sets the exact upstream bottom value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. The distance from the bottom of the chart, in pixels or as a percentage.</summary>
     public NumberOrString? Bottom { get => _bottom; set { SetProperty(ref _bottom, value, "bottom"); } }
     private NumberOrString? _left;
-    /// <summary>Gets or sets the exact upstream left value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>left</c>. The distance from the left side of the chart, in pixels or as a percentage, or <c>left</c>, <c>center</c> or <c>right</c>.</summary>
     public NumberOrString? Left { get => _left; set { SetProperty(ref _left, value, "left"); } }
     private WordCloudTextStyle? _textStyle;
-    /// <summary>Gets or sets the exact upstream textStyle value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textStyle</c>. The text style of all words.</summary>
     public WordCloudTextStyle? TextStyle { get => _textStyle; set { SetProperty(ref _textStyle, value, "textStyle"); } }
     private WordCloudState? _emphasis;
-    /// <summary>Gets or sets the exact upstream emphasis value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. The style of a word under the pointer, and which words it fades out.</summary>
     public WordCloudState? Emphasis { get => _emphasis; set { SetProperty(ref _emphasis, value, "emphasis"); } }
     private WordCloudShape? _shape;
-    /// <summary>Gets or sets the exact upstream shape value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>shape</c>. The shape of the cloud: <c>circle</c>, <c>cardioid</c>, <c>diamond</c>, <c>square</c>, <c>triangle-forward</c>, <c>triangle</c>, <c>triangle-upright</c>, <c>pentagon</c>, <c>star</c>, or a browser callback.</summary>
     public WordCloudShape? Shape { get => _shape; set { SetProperty(ref _shape, value, "shape"); } }
     private EChartsObjectReference? _maskImage;
-    /// <summary>Gets or sets the exact upstream maskImage value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>maskImage</c>. A browser image or canvas whose shape the words fill; transparent pixels and those lighter than its average stay empty.</summary>
     public EChartsObjectReference? MaskImage { get => _maskImage; set { SetProperty(ref _maskImage, value, "maskImage"); } }
     private double[]? _sizeRange;
-    /// <summary>Gets or sets the exact upstream sizeRange value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>sizeRange</c>. The smallest and the largest font size in pixels, <c>[min, max]</c>, that the values map to.</summary>
     public double[]? SizeRange { get => _sizeRange; set { SetProperty(ref _sizeRange, value, "sizeRange"); } }
     private double[]? _rotationRange;
-    /// <summary>Gets or sets the exact upstream rotationRange value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>rotationRange</c>. The range of the rotation of the words in degrees, <c>[min, max]</c>.</summary>
     public double[]? RotationRange { get => _rotationRange; set { SetProperty(ref _rotationRange, value, "rotationRange"); } }
     private double? _rotationStep;
-    /// <summary>Gets or sets the exact upstream rotationStep value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>rotationStep</c>. The step of the rotation within <c>rotationRange</c>, in degrees.</summary>
     public double? RotationStep { get => _rotationStep; set { SetProperty(ref _rotationStep, value, "rotationStep"); } }
     private double? _gridSize;
-    /// <summary>Gets or sets the exact upstream gridSize value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>gridSize</c>. The size in pixels of the grid that marks occupied space: the larger it is, the larger the gaps between the words.</summary>
     public double? GridSize { get => _gridSize; set { SetProperty(ref _gridSize, value, "gridSize"); } }
     private bool? _drawOutOfBound;
-    /// <summary>Gets or sets the exact upstream drawOutOfBound value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>drawOutOfBound</c>. Whether a word may be drawn partly outside the cloud.</summary>
     public bool? DrawOutOfBound { get => _drawOutOfBound; set { SetProperty(ref _drawOutOfBound, value, "drawOutOfBound"); } }
     private bool? _layoutAnimation;
-    /// <summary>Gets or sets the exact upstream layoutAnimation value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>layoutAnimation</c>. Whether the words appear one by one. Without it, the layout of many words blocks the page.</summary>
     public bool? LayoutAnimation { get => _layoutAnimation; set { SetProperty(ref _layoutAnimation, value, "layoutAnimation"); } }
     private WordCloudDataItem[]? _data;
-    /// <summary>Gets or sets the exact upstream data value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>data</c>. The words, each with a <c>name</c> and a <c>value</c>.</summary>
     public WordCloudDataItem[]? Data { get => _data; set { SetProperty(ref _data, value, "data"); } }
     private bool? _keepAspect;
-    /// <summary>Gets or sets the exact upstream keepAspect value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>keepAspect</c>. Whether <c>maskImage</c> keeps its aspect ratio and a <c>shape</c> stays 1:1.</summary>
     public bool? KeepAspect { get => _keepAspect; set { SetProperty(ref _keepAspect, value, "keepAspect"); } }
     private bool? _shrinkToFit;
-    /// <summary>Gets or sets the exact upstream shrinkToFit value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>shrinkToFit</c>. Whether a word that is too large for the cloud is drawn smaller. Without it, the word is left out.</summary>
     public bool? ShrinkToFit { get => _shrinkToFit; set { SetProperty(ref _shrinkToFit, value, "shrinkToFit"); } }
     private NumberOrString? _randomSeed;
-    /// <summary>Gets or sets the exact upstream randomSeed value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>randomSeed</c>. The seed of the random rotations: the same seed lays out the same words in the same way. Without a seed every layout differs.</summary>
     public NumberOrString? RandomSeed { get => _randomSeed; set { SetProperty(ref _randomSeed, value, "randomSeed"); } }
     private WordCloudState? _blur;
-    /// <summary>Gets or sets the exact upstream blur value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>blur</c>. The style of the words that the emphasis fades out.</summary>
     public WordCloudState? Blur { get => _blur; set { SetProperty(ref _blur, value, "blur"); } }
     private NumberOrString? _id;
-    /// <summary>Gets or sets the exact upstream id value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>id</c>. The id of the series, by which a later option finds it.</summary>
     public NumberOrString? Id { get => _id; set { SetProperty(ref _id, value, "id"); } }
     private NumberOrString? _name;
-    /// <summary>Gets or sets the exact upstream name value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>name</c>. The name of the series, for the tooltip and for matching a later option.</summary>
     public NumberOrString? Name { get => _name; set { SetProperty(ref _name, value, "name"); } }
     private double? _z;
-    /// <summary>Gets or sets the exact upstream z value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>z</c>. The drawing order within a canvas layer: larger values are drawn above smaller ones.</summary>
     public double? Z { get => _z; set { SetProperty(ref _z, value, "z"); } }
     private double? _zlevel;
-    /// <summary>Gets or sets the exact upstream zlevel value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. The canvas layer of the series.</summary>
     public double? Zlevel { get => _zlevel; set { SetProperty(ref _zlevel, value, "zlevel"); } }
     private bool? _animation;
-    /// <summary>Gets or sets the exact upstream animation value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether the change of a word to another state, such as the emphasis, is animated.</summary>
     public bool? Animation { get => _animation; set { SetProperty(ref _animation, value, "animation"); } }
     private AnimationOption? _stateAnimation;
-    /// <summary>Gets or sets the exact upstream stateAnimation value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>stateAnimation</c>. The duration and easing of the change of a word to another state.</summary>
     public AnimationOption? StateAnimation { get => _stateAnimation; set { SetProperty(ref _stateAnimation, value, "stateAnimation"); } }
     private ZRColorOneOrMany? _color;
-    /// <summary>Gets or sets the exact upstream color value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>color</c>. The color of the word.</summary>
     public ZRColorOneOrMany? Color { get => _color; set { SetProperty(ref _color, value, "color"); } }
     private ZRColor?[]?[]? _colorLayer;
-    /// <summary>Gets or sets the exact upstream colorLayer value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>colorLayer</c>. The palettes by the number of series, as in the chart option.</summary>
     public ZRColor?[]?[]? ColorLayer { get => _colorLayer; set { SetProperty(ref _colorLayer, value, "colorLayer"); } }
     private string? _colorBy;
-    /// <summary>Gets or sets the exact upstream colorBy value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>colorBy</c>. Whether the palette gives a color to each series or to each word: <c>series</c> or <c>data</c>.</summary>
     public string? ColorBy { get => _colorBy; set { if (value is not null && !(value == "series" || value == "data")) throw new ArgumentException($"WordCloudSeriesOption.ColorBy: \"{value}\" is not one of \"series\" or \"data\".", nameof(value)); SetProperty(ref _colorBy, value, "colorBy"); } }
     private bool? _legendHoverLink;
-    /// <summary>Gets or sets the exact upstream legendHoverLink value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>legendHoverLink</c>. Whether a legend item under the pointer emphasizes its words.</summary>
     public bool? LegendHoverLink { get => _legendHoverLink; set { SetProperty(ref _legendHoverLink, value, "legendHoverLink"); } }
     private SelectedMap? _selectedMap;
-    /// <summary>Gets or sets the exact upstream selectedMap value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>selectedMap</c>. The selected words by name.</summary>
     public SelectedMap? SelectedMap { get => _selectedMap; set { SetProperty(ref _selectedMap, value, "selectedMap"); } }
     private SeriesSelectedMode? _selectedMode;
-    /// <summary>Gets or sets the exact upstream selectedMode value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Whether words can be selected: <c>single</c>, <c>multiple</c> or <c>series</c>.</summary>
     public SeriesSelectedMode? SelectedMode { get => _selectedMode; set { SetProperty(ref _selectedMode, value, "selectedMode"); } }
     private SeriesTooltipOption? _tooltip;
-    /// <summary>Gets or sets the exact upstream tooltip value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. The tooltip of the words.</summary>
     public SeriesTooltipOption? Tooltip { get => _tooltip; set { SetProperty(ref _tooltip, value, "tooltip"); } }
 }

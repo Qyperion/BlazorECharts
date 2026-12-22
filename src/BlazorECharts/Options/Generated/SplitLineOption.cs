@@ -14,22 +14,22 @@ namespace BlazorECharts.Options;
 public sealed partial class SplitLineOption : OptionObject
 {
     private CategoryTickLabelSplitIntervalOption? _p0;
-    /// <summary>Gets or sets <c>interval</c>.</summary>
+    /// <summary>Gets or sets <c>interval</c>. Interval of Axis splitLine, which is available in category axis.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public CategoryTickLabelSplitIntervalOption? Interval { get => _p0; set => SetProperty(ref _p0, value, "interval"); }
     private SplitLineOptionLineStyle? _p1;
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public SplitLineOptionLineStyle? LineStyle { get => _p1; set => SetProperty(ref _p1, value, "lineStyle"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Set this to <c>false</c> to prevent the splitLine from showing.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p2; set => SetProperty(ref _p2, value, "show"); }
     private bool? _p3;
-    /// <summary>Gets or sets <c>showMaxLine</c>.</summary>
+    /// <summary>Gets or sets <c>showMaxLine</c>. Whether to show the splitLine of the max tick.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ShowMaxLine { get => _p3; set => SetProperty(ref _p3, value, "showMaxLine"); }
     private bool? _p4;
-    /// <summary>Gets or sets <c>showMinLine</c>.</summary>
+    /// <summary>Gets or sets <c>showMinLine</c>. Whether to show the splitLine of the min tick.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ShowMinLine { get => _p4; set => SetProperty(ref _p4, value, "showMinLine"); }
 }

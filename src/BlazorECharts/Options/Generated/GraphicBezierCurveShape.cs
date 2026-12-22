@@ -14,18 +14,18 @@ namespace BlazorECharts.Options;
 public sealed partial class GraphicBezierCurveShape : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>cpx1</c>.</summary>
+    /// <summary>Gets or sets <c>cpx1</c>. X of control point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Cpx1 { get => _p0; set => SetProperty(ref _p0, value, "cpx1"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>cpx2</c>.</summary>
+    /// <summary>Gets or sets <c>cpx2</c>. X of the second control point.</summary>
     public double? Cpx2 { get => _p1; set => SetProperty(ref _p1, value, "cpx2"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>cpy1</c>.</summary>
+    /// <summary>Gets or sets <c>cpy1</c>. Y of control point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Cpy1 { get => _p2; set => SetProperty(ref _p2, value, "cpy1"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>cpy2</c>.</summary>
+    /// <summary>Gets or sets <c>cpy2</c>. Y of the second control point.</summary>
     public double? Cpy2 { get => _p3; set => SetProperty(ref _p3, value, "cpy2"); }
     private AnimationOption? _p4;
     /// <summary>Gets or sets <c>enterAnimation</c>.</summary>
@@ -44,11 +44,11 @@ public sealed partial class GraphicBezierCurveShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GraphicBezierCurveShapeEnterFrom? LeaveTo { get => _p7; set => SetProperty(ref _p7, value, "leaveTo"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>percent</c>.</summary>
+    /// <summary>Gets or sets <c>percent</c>. Specify the percentage of drawing, useful in animation.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Percent { get => _p8; set => SetProperty(ref _p8, value, "percent"); }
     private GraphicBezierCurveShapeTransition? _p9;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. Can be a single property name or an array of property names.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public GraphicBezierCurveShapeTransition? Transition { get => _p9; set => SetProperty(ref _p9, value, "transition"); }
     private AnimationOption? _p10;
@@ -56,19 +56,19 @@ public sealed partial class GraphicBezierCurveShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? UpdateAnimation { get => _p10; set => SetProperty(ref _p10, value, "updateAnimation"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>x1</c>.</summary>
+    /// <summary>Gets or sets <c>x1</c>. X value of the start point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? X1 { get => _p11; set => SetProperty(ref _p11, value, "x1"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>x2</c>.</summary>
+    /// <summary>Gets or sets <c>x2</c>. X value of the end point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? X2 { get => _p12; set => SetProperty(ref _p12, value, "x2"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>y1</c>.</summary>
+    /// <summary>Gets or sets <c>y1</c>. Y value of the start point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Y1 { get => _p13; set => SetProperty(ref _p13, value, "y1"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>y2</c>.</summary>
+    /// <summary>Gets or sets <c>y2</c>. Y value of the end point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Y2 { get => _p14; set => SetProperty(ref _p14, value, "y2"); }
 }

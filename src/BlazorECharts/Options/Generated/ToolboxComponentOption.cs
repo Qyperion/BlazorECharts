@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class ToolboxComponentOption : OptionObject
 {
     private ZRColor? _p0;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. Background color of toolbox component.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public ZRColor? BackgroundColor { get => _p0; set => SetProperty(ref _p0, value, "backgroundColor"); }
     private CanvasLineCap? _p1;
@@ -22,7 +22,7 @@ public sealed partial class ToolboxComponentOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CanvasLineCap? BorderCap { get => _p1; set => SetProperty(ref _p1, value, "borderCap"); }
     private ZRColor? _p2;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. The border color of the toolbox component.</summary>
     /// <remarks>ECharts default: <c>'#b7b9be'</c>.</remarks>
     public ZRColor? BorderColor { get => _p2; set => SetProperty(ref _p2, value, "borderColor"); }
     private double? _p3;
@@ -38,7 +38,7 @@ public sealed partial class ToolboxComponentOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? BorderMiterLimit { get => _p5; set => SetProperty(ref _p5, value, "borderMiterLimit"); }
     private OneOrMany<double?>? _p6;
-    /// <summary>Gets or sets <c>borderRadius</c>.</summary>
+    /// <summary>Gets or sets <c>borderRadius</c>. The radius of the rounded corners, specified in pixels (px).</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public OneOrMany<double?>? BorderRadius { get => _p6; set => SetProperty(ref _p6, value, "borderRadius"); }
     private ZRLineType? _p7;
@@ -46,66 +46,66 @@ public sealed partial class ToolboxComponentOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRLineType? BorderType { get => _p7; set => SetProperty(ref _p7, value, "borderType"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. The border width in pixel (<c>px</c>) of the toolbox component.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderWidth { get => _p8; set => SetProperty(ref _p8, value, "borderWidth"); }
     private NumberOrString? _p9;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between undefined component and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Bottom { get => _p9; set => SetProperty(ref _p9, value, "bottom"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p10; set => SetProperty(ref _p10, value, "calendarId"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p11; set => SetProperty(ref _p11, value, "calendarIndex"); }
     private CoordinateSystemDataCoord? _p12;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p12; set => SetProperty(ref _p12, value, "coord"); }
     private string? _p13;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>toolbox</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p13; set => SetProperty(ref _p13, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p14;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>toolbox</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p14; set => SetProperty(ref _p14, value, "coordinateSystemUsage"); }
     private ToolboxComponentOptionEmphasis? _p15;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
     public ToolboxComponentOptionEmphasis? Emphasis { get => _p15; set => SetProperty(ref _p15, value, "emphasis"); }
     private ToolboxComponentOptionFeature? _p16;
-    /// <summary>Gets or sets <c>feature</c>.</summary>
+    /// <summary>Gets or sets <c>feature</c>. The configuration item for each tool.</summary>
     public ToolboxComponentOptionFeature? Feature { get => _p16; set => SetProperty(ref _p16, value, "feature"); }
     private NumberOrString? _p17;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of toolbox component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Height { get => _p17; set => SetProperty(ref _p17, value, "height"); }
     private StaticItemStyleOption? _p18;
-    /// <summary>Gets or sets <c>iconStyle</c>.</summary>
+    /// <summary>Gets or sets <c>iconStyle</c>. The style setting of Shared icon.</summary>
     public StaticItemStyleOption? IconStyle { get => _p18; set => SetProperty(ref _p18, value, "iconStyle"); }
     private NumberOrString? _p19;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p19; set => SetProperty(ref _p19, value, "id"); }
     private double? _p20;
-    /// <summary>Gets or sets <c>itemGap</c>.</summary>
+    /// <summary>Gets or sets <c>itemGap</c>. The gap between each icon of toolbox.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? ItemGap { get => _p20; set => SetProperty(ref _p20, value, "itemGap"); }
     private double? _p21;
-    /// <summary>Gets or sets <c>itemSize</c>.</summary>
+    /// <summary>Gets or sets <c>itemSize</c>. The size of toolbox's icon.</summary>
     /// <remarks>ECharts default: <c>15</c>.</remarks>
     public double? ItemSize { get => _p21; set => SetProperty(ref _p21, value, "itemSize"); }
     private NumberOrString? _p22;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between undefined component and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Left { get => _p22; set => SetProperty(ref _p22, value, "left"); }
     private NumberOrString? _p23;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p23; set => SetProperty(ref _p23, value, "matrixId"); }
     private double? _p24;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p24; set => SetProperty(ref _p24, value, "matrixIndex"); }
     private NumberOrString? _p25;
@@ -113,23 +113,23 @@ public sealed partial class ToolboxComponentOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p25; set => SetProperty(ref _p25, value, "name"); }
     private LayoutOrient? _p26;
-    /// <summary>Gets or sets <c>orient</c>.</summary>
+    /// <summary>Gets or sets <c>orient</c>. The layout orientation of toolbox's icon.</summary>
     /// <remarks>ECharts default: <c>'horizontal'</c>.</remarks>
     public LayoutOrient? Orient { get => _p26; set => SetProperty(ref _p26, value, "orient"); }
     private OneOrMany<double?>? _p27;
-    /// <summary>Gets or sets <c>padding</c>.</summary>
+    /// <summary>Gets or sets <c>padding</c>. The spacing around the toolbox content, specified in pixels (<c>px</c>).</summary>
     /// <remarks>ECharts default: <c>15</c>.</remarks>
     public OneOrMany<double?>? Padding { get => _p27; set => SetProperty(ref _p27, value, "padding"); }
     private NumberOrString? _p28;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between undefined component and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Right { get => _p28; set => SetProperty(ref _p28, value, "right"); }
     private bool? _p29;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show toolbox component.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p29; set => SetProperty(ref _p29, value, "show"); }
     private bool? _p30;
-    /// <summary>Gets or sets <c>showTitle</c>.</summary>
+    /// <summary>Gets or sets <c>showTitle</c>. Whether to show the title of each tool icon when mouse hovers.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ShowTitle { get => _p30; set => SetProperty(ref _p30, value, "showTitle"); }
     private LabelOption? _p31;
@@ -137,10 +137,10 @@ public sealed partial class ToolboxComponentOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public LabelOption? TextStyle { get => _p31; set => SetProperty(ref _p31, value, "textStyle"); }
     private ToolboxComponentOptionTooltip? _p32;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip configuration for toolbox tooltip, which is similar to tooltip.</summary>
     public ToolboxComponentOptionTooltip? Tooltip { get => _p32; set => SetProperty(ref _p32, value, "tooltip"); }
     private NumberOrString? _p33;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between undefined component and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Top { get => _p33; set => SetProperty(ref _p33, value, "top"); }
     private string? _p34;
@@ -148,15 +148,15 @@ public sealed partial class ToolboxComponentOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p34; set => SetProperty(ref _p34, value, "type"); }
     private NumberOrString? _p35;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of toolbox component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Width { get => _p35; set => SetProperty(ref _p35, value, "width"); }
     private double? _p36;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p36; set => SetProperty(ref _p36, value, "z"); }
     private double? _p37;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p37; set => SetProperty(ref _p37, value, "zlevel"); }
 }

@@ -14,6 +14,11 @@ file at the release tag.
   `Position = ["50%", -8]`, `DashArrayX = [1, 0]`, and a data item is a row, `Data = [[1, 320], [2, 410]]`.
   Until now it needed an explicit array such as `new double?[] { 12, 24 }`. `dataset.source` builds
   rows of values. Such a value is enumerable; one that holds another alternative throws.
+- The XML documentation says what an option is: `YAxisValueOption.Max` reads "The maximum value of
+  axis." instead of only "Gets or sets `max`." The text is the first sentence of the ECharts
+  documentation, for 6,700 members. Every browser callback signature describes its purpose, parameters
+  and result, for example that the `extent` of a `Max` callback is `{ min, max }` of all the data on
+  the axis and that the callback returns the bound. The members of the WordCloud models are described too.
 - `EChart` reports a failed update once. Until now options that could not be serialized, such as a
   `NaN` in the data, were tried again on every render: with an `OnError` handler of the page, which
   renders the page, the error repeated without end and blocked the circuit or the browser.

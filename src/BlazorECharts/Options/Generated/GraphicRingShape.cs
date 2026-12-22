@@ -14,11 +14,11 @@ namespace BlazorECharts.Options;
 public sealed partial class GraphicRingShape : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>cx</c>.</summary>
+    /// <summary>Gets or sets <c>cx</c>. The x value of the center of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Cx { get => _p0; set => SetProperty(ref _p0, value, "cx"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>cy</c>.</summary>
+    /// <summary>Gets or sets <c>cy</c>. The y value of the center of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Cy { get => _p1; set => SetProperty(ref _p1, value, "cy"); }
     private AnimationOption? _p2;
@@ -38,15 +38,15 @@ public sealed partial class GraphicRingShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GraphicRingShapeEnterFrom? LeaveTo { get => _p5; set => SetProperty(ref _p5, value, "leaveTo"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>r</c>.</summary>
+    /// <summary>Gets or sets <c>r</c>. Outside radius.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? R { get => _p6; set => SetProperty(ref _p6, value, "r"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>r0</c>.</summary>
+    /// <summary>Gets or sets <c>r0</c>. Inside radius.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? R0 { get => _p7; set => SetProperty(ref _p7, value, "r0"); }
     private GraphicRingShapeTransition? _p8;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. Can be a single property name or an array of property names.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public GraphicRingShapeTransition? Transition { get => _p8; set => SetProperty(ref _p8, value, "transition"); }
     private AnimationOption? _p9;

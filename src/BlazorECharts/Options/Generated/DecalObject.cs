@@ -14,42 +14,42 @@ namespace BlazorECharts.Options;
 public sealed partial class DecalObject : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. The background color of the decal will be over the color of the series itself, under the decal pattern.</summary>
     public string? BackgroundColor { get => _p0; set => SetProperty(ref _p0, value, "backgroundColor"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. For the color of the decal pattern, it is recommended to use a translucent color, which can be superimposed on the color of the series itself.</summary>
     /// <remarks>ECharts default: <c>'rgba(0, 0, 0, 0.2)'</c>.</remarks>
     public string? Color { get => _p1; set => SetProperty(ref _p1, value, "color"); }
     private DecalDashArrayX? _p2;
-    /// <summary>Gets or sets <c>dashArrayX</c>.</summary>
+    /// <summary>Gets or sets <c>dashArrayX</c>. The basic pattern of the decal pattern is an infinite loop in the form of <c>Pattern - Blank - Pattern - Blank - Pattern - Blank</c> both horizontally and vertically, respectively.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public DecalDashArrayX? DashArrayX { get => _p2; set => SetProperty(ref _p2, value, "dashArrayX"); }
     private OneOrMany<double?>? _p3;
-    /// <summary>Gets or sets <c>dashArrayY</c>.</summary>
+    /// <summary>Gets or sets <c>dashArrayY</c>. The basic pattern of the decal pattern is an infinite loop in the form of <c>Pattern - Blank - Pattern - Blank - Pattern - Blank</c> both horizontally and vertically, respectively.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public OneOrMany<double?>? DashArrayY { get => _p3; set => SetProperty(ref _p3, value, "dashArrayY"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>maxTileHeight</c>.</summary>
+    /// <summary>Gets or sets <c>maxTileHeight</c>. The upper limit of the height of the generated pattern before it repeats.</summary>
     /// <remarks>ECharts default: <c>512</c>.</remarks>
     public double? MaxTileHeight { get => _p4; set => SetProperty(ref _p4, value, "maxTileHeight"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>maxTileWidth</c>.</summary>
+    /// <summary>Gets or sets <c>maxTileWidth</c>. The upper limit of the width of the generated pattern before it is duplicated.</summary>
     /// <remarks>ECharts default: <c>512</c>.</remarks>
     public double? MaxTileWidth { get => _p5; set => SetProperty(ref _p5, value, "maxTileWidth"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>rotation</c>.</summary>
+    /// <summary>Gets or sets <c>rotation</c>. The overall rotation angle (in radians) of the pattern, in the range from `-Math.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Rotation { get => _p6; set => SetProperty(ref _p6, value, "rotation"); }
     private OneOrMany<string>? _p7;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. The symbol type of the decal.</summary>
     /// <remarks>ECharts default: <c>'rect'</c>.</remarks>
     public OneOrMany<string>? Symbol { get => _p7; set => SetProperty(ref _p7, value, "symbol"); }
     private bool? _p8;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether or not to keep the aspect ratio of the pattern.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p8; set => SetProperty(ref _p8, value, "symbolKeepAspect"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Range of values: <c>0</c> to <c>1</c>, representing the size of symbol relative to decal.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? SymbolSize { get => _p9; set => SetProperty(ref _p9, value, "symbolSize"); }
 }

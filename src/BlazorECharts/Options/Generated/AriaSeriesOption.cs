@@ -14,13 +14,13 @@ namespace BlazorECharts.Options;
 public sealed partial class AriaSeriesOption : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>maxCount</c>.</summary>
+    /// <summary>Gets or sets <c>maxCount</c>. The maximum number of series in the description.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? MaxCount { get => _p0; set => SetProperty(ref _p0, value, "maxCount"); }
     private AriaSeriesOptionMultiple? _p1;
-    /// <summary>Gets or sets <c>multiple</c>.</summary>
+    /// <summary>Gets or sets <c>multiple</c>. Description to use when the chart contains only multiple series.</summary>
     public AriaSeriesOptionMultiple? Multiple { get => _p1; set => SetProperty(ref _p1, value, "multiple"); }
     private AriaSeriesOptionSingle? _p2;
-    /// <summary>Gets or sets <c>single</c>.</summary>
+    /// <summary>Gets or sets <c>single</c>. The description used when the chart contains only one series.</summary>
     public AriaSeriesOptionSingle? Single { get => _p2; set => SetProperty(ref _p2, value, "single"); }
 }

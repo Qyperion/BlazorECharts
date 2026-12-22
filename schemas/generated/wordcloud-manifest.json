@@ -1896,27 +1896,27 @@
   "files": [
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudSeriesOption.g.cs",
-      "sha256": "a321b5ff837fe3e69135556cb017d9dcce8b2a686a4a30dbfb83cd25079d0633"
+      "sha256": "6852ad727f7a139c22c80d955757de42c0db8e57bb995f12178c75dee8362db7"
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudTextStyle.g.cs",
-      "sha256": "e803e7a4fb9843113cd224ddf7addb1561ca3f01888339dff9018272a5f54460"
+      "sha256": "cbb56b7c4bafb2c13fb4b89c0e289ed0755918f2bdd8e62248afdc7d67c3991d"
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudItemTextStyle.g.cs",
-      "sha256": "24a51048773f0328a9fa9ce8b9f2d4d21e2e4aafc03d5785252e731223daf125"
+      "sha256": "60f0a3258f49c16f7dae83a37ce3a359ec1d243a63e28f981b1abc2352a0b9f1"
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudDataItem.g.cs",
-      "sha256": "4a24b658146be2be62aa4b54ff78c0485961d2e4feacb4ce110119306718fa08"
+      "sha256": "43c4e92022f4f879d5a3a7b5291167b584837aae03abe311773fa102d47add38"
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudState.g.cs",
-      "sha256": "57ed0c5e645b4a687b6ffe297025f5255a0d2be68f4e98114517cd48d9fb48db"
+      "sha256": "011cb70d839e6e830529d2cf3a865b1399e7caefd4f12f59b461af027a77be7d"
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudImageBackground.g.cs",
-      "sha256": "ea3c6d51b2989b03bf5102ead1e92d3086e442e7aba2bb5aa73ec3dd37623092"
+      "sha256": "b1c22567bf1ef92317d3169f7a879f5d6f4158634128f1dea3521a2ad8c533c2"
     },
     {
       "file": "src/BlazorECharts.WordCloud/Serialization/Generated/WordCloudTypeRegistration.g.cs",
@@ -1952,11 +1952,11 @@
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudShapeSignature.g.cs",
-      "sha256": "2bbe482642a89d29d1a5e0a6551ff247f1036035248b662e431740e786bfb204"
+      "sha256": "47e561a490bbd4fe1bd9951cf1c9621780060979777886b7711e9d2aeba83925"
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudColorSignature.g.cs",
-      "sha256": "4b5b7a52170796ca69339324dcc52a329dc7ec87a1e37af7242fee3c36bae5d7"
+      "sha256": "9c69c453ab1a7bb352dfbc73a062a6b0b9dd79ecf01f4be832137ba9e5f16b2b"
     },
     {
       "file": "schemas/upstream/wordcloud-3.0.0.api.json",

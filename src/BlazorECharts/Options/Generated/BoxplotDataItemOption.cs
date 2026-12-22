@@ -14,34 +14,34 @@ namespace BlazorECharts.Options;
 public sealed partial class BoxplotDataItemOption : OptionObject
 {
     private BoxplotDataItemOptionBlur? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state of single data.</summary>
     public BoxplotDataItemOptionBlur? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private BoxplotDataItemOptionEmphasis? _p1;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of a single data.</summary>
     public BoxplotDataItemOptionEmphasis? Emphasis { get => _p1; set => SetProperty(ref _p1, value, "emphasis"); }
     private StaticItemStyleOption? _p2;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Style of a single data.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p2; set => SetProperty(ref _p2, value, "itemStyle"); }
     private SeriesLabelOption? _p3;
     /// <summary>Gets or sets <c>label</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLabelOption? Label { get => _p3; set => SetProperty(ref _p3, value, "label"); }
     private BoxplotDataItemOptionSelect? _p4;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of single data.</summary>
     public BoxplotDataItemOptionSelect? Select { get => _p4; set => SetProperty(ref _p4, value, "select"); }
     private OptionDataValueNumeric?[]? _p5;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Value of data item.</summary>
     public OptionDataValueNumeric?[]? Value { get => _p5; set => SetProperty(ref _p5, value, "value"); }
     private NumberOrString? _p6;
-    /// <summary>Gets or sets <c>childGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>childGroupId</c>. The group ID of the child data of a data item.</summary>
     public NumberOrString? ChildGroupId { get => _p6; set => SetProperty(ref _p6, value, "childGroupId"); }
     private NumberOrString? _p7;
-    /// <summary>Gets or sets <c>groupId</c>.</summary>
+    /// <summary>Gets or sets <c>groupId</c>. The group ID of a data item.</summary>
     public NumberOrString? GroupId { get => _p7; set => SetProperty(ref _p7, value, "groupId"); }
     private NumberOrString? _p8;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name of data item.</summary>
     public NumberOrString? Name { get => _p8; set => SetProperty(ref _p8, value, "name"); }
     private TooltipOption? _p9;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p9; set => SetProperty(ref _p9, value, "tooltip"); }
 }

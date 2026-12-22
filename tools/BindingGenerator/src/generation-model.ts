@@ -45,6 +45,9 @@ export interface CSharpConfiguration {
   /** What the elements of a tuple mean: the parameter names of its Create, and a summary that replaces "A fixed-length array of N values". */
   tupleDocs?: { typeId: string; parameters: string[]; summary: string; reason: string }[];
 
+  /** What a browser callback is for, what it gets and what it returns; `code` spans become <c>. Each signature has one entry. */
+  signatureDocs?: { symbols: string[]; summary: string; parameters: Record<string, string>; returns?: string }[];
+
   optionRouteAliases?: { path: string; target: string; reason: string }[];
   graphicVariants?: import('./graphic-options.ts').GraphicVariantMapping[];
 

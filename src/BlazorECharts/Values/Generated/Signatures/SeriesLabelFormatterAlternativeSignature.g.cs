@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <summary>Formats a label of a series or of a marker. Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>params</c>: the data item: <c>name</c>, <c>value</c>, <c>data</c>, <c>dataIndex</c>, <c>seriesName</c>, <c>seriesIndex</c>, <c>color</c> and other fields of ECharts callback parameters.</description></item>
+/// </list>
+/// <para>Returns: the text; <c>{style|text}</c> applies a style of <c>rich</c>.</para>
+/// </remarks>
 public readonly struct SeriesLabelFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

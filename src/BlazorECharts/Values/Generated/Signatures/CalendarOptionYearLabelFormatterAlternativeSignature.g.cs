@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <summary>Formats the year label of the calendar. Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>params</c>: <c>nameMap</c>, the year or years, <c>start</c> and <c>end</c>.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct CalendarOptionYearLabelFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

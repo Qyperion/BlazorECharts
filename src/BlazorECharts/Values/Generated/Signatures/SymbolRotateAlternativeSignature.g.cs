@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>rawValue</c>, <c>params</c>.</summary>
+/// <summary>Computes the rotation of the symbol of a data item. Marks a browser callback with the parameters <c>rawValue</c>, <c>params</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>rawValue</c>: the value of the data item, as in <c>data</c>.</description></item>
+/// <item><description><c>params</c>: the data item: <c>name</c>, <c>value</c>, <c>data</c>, <c>dataIndex</c>, <c>seriesName</c>, <c>seriesIndex</c>, <c>color</c> and other fields of ECharts callback parameters.</description></item>
+/// </list>
+/// <para>Returns: the angle in degrees, counterclockwise.</para>
+/// </remarks>
 public readonly struct SymbolRotateAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

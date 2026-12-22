@@ -8,7 +8,13 @@ using BlazorECharts.Serialization;
 using BlazorECharts.Values;
 namespace BlazorECharts.WordCloud;
 
-/// <summary>Browser callback (params: DefaultLabelFormatterCallbackParams) returns Color.</summary>
+/// <summary>Chooses the color of a word. Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>params</c>: the word: <c>name</c>, <c>value</c>, <c>data</c>, <c>dataIndex</c> and other fields of ECharts callback parameters.</description></item>
+/// </list>
+/// <para>Returns: a CSS color string.</para>
+/// </remarks>
 public readonly struct WordCloudColorSignature : IJsFunctionSignature
 {
     /// <summary>Gets the source contract identity.</summary>

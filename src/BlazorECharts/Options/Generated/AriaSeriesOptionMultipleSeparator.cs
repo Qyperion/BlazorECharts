@@ -14,11 +14,11 @@ namespace BlazorECharts.Options;
 public sealed partial class AriaSeriesOptionMultipleSeparator : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>end</c>.</summary>
+    /// <summary>Gets or sets <c>end</c>. Delimiter after the last series.</summary>
     /// <remarks>ECharts default: <c>'.'</c>.</remarks>
     public string? End { get => _p0; set => SetProperty(ref _p0, value, "end"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>middle</c>.</summary>
+    /// <summary>Gets or sets <c>middle</c>. Except for the separator after the last series.</summary>
     /// <remarks>ECharts default: <c>';'</c>.</remarks>
     public string? Middle { get => _p1; set => SetProperty(ref _p1, value, "middle"); }
 }

@@ -32,16 +32,16 @@ public sealed partial class FunnelDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p4; set => SetProperty(ref _p4, value, "id"); }
     private FunnelDataItemOptionItemStyle? _p5;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of , <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public FunnelDataItemOptionItemStyle? ItemStyle { get => _p5; set => SetProperty(ref _p5, value, "itemStyle"); }
     private FunnelDataItemOptionEmphasisLabel? _p6;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. The label configuration of a single data item.</summary>
     public FunnelDataItemOptionEmphasisLabel? Label { get => _p6; set => SetProperty(ref _p6, value, "label"); }
     private LabelLineOption? _p7;
     /// <summary>Gets or sets <c>labelLine</c>.</summary>
     public LabelLineOption? LabelLine { get => _p7; set => SetProperty(ref _p7, value, "labelLine"); }
     private NumberOrString? _p8;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. The name of data item.</summary>
     public NumberOrString? Name { get => _p8; set => SetProperty(ref _p8, value, "name"); }
     private FunnelDataItemOptionSelect? _p9;
     /// <summary>Gets or sets <c>select</c>.</summary>
@@ -51,9 +51,9 @@ public sealed partial class FunnelDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Selected { get => _p10; set => SetProperty(ref _p10, value, "selected"); }
     private OptionDataValueNumericOneOrMany? _p11;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Data value.</summary>
     public OptionDataValueNumericOneOrMany? Value { get => _p11; set => SetProperty(ref _p11, value, "value"); }
     private TooltipOption? _p12;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p12; set => SetProperty(ref _p12, value, "tooltip"); }
 }

@@ -22,7 +22,7 @@ public sealed partial class GraphicRectShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GraphicRectShapeEnterFrom? EnterFrom { get => _p1; set => SetProperty(ref _p1, value, "enterFrom"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. The height of the shape of the element.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Height { get => _p2; set => SetProperty(ref _p2, value, "height"); }
     private AnimationOption? _p3;
@@ -34,10 +34,10 @@ public sealed partial class GraphicRectShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GraphicRectShapeEnterFrom? LeaveTo { get => _p4; set => SetProperty(ref _p4, value, "leaveTo"); }
     private OneOrMany<double?>? _p5;
-    /// <summary>Gets or sets <c>r</c>.</summary>
+    /// <summary>Gets or sets <c>r</c>. Specify border radius of the rectangular here.</summary>
     public OneOrMany<double?>? R { get => _p5; set => SetProperty(ref _p5, value, "r"); }
     private GraphicRectShapeTransition? _p6;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. Can be a single property name or an array of property names.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public GraphicRectShapeTransition? Transition { get => _p6; set => SetProperty(ref _p6, value, "transition"); }
     private AnimationOption? _p7;
@@ -45,15 +45,15 @@ public sealed partial class GraphicRectShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? UpdateAnimation { get => _p7; set => SetProperty(ref _p7, value, "updateAnimation"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. The width of the shape of the element.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Width { get => _p8; set => SetProperty(ref _p8, value, "width"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>x</c>.</summary>
+    /// <summary>Gets or sets <c>x</c>. The x value of the left-top corner of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? X { get => _p9; set => SetProperty(ref _p9, value, "x"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>y</c>.</summary>
+    /// <summary>Gets or sets <c>y</c>. The y value of the left-top corner of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Y { get => _p10; set => SetProperty(ref _p10, value, "y"); }
 }

@@ -30,7 +30,7 @@ public sealed partial class PathStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public PathStyleProps? EnterFrom { get => _p3; set => SetProperty(ref _p3, value, "enterFrom"); }
     private ZRColor? _p4;
-    /// <summary>Gets or sets <c>fill</c>.</summary>
+    /// <summary>Gets or sets <c>fill</c>. Color filled in this element.</summary>
     public ZRColor? Fill { get => _p4; set => SetProperty(ref _p4, value, "fill"); }
     private double? _p5;
     /// <summary>Gets or sets <c>fillOpacity</c>.</summary>
@@ -45,51 +45,51 @@ public sealed partial class PathStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public PathStyleProps? LeaveTo { get => _p7; set => SetProperty(ref _p7, value, "leaveTo"); }
     private CanvasLineCap? _p8;
-    /// <summary>Gets or sets <c>lineCap</c>.</summary>
+    /// <summary>Gets or sets <c>lineCap</c>. Line cap style.</summary>
     /// <remarks>ECharts default: <c>'butt'</c>.</remarks>
     public CanvasLineCap? LineCap { get => _p8; set => SetProperty(ref _p8, value, "lineCap"); }
     private LineDash? _p9;
-    /// <summary>Gets or sets <c>lineDash</c>.</summary>
+    /// <summary>Gets or sets <c>lineDash</c>. Sets the line dash pattern used when stroking lines.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public LineDash? LineDash { get => _p9; set => SetProperty(ref _p9, value, "lineDash"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>lineDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>lineDashOffset</c>. Sets the line dash offset used when stroking lines.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? LineDashOffset { get => _p10; set => SetProperty(ref _p10, value, "lineDashOffset"); }
     private CanvasLineJoin? _p11;
-    /// <summary>Gets or sets <c>lineJoin</c>.</summary>
+    /// <summary>Gets or sets <c>lineJoin</c>. Line join style.</summary>
     /// <remarks>ECharts default: <c>'miter'</c>.</remarks>
     public CanvasLineJoin? LineJoin { get => _p11; set => SetProperty(ref _p11, value, "lineJoin"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>lineWidth</c>.</summary>
+    /// <summary>Gets or sets <c>lineWidth</c>. Width of stroke.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? LineWidth { get => _p12; set => SetProperty(ref _p12, value, "lineWidth"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>miterLimit</c>.</summary>
+    /// <summary>Gets or sets <c>miterLimit</c>. Sets the miter limit ratio.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? MiterLimit { get => _p13; set => SetProperty(ref _p13, value, "miterLimit"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of this element.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Opacity { get => _p14; set => SetProperty(ref _p14, value, "opacity"); }
     private double? _p15;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Width of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? ShadowBlur { get => _p15; set => SetProperty(ref _p15, value, "shadowBlur"); }
     private string? _p16;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Color of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public string? ShadowColor { get => _p16; set => SetProperty(ref _p16, value, "shadowColor"); }
     private double? _p17;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. X offset of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? ShadowOffsetX { get => _p17; set => SetProperty(ref _p17, value, "shadowOffsetX"); }
     private double? _p18;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Y offset of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? ShadowOffsetY { get => _p18; set => SetProperty(ref _p18, value, "shadowOffsetY"); }
     private ZRColor? _p19;
-    /// <summary>Gets or sets <c>stroke</c>.</summary>
+    /// <summary>Gets or sets <c>stroke</c>. Color of stroke.</summary>
     /// <remarks>ECharts default: <c>"#000"</c>.</remarks>
     public ZRColor? Stroke { get => _p19; set => SetProperty(ref _p19, value, "stroke"); }
     private bool? _p20;
@@ -109,7 +109,7 @@ public sealed partial class PathStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? StrokePercent { get => _p23; set => SetProperty(ref _p23, value, "strokePercent"); }
     private PathStyleTransition? _p24;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. Can be a single property name or an array of property names.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public PathStyleTransition? Transition { get => _p24; set => SetProperty(ref _p24, value, "transition"); }
     private AnimationOption? _p25;

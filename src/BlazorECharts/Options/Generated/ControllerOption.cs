@@ -14,9 +14,9 @@ namespace BlazorECharts.Options;
 public sealed partial class ControllerOption : OptionObject
 {
     private VisualMapChannelsOption? _p0;
-    /// <summary>Gets or sets <c>inRange</c>.</summary>
+    /// <summary>Gets or sets <c>inRange</c>. Define visual channels that will mapped from dataValues that are in selected range.</summary>
     public VisualMapChannelsOption? InRange { get => _p0; set => SetProperty(ref _p0, value, "inRange"); }
     private VisualMapChannelsOption? _p1;
-    /// <summary>Gets or sets <c>outOfRange</c>.</summary>
+    /// <summary>Gets or sets <c>outOfRange</c>. Define visual channels that will mapped from dataValues that are out of selected range.</summary>
     public VisualMapChannelsOption? OutOfRange { get => _p1; set => SetProperty(ref _p1, value, "outOfRange"); }
 }

@@ -14,31 +14,31 @@ namespace BlazorECharts.Options;
 public sealed partial class ChordNodeItemOption : OptionObject
 {
     private ChordNodeItemOptionBlur? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. The blur (faded) state of the node.</summary>
     public ChordNodeItemOptionBlur? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private ChordNodeItemOptionEmphasis? _p1;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Style when the node is emphasized.</summary>
     public ChordNodeItemOptionEmphasis? Emphasis { get => _p1; set => SetProperty(ref _p1, value, "emphasis"); }
     private string? _p2;
     /// <summary>Gets or sets <c>id</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Id { get => _p2; set => SetProperty(ref _p2, value, "id"); }
     private ChordItemStyleOption? _p3;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Style of this node.</summary>
     public ChordItemStyleOption? ItemStyle { get => _p3; set => SetProperty(ref _p3, value, "itemStyle"); }
     private ChordNodeLabelOption? _p4;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label style for this node.</summary>
     public ChordNodeLabelOption? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private string? _p5;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name of the data item.</summary>
     public string? Name { get => _p5; set => SetProperty(ref _p5, value, "name"); }
     private ChordNodeItemOptionSelect? _p6;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. The selected state of the node.</summary>
     public ChordNodeItemOptionSelect? Select { get => _p6; set => SetProperty(ref _p6, value, "select"); }
     private OptionDataItemValue? _p7;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Value of the data item.</summary>
     public OptionDataItemValue? Value { get => _p7; set => SetProperty(ref _p7, value, "value"); }
     private TooltipOption? _p8;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p8; set => SetProperty(ref _p8, value, "tooltip"); }
 }

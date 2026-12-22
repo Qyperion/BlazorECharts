@@ -14,21 +14,21 @@ namespace BlazorECharts.Options;
 public sealed partial class AxisTickOption : OptionObject
 {
     private OptionDataValue?[]? _p0;
-    /// <summary>Gets or sets <c>customValues</c>.</summary>
+    /// <summary>Gets or sets <c>customValues</c>. To customize tick positions.</summary>
     public OptionDataValue?[]? CustomValues { get => _p0; set => SetProperty(ref _p0, value, "customValues"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>inside</c>.</summary>
+    /// <summary>Gets or sets <c>inside</c>. Set this to <c>true</c> so the axis labels face the <c>inside</c> direction.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Inside { get => _p1; set => SetProperty(ref _p1, value, "inside"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>length</c>.</summary>
+    /// <summary>Gets or sets <c>length</c>. The length of the axis tick.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public double? Length { get => _p2; set => SetProperty(ref _p2, value, "length"); }
     private LineStyleOption? _p3;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Line style of axis ticks.</summary>
     public LineStyleOption? LineStyle { get => _p3; set => SetProperty(ref _p3, value, "lineStyle"); }
     private BooleanOrAuto? _p4;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Set this to <c>false</c> to prevent the axis tick from showing.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public BooleanOrAuto? Show { get => _p4; set => SetProperty(ref _p4, value, "show"); }
 }

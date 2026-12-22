@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>param</c>.</summary>
+/// <summary>Formats the page number of a scrollable legend. Marks a browser callback with the parameters <c>param</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>param</c>: <c>{ current, total }</c>, counted from 1.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct ScrollableLegendOptionPageFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

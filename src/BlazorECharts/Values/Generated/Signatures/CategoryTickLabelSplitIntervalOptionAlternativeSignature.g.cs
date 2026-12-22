@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>linearTickValue</c>, <c>rawLabel</c>.</summary>
+/// <summary>Chooses the ticks, labels or split lines that a category axis shows. Marks a browser callback with the parameters <c>linearTickValue</c>, <c>rawLabel</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>linearTickValue</c>: the index of the category.</description></item>
+/// <item><description><c>rawLabel</c>: the text of the category.</description></item>
+/// </list>
+/// <para>Returns: <c>true</c> to show the tick, <c>false</c> to leave it out.</para>
+/// </remarks>
 public readonly struct CategoryTickLabelSplitIntervalOptionAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

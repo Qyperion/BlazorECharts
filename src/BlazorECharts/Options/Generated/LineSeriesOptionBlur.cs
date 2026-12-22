@@ -29,6 +29,6 @@ public sealed partial class LineSeriesOptionBlur : OptionObject
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineStyleOption? LineStyle { get => _p4; set => SetProperty(ref _p4, value, "lineStyle"); }
     private LabelLineOption? _p5;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p5; set => SetProperty(ref _p5, value, "labelLine"); }
 }

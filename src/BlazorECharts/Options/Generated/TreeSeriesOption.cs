@@ -52,22 +52,22 @@ public sealed partial class TreeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? BlendMode { get => _p8; set => SetProperty(ref _p8, value, "blendMode"); }
     private TreeSeriesStateOption? _p9;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public TreeSeriesStateOption? Blur { get => _p9; set => SetProperty(ref _p9, value, "blur"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between tree series and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>12%</c>.</remarks>
     public NumberOrString? Bottom { get => _p10; set => SetProperty(ref _p10, value, "bottom"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p11; set => SetProperty(ref _p11, value, "calendarId"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p12; set => SetProperty(ref _p12, value, "calendarIndex"); }
     private NumberOrString?[]? _p13;
-    /// <summary>Gets or sets <c>center</c>.</summary>
+    /// <summary>Gets or sets <c>center</c>. <c>center</c> specifies which point on the graphic elements should be placed at the center of the viewport (i.e., typically, the center of the canvas).</summary>
     public NumberOrString?[]? Center { get => _p13; set => SetProperty(ref _p13, value, "center"); }
     private ZRColorOneOrMany? _p14;
     /// <summary>Gets or sets <c>color</c>.</summary>
@@ -82,14 +82,14 @@ public sealed partial class TreeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p16; set => SetProperty(ref _p16, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p17;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p17; set => SetProperty(ref _p17, value, "coord"); }
     private string? _p18;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-tree</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p18; set => SetProperty(ref _p18, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p19;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-tree</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p19; set => SetProperty(ref _p19, value, "coordinateSystemUsage"); }
     private string? _p20;
@@ -97,63 +97,63 @@ public sealed partial class TreeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p20; set => SetProperty(ref _p20, value, "cursor"); }
     private TreeSeriesNodeItemOption?[]? _p21;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. series-tree.data the data format is a tree structure.</summary>
     public TreeSeriesNodeItemOption?[]? Data { get => _p21; set => SetProperty(ref _p21, value, "data"); }
     private NumberOrString? _p22;
     /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? DataGroupId { get => _p22; set => SetProperty(ref _p22, value, "dataGroupId"); }
     private NumberOrString? _p23;
-    /// <summary>Gets or sets <c>edgeForkPosition</c>.</summary>
+    /// <summary>Gets or sets <c>edgeForkPosition</c>. This is the position where the polyline branches in the subtree when the shape of the edge is a polyline in the <c>orthogonal layout</c>.</summary>
     /// <remarks>ECharts default: <c>'50%'</c>.</remarks>
     public NumberOrString? EdgeForkPosition { get => _p23; set => SetProperty(ref _p23, value, "edgeForkPosition"); }
     private TreeSeriesOptionEdgeShape? _p24;
-    /// <summary>Gets or sets <c>edgeShape</c>.</summary>
+    /// <summary>Gets or sets <c>edgeShape</c>. The shape of the edge which is under the tree <c>orthogonal layout</c>.</summary>
     /// <remarks>ECharts default: <c>'curve'</c>.</remarks>
     public TreeSeriesOptionEdgeShape? EdgeShape { get => _p24; set => SetProperty(ref _p24, value, "edgeShape"); }
     private TreeSeriesEmphasisOption? _p25;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public TreeSeriesEmphasisOption? Emphasis { get => _p25; set => SetProperty(ref _p25, value, "emphasis"); }
     private bool? _p26;
-    /// <summary>Gets or sets <c>expandAndCollapse</c>.</summary>
+    /// <summary>Gets or sets <c>expandAndCollapse</c>. Subtree collapses and expands interaction, <c>default true</c>.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ExpandAndCollapse { get => _p26; set => SetProperty(ref _p26, value, "expandAndCollapse"); }
     private NumberOrString? _p27;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of tree series.</summary>
     public NumberOrString? Height { get => _p27; set => SetProperty(ref _p27, value, "height"); }
     private double? _p28;
     /// <summary>Gets or sets <c>hoverLayerThreshold</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p28; set => SetProperty(ref _p28, value, "hoverLayerThreshold"); }
     private NumberOrString? _p29;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p29; set => SetProperty(ref _p29, value, "id"); }
     private double? _p30;
-    /// <summary>Gets or sets <c>initialTreeDepth</c>.</summary>
+    /// <summary>Gets or sets <c>initialTreeDepth</c>. The initial level (depth) of the tree.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? InitialTreeDepth { get => _p30; set => SetProperty(ref _p30, value, "initialTreeDepth"); }
     private StaticItemStyleOption? _p31;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of each node in the tree.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p31; set => SetProperty(ref _p31, value, "itemStyle"); }
     private SeriesLabelOption? _p32;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. <c>label</c> describes the style of the text corresponding to each node.</summary>
     public SeriesLabelOption? Label { get => _p32; set => SetProperty(ref _p32, value, "label"); }
     private LabelLayout? _p33;
-    /// <summary>Gets or sets <c>labelLayout</c>.</summary>
+    /// <summary>Gets or sets <c>labelLayout</c>. Unified layout configuration of labels.</summary>
     public LabelLayout? LabelLayout { get => _p33; set => SetProperty(ref _p33, value, "labelLayout"); }
     private LabelLineOption? _p34;
     /// <summary>Gets or sets <c>labelLine</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public LabelLineOption? LabelLine { get => _p34; set => SetProperty(ref _p34, value, "labelLine"); }
     private TreeSeriesOptionLayout? _p35;
-    /// <summary>Gets or sets <c>layout</c>.</summary>
+    /// <summary>Gets or sets <c>layout</c>. The layout of the tree, which can be <c>orthogonal</c> and <c>radial</c>.</summary>
     /// <remarks>ECharts default: <c>'orthogonal'</c>.</remarks>
     public TreeSeriesOptionLayout? Layout { get => _p35; set => SetProperty(ref _p35, value, "layout"); }
     private TreeSeriesLeavesOption? _p36;
-    /// <summary>Gets or sets <c>leaves</c>.</summary>
+    /// <summary>Gets or sets <c>leaves</c>. Leaf node special configuration, such as the above tree diagram example, the leaf node and non-leaf node label location is different.</summary>
     public TreeSeriesLeavesOption? Leaves { get => _p36; set => SetProperty(ref _p36, value, "leaves"); }
     private NumberOrString? _p37;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between tree series and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>12%</c>.</remarks>
     public NumberOrString? Left { get => _p37; set => SetProperty(ref _p37, value, "left"); }
     private bool? _p38;
@@ -161,7 +161,7 @@ public sealed partial class TreeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? LegendHoverLink { get => _p38; set => SetProperty(ref _p38, value, "legendHoverLink"); }
     private CurveLineStyleOption? _p39;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Defines the style of the tree edge.</summary>
     public CurveLineStyleOption? LineStyle { get => _p39; set => SetProperty(ref _p39, value, "lineStyle"); }
     private MarkAreaOption? _p40;
     /// <summary>Gets or sets <c>markArea</c>.</summary>
@@ -176,22 +176,22 @@ public sealed partial class TreeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MarkPointOption? MarkPoint { get => _p42; set => SetProperty(ref _p42, value, "markPoint"); }
     private NumberOrString? _p43;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p43; set => SetProperty(ref _p43, value, "matrixId"); }
     private double? _p44;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p44; set => SetProperty(ref _p44, value, "matrixIndex"); }
     private NumberOrString? _p45;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p45; set => SetProperty(ref _p45, value, "name"); }
     private double? _p46;
     /// <summary>Gets or sets <c>nodeScaleRatio</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? NodeScaleRatio { get => _p46; set => SetProperty(ref _p46, value, "nodeScaleRatio"); }
     private TreeSeriesOptionOrient? _p47;
-    /// <summary>Gets or sets <c>orient</c>.</summary>
+    /// <summary>Gets or sets <c>orient</c>. The direction of the <c>orthogonal</c> layout in the tree diagram.</summary>
     /// <remarks>ECharts default: <c>'LR'</c>.</remarks>
     public TreeSeriesOptionOrient? Orient { get => _p47; set => SetProperty(ref _p47, value, "orient"); }
     private Progressive? _p48;
@@ -207,29 +207,29 @@ public sealed partial class TreeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ProgressiveThreshold { get => _p50; set => SetProperty(ref _p50, value, "progressiveThreshold"); }
     private NumberOrString? _p51;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between tree series and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>12%</c>.</remarks>
     public NumberOrString? Right { get => _p51; set => SetProperty(ref _p51, value, "right"); }
     private Roam? _p52;
-    /// <summary>Gets or sets <c>roam</c>.</summary>
+    /// <summary>Gets or sets <c>roam</c>. Whether to enable mouse or touch roam (move and zoom).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public Roam? Roam { get => _p52; set => SetProperty(ref _p52, value, "roam"); }
     private RoamTrigger? _p53;
-    /// <summary>Gets or sets <c>roamTrigger</c>.</summary>
+    /// <summary>Gets or sets <c>roamTrigger</c>. Roaming can be triggered by mouse dragging or mouse wheel.</summary>
     /// <remarks>ECharts default: <c>'global'</c>.</remarks>
     public RoamTrigger? RoamTrigger { get => _p53; set => SetProperty(ref _p53, value, "roamTrigger"); }
     private ScaleLimitOption? _p54;
-    /// <summary>Gets or sets <c>scaleLimit</c>.</summary>
+    /// <summary>Gets or sets <c>scaleLimit</c>. Limit of zooming, with <c>min</c> and <c>max</c>.</summary>
     public ScaleLimitOption? ScaleLimit { get => _p54; set => SetProperty(ref _p54, value, "scaleLimit"); }
     private TreeSeriesSelectOption? _p55;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Configurations of select state.</summary>
     public TreeSeriesSelectOption? Select { get => _p55; set => SetProperty(ref _p55, value, "select"); }
     private SelectedMap? _p56;
     /// <summary>Gets or sets <c>selectedMap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SelectedMap? SelectedMap { get => _p56; set => SetProperty(ref _p56, value, "selectedMap"); }
     private SeriesSelectedMode? _p57;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected mode.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public SeriesSelectedMode? SelectedMode { get => _p57; set => SetProperty(ref _p57, value, "selectedMode"); }
     private SeriesLayoutBy? _p58;
@@ -249,25 +249,25 @@ public sealed partial class TreeSeriesOption : SeriesOption
     /// <remarks>ECharts default: <c>'emptyCircle'</c>.</remarks>
     public Symbol? Symbol { get => _p61; set => SetProperty(ref _p61, value, "symbol"); }
     private bool? _p62;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether to keep aspect for symbols in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p62; set => SetProperty(ref _p62, value, "symbolKeepAspect"); }
     private SymbolOffset? _p63;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Offset of symbol relative to original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public SymbolOffset? SymbolOffset { get => _p63; set => SetProperty(ref _p63, value, "symbolOffset"); }
     private SymbolRotate? _p64;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotate degree of symbol.</summary>
     public SymbolRotate? SymbolRotate { get => _p64; set => SetProperty(ref _p64, value, "symbolRotate"); }
     private SymbolSize? _p65;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Symbol size.</summary>
     /// <remarks>ECharts default: <c>7</c>.</remarks>
     public SymbolSize? SymbolSize { get => _p65; set => SetProperty(ref _p65, value, "symbolSize"); }
     private SeriesTooltipOption? _p66;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series.</summary>
     public SeriesTooltipOption? Tooltip { get => _p66; set => SetProperty(ref _p66, value, "tooltip"); }
     private NumberOrString? _p67;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between tree series and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>12%</c>.</remarks>
     public NumberOrString? Top { get => _p67; set => SetProperty(ref _p67, value, "top"); }
     private UniversalTransition? _p68;
@@ -275,18 +275,18 @@ public sealed partial class TreeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public UniversalTransition? UniversalTransition { get => _p68; set => SetProperty(ref _p68, value, "universalTransition"); }
     private NumberOrString? _p69;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of tree series.</summary>
     public NumberOrString? Width { get => _p69; set => SetProperty(ref _p69, value, "width"); }
     private double? _p70;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p70; set => SetProperty(ref _p70, value, "z"); }
     private double? _p71;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p71; set => SetProperty(ref _p71, value, "zlevel"); }
     private double? _p72;
-    /// <summary>Gets or sets <c>zoom</c>.</summary>
+    /// <summary>Gets or sets <c>zoom</c>. Zoom rate of current viewport.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Zoom { get => _p72; set => SetProperty(ref _p72, value, "zoom"); }
 }

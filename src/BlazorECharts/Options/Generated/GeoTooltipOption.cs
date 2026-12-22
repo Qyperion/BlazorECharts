@@ -22,11 +22,11 @@ public sealed partial class GeoTooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? AlwaysShowContent { get => _p1; set => SetProperty(ref _p1, value, "alwaysShowContent"); }
     private string? _p2;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. The background color of tooltip's floating layer.</summary>
     /// <remarks>ECharts default: <c>'rgba(50,50,50,0.7)'</c>.</remarks>
     public string? BackgroundColor { get => _p2; set => SetProperty(ref _p2, value, "backgroundColor"); }
     private string? _p3;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. The border color of tooltip's floating layer.</summary>
     /// <remarks>ECharts default: <c>'#333'</c>.</remarks>
     public string? BorderColor { get => _p3; set => SetProperty(ref _p3, value, "borderColor"); }
     private double? _p4;
@@ -34,7 +34,7 @@ public sealed partial class GeoTooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? BorderRadius { get => _p4; set => SetProperty(ref _p4, value, "borderRadius"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. The border width of tooltip's floating layer.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderWidth { get => _p5; set => SetProperty(ref _p5, value, "borderWidth"); }
     private bool? _p6;
@@ -50,21 +50,21 @@ public sealed partial class GeoTooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Enterable { get => _p8; set => SetProperty(ref _p8, value, "enterable"); }
     private string? _p9;
-    /// <summary>Gets or sets <c>extraCssText</c>.</summary>
+    /// <summary>Gets or sets <c>extraCssText</c>. Extra CSS style for floating layer.</summary>
     public string? ExtraCssText { get => _p9; set => SetProperty(ref _p9, value, "extraCssText"); }
     private GeoTooltipOptionFormatter? _p10;
-    /// <summary>Gets or sets <c>formatter</c>.</summary>
+    /// <summary>Gets or sets <c>formatter</c>. The content formatter of tooltip's floating layer which supports string template and callback function.</summary>
     public GeoTooltipOptionFormatter? Formatter { get => _p10; set => SetProperty(ref _p10, value, "formatter"); }
     private double? _p11;
     /// <summary>Gets or sets <c>hideDelay</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HideDelay { get => _p11; set => SetProperty(ref _p11, value, "hideDelay"); }
     private OneOrMany<double?>? _p12;
-    /// <summary>Gets or sets <c>padding</c>.</summary>
+    /// <summary>Gets or sets <c>padding</c>. The spacing around the The floating layer of tooltip content, specified in pixels (<c>px</c>).</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public OneOrMany<double?>? Padding { get => _p12; set => SetProperty(ref _p12, value, "padding"); }
     private ComponentTooltipPosition? _p13;
-    /// <summary>Gets or sets <c>position</c>.</summary>
+    /// <summary>Gets or sets <c>position</c>. The position of the tooltip's floating layer, which would follow the position of mouse by default.</summary>
     public ComponentTooltipPosition? Position { get => _p13; set => SetProperty(ref _p13, value, "position"); }
     private double? _p14;
     /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
@@ -83,7 +83,7 @@ public sealed partial class GeoTooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ShadowOffsetY { get => _p17; set => SetProperty(ref _p17, value, "shadowOffsetY"); }
     private bool? _p18;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the tooltip component.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p18; set => SetProperty(ref _p18, value, "show"); }
     private double? _p19;
@@ -91,7 +91,7 @@ public sealed partial class GeoTooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ShowDelay { get => _p19; set => SetProperty(ref _p19, value, "showDelay"); }
     private ComponentTooltipTextStyleOption? _p20;
-    /// <summary>Gets or sets <c>textStyle</c>.</summary>
+    /// <summary>Gets or sets <c>textStyle</c>. The text style of tooltip's floating layer.</summary>
     public ComponentTooltipTextStyleOption? TextStyle { get => _p20; set => SetProperty(ref _p20, value, "textStyle"); }
     private double? _p21;
     /// <summary>Gets or sets <c>transitionDuration</c>.</summary>
@@ -102,7 +102,7 @@ public sealed partial class GeoTooltipOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TooltipTriggerOn? TriggerOn { get => _p22; set => SetProperty(ref _p22, value, "triggerOn"); }
     private JsFunction<TooltipValueFormatterSignature>? _p23;
-    /// <summary>Gets or sets <c>valueFormatter</c>.</summary>
+    /// <summary>Gets or sets <c>valueFormatter</c>. Callback function for formatting the value section in tooltip.</summary>
     public JsFunction<TooltipValueFormatterSignature>? ValueFormatter { get => _p23; set => SetProperty(ref _p23, value, "valueFormatter"); }
     private TextVerticalAlign? _p24;
     /// <summary>Gets or sets <c>verticalAlign</c>.</summary>

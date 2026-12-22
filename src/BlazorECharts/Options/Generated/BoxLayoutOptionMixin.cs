@@ -14,27 +14,27 @@ namespace BlazorECharts.Options;
 public sealed partial class BoxLayoutOptionMixin : OptionObject
 {
     private NumberOrString? _p0;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between <c>outerBounds</c> and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Bottom { get => _p0; set => SetProperty(ref _p0, value, "bottom"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of <c>outerBounds</c>.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Height { get => _p1; set => SetProperty(ref _p1, value, "height"); }
     private NumberOrString? _p2;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between <c>outerBounds</c> and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Left { get => _p2; set => SetProperty(ref _p2, value, "left"); }
     private NumberOrString? _p3;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between <c>outerBounds</c> and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Right { get => _p3; set => SetProperty(ref _p3, value, "right"); }
     private NumberOrString? _p4;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between <c>outerBounds</c> and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Top { get => _p4; set => SetProperty(ref _p4, value, "top"); }
     private NumberOrString? _p5;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of <c>outerBounds</c>.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Width { get => _p5; set => SetProperty(ref _p5, value, "width"); }
 }

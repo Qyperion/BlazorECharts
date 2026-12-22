@@ -14,9 +14,9 @@ namespace BlazorECharts.Options;
 public sealed partial class SankeyEdgeStateOption : OptionObject
 {
     private SankeyEdgeStyleOption? _p0;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. The line style of edge.</summary>
     public SankeyEdgeStyleOption? LineStyle { get => _p0; set => SetProperty(ref _p0, value, "lineStyle"); }
     private SeriesLabelOption? _p1;
-    /// <summary>Gets or sets <c>edgeLabel</c>.</summary>
+    /// <summary>Gets or sets <c>edgeLabel</c>. The label style of each edge/link.</summary>
     public SeriesLabelOption? EdgeLabel { get => _p1; set => SetProperty(ref _p1, value, "edgeLabel"); }
 }

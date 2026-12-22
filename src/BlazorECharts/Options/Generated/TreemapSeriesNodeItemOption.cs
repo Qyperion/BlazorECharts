@@ -14,30 +14,30 @@ namespace BlazorECharts.Options;
 public sealed partial class TreemapSeriesNodeItemOption : OptionObject
 {
     private TreemapStateOption? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state.</summary>
     public TreemapStateOption? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private TreemapSeriesNodeItemOption?[]? _p1;
-    /// <summary>Gets or sets <c>children</c>.</summary>
+    /// <summary>Gets or sets <c>children</c>. Child nodes, recursive definition, configurations are the same as series-treemap.data.</summary>
     public TreemapSeriesNodeItemOption?[]? Children { get => _p1; set => SetProperty(ref _p1, value, "children"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>childrenVisibleMin</c>.</summary>
+    /// <summary>Gets or sets <c>childrenVisibleMin</c>. Children will not be shown when area size of a node is smaller than this value (unit: px square).</summary>
     public double? ChildrenVisibleMin { get => _p2; set => SetProperty(ref _p2, value, "childrenVisibleMin"); }
     private TreemapColorList? _p3;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. A color list for a level.</summary>
     public TreemapColorList? Color { get => _p3; set => SetProperty(ref _p3, value, "color"); }
     private TreemapVisualRange? _p4;
-    /// <summary>Gets or sets <c>colorAlpha</c>.</summary>
+    /// <summary>Gets or sets <c>colorAlpha</c>. It indicates the range of transparent rate (color alpha) for nodes in a level.</summary>
     public TreemapVisualRange? ColorAlpha { get => _p4; set => SetProperty(ref _p4, value, "colorAlpha"); }
     private ColorMappingBy? _p5;
-    /// <summary>Gets or sets <c>colorMappingBy</c>.</summary>
+    /// <summary>Gets or sets <c>colorMappingBy</c>. Specify the rule according to which each node obtain color from color list.</summary>
     /// <remarks>ECharts default: <c>'index'</c>.</remarks>
     [Obsolete("Deprecated in ECharts 6.1.0: Use colorBy instead.")]
     public ColorMappingBy? ColorMappingBy { get => _p5; set => SetProperty(ref _p5, value, "colorMappingBy"); }
     private TreemapVisualRange? _p6;
-    /// <summary>Gets or sets <c>colorSaturation</c>.</summary>
+    /// <summary>Gets or sets <c>colorSaturation</c>. It indicates the range of saturation (color alpha) for nodes in a level.</summary>
     public TreemapVisualRange? ColorSaturation { get => _p6; set => SetProperty(ref _p6, value, "colorSaturation"); }
     private string? _p7;
-    /// <summary>Gets or sets <c>cursor</c>.</summary>
+    /// <summary>Gets or sets <c>cursor</c>. The mouse style when mouse hovers over an element, the same as <c>cursor</c> property in <c>CSS</c>.</summary>
     /// <remarks>ECharts default: <c>pointer</c>.</remarks>
     public string? Cursor { get => _p7; set => SetProperty(ref _p7, value, "cursor"); }
     private TreemapSeriesDecal? _p8;
@@ -45,51 +45,51 @@ public sealed partial class TreemapSeriesNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TreemapSeriesDecal? Decal { get => _p8; set => SetProperty(ref _p8, value, "decal"); }
     private TreemapSeriesEmphasisOption? _p9;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state.</summary>
     public TreemapSeriesEmphasisOption? Emphasis { get => _p9; set => SetProperty(ref _p9, value, "emphasis"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. <c>id</c> is not mandatory.</summary>
     public NumberOrString? Id { get => _p10; set => SetProperty(ref _p10, value, "id"); }
     private StaticTreemapSeriesItemStyleOption? _p11;
     /// <summary>Gets or sets <c>itemStyle</c>.</summary>
     public StaticTreemapSeriesItemStyleOption? ItemStyle { get => _p11; set => SetProperty(ref _p11, value, "itemStyle"); }
     private TreemapSeriesLabelOption? _p12;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. <c>label</c> describes the style of the label in each node.</summary>
     public TreemapSeriesLabelOption? Label { get => _p12; set => SetProperty(ref _p12, value, "label"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Show the description text in rectangle.</summary>
     public NumberOrString? Name { get => _p13; set => SetProperty(ref _p13, value, "name"); }
     private TreemapSeriesSelectOption? _p14;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state.</summary>
     public TreemapSeriesSelectOption? Select { get => _p14; set => SetProperty(ref _p14, value, "select"); }
     private TreemapSeriesLabelOption? _p15;
-    /// <summary>Gets or sets <c>upperLabel</c>.</summary>
+    /// <summary>Gets or sets <c>upperLabel</c>. <c>upperLabel</c> is used to specify whether show label when the node has children.</summary>
     public TreemapSeriesLabelOption? UpperLabel { get => _p15; set => SetProperty(ref _p15, value, "upperLabel"); }
     private OneOrMany<double?>? _p16;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. The value of this node, indicating the area size.</summary>
     public OneOrMany<double?>? Value { get => _p16; set => SetProperty(ref _p16, value, "value"); }
     private double? _p17;
-    /// <summary>Gets or sets <c>visibleMin</c>.</summary>
+    /// <summary>Gets or sets <c>visibleMin</c>. A node will not be shown when its area size is smaller than this value (unit: px square).</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? VisibleMin { get => _p17; set => SetProperty(ref _p17, value, "visibleMin"); }
     private NumberOrString? _p18;
-    /// <summary>Gets or sets <c>visualDimension</c>.</summary>
+    /// <summary>Gets or sets <c>visualDimension</c>. <c>treemap</c> is able to map any dimensions of data to visual.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? VisualDimension { get => _p18; set => SetProperty(ref _p18, value, "visualDimension"); }
     private double? _p19;
-    /// <summary>Gets or sets <c>visualMax</c>.</summary>
+    /// <summary>Gets or sets <c>visualMax</c>. The maximal value of current level.</summary>
     public double? VisualMax { get => _p19; set => SetProperty(ref _p19, value, "visualMax"); }
     private double? _p20;
-    /// <summary>Gets or sets <c>visualMin</c>.</summary>
+    /// <summary>Gets or sets <c>visualMin</c>. The minimal value of current level.</summary>
     public double? VisualMin { get => _p20; set => SetProperty(ref _p20, value, "visualMin"); }
     private string? _p21;
-    /// <summary>Gets or sets <c>link</c>.</summary>
+    /// <summary>Gets or sets <c>link</c>. Enable hyperlink jump when clicking on node.</summary>
     public string? Link { get => _p21; set => SetProperty(ref _p21, value, "link"); }
     private string? _p22;
-    /// <summary>Gets or sets <c>target</c>.</summary>
+    /// <summary>Gets or sets <c>target</c>. The same meaning as <c>target</c> in <c>html</c> <c>&lt;a></c> label, See series-treemap.data.link.</summary>
     /// <remarks>ECharts default: <c>'blank'</c>.</remarks>
     public string? Target { get => _p22; set => SetProperty(ref _p22, value, "target"); }
     private TooltipOption? _p23;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p23; set => SetProperty(ref _p23, value, "tooltip"); }
 }

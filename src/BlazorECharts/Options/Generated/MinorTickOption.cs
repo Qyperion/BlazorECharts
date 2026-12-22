@@ -14,18 +14,18 @@ namespace BlazorECharts.Options;
 public sealed partial class MinorTickOption : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>length</c>.</summary>
+    /// <summary>Gets or sets <c>length</c>. Length of minor ticks lines.</summary>
     /// <remarks>ECharts default: <c>3</c>.</remarks>
     public double? Length { get => _p0; set => SetProperty(ref _p0, value, "length"); }
     private LineStyleOption? _p1;
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineStyleOption? LineStyle { get => _p1; set => SetProperty(ref _p1, value, "lineStyle"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. If show minor ticks.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Show { get => _p2; set => SetProperty(ref _p2, value, "show"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>splitNumber</c>.</summary>
+    /// <summary>Gets or sets <c>splitNumber</c>. Number of interval splited by minor ticks.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public double? SplitNumber { get => _p3; set => SetProperty(ref _p3, value, "splitNumber"); }
 }

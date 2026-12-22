@@ -17,7 +17,7 @@ public sealed partial class MinorSplitLineOption : OptionObject
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineStyleOption? LineStyle { get => _p0; set => SetProperty(ref _p0, value, "lineStyle"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. If show minor split lines.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Show { get => _p1; set => SetProperty(ref _p1, value, "show"); }
 }

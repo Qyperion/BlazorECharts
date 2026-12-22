@@ -18,17 +18,17 @@ public sealed partial class GaugeDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GaugeDataItemOptionBlur? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private DetailOption? _p1;
-    /// <summary>Gets or sets <c>detail</c>.</summary>
+    /// <summary>Gets or sets <c>detail</c>. The detail about gauge chart which is used to show data.</summary>
     public DetailOption? Detail { get => _p1; set => SetProperty(ref _p1, value, "detail"); }
     private GaugeDataItemOptionEmphasis? _p2;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GaugeDataItemOptionEmphasis? Emphasis { get => _p2; set => SetProperty(ref _p2, value, "emphasis"); }
     private StaticItemStyleOption? _p3;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of data pointer.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p3; set => SetProperty(ref _p3, value, "itemStyle"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Data name.</summary>
     public string? Name { get => _p4; set => SetProperty(ref _p4, value, "name"); }
     private PointerOption? _p5;
     /// <summary>Gets or sets <c>pointer</c>.</summary>
@@ -43,10 +43,10 @@ public sealed partial class GaugeDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GaugeDataItemOptionSelect? Select { get => _p7; set => SetProperty(ref _p7, value, "select"); }
     private GaugeTitleOption? _p8;
-    /// <summary>Gets or sets <c>title</c>.</summary>
+    /// <summary>Gets or sets <c>title</c>. The title of gauge chart.</summary>
     public GaugeTitleOption? Title { get => _p8; set => SetProperty(ref _p8, value, "title"); }
     private OptionDataValueNumeric? _p9;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Data value.</summary>
     public OptionDataValueNumeric? Value { get => _p9; set => SetProperty(ref _p9, value, "value"); }
     private TooltipOption? _p10;
     /// <summary>Gets or sets <c>tooltip</c>.</summary>

@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class MatrixDimensionCellOption : OptionObject
 {
     private MatrixDimensionCellOption?[]? _p0;
-    /// <summary>Gets or sets <c>children</c>.</summary>
+    /// <summary>Gets or sets <c>children</c>. See matrix.x.data.</summary>
     public MatrixDimensionCellOption?[]? Children { get => _p0; set => SetProperty(ref _p0, value, "children"); }
     private string? _p1;
     /// <summary>Gets or sets <c>cursor</c>.</summary>
@@ -33,10 +33,10 @@ public sealed partial class MatrixDimensionCellOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Silent { get => _p4; set => SetProperty(ref _p4, value, "silent"); }
     private NumberOrString? _p5;
-    /// <summary>Gets or sets <c>size</c>.</summary>
+    /// <summary>Gets or sets <c>size</c>. [[The rule of cell size]].</summary>
     public NumberOrString? Size { get => _p5; set => SetProperty(ref _p5, value, "size"); }
     private string? _p6;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. The text in the header cell.</summary>
     public string? Value { get => _p6; set => SetProperty(ref _p6, value, "value"); }
     private double? _p7;
     /// <summary>Gets or sets <c>z2</c>.</summary>

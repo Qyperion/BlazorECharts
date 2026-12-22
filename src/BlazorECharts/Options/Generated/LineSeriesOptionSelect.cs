@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class LineSeriesOptionSelect : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. If data can be selected.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p0; set => SetProperty(ref _p0, value, "disabled"); }
     private LineEndLabelOption? _p1;
@@ -33,6 +33,6 @@ public sealed partial class LineSeriesOptionSelect : OptionObject
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineStyleOption? LineStyle { get => _p5; set => SetProperty(ref _p5, value, "lineStyle"); }
     private LabelLineOption? _p6;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p6; set => SetProperty(ref _p6, value, "labelLine"); }
 }

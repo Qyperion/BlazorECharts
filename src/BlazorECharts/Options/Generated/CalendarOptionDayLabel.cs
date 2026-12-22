@@ -14,10 +14,10 @@ namespace BlazorECharts.Options;
 public sealed partial class CalendarOptionDayLabel : OptionObject
 {
     private TextAlign? _p0;
-    /// <summary>Gets or sets <c>align</c>.</summary>
+    /// <summary>Gets or sets <c>align</c>. Horizontal alignment of text, automatic by default.</summary>
     public TextAlign? Align { get => _p0; set => SetProperty(ref _p0, value, "align"); }
     private TextBackgroundColor? _p1;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. Background color of the text fragment.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public TextBackgroundColor? BackgroundColor { get => _p1; set => SetProperty(ref _p1, value, "backgroundColor"); }
     private TextVerticalAlign? _p2;
@@ -25,26 +25,26 @@ public sealed partial class CalendarOptionDayLabel : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TextVerticalAlign? Baseline { get => _p2; set => SetProperty(ref _p2, value, "baseline"); }
     private string? _p3;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color of the text fragment.</summary>
     public string? BorderColor { get => _p3; set => SetProperty(ref _p3, value, "borderColor"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>borderDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>borderDashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderDashOffset { get => _p4; set => SetProperty(ref _p4, value, "borderDashOffset"); }
     private OneOrMany<double?>? _p5;
-    /// <summary>Gets or sets <c>borderRadius</c>.</summary>
+    /// <summary>Gets or sets <c>borderRadius</c>. Border radius of the text fragment.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public OneOrMany<double?>? BorderRadius { get => _p5; set => SetProperty(ref _p5, value, "borderRadius"); }
     private ZRLineType? _p6;
-    /// <summary>Gets or sets <c>borderType</c>.</summary>
+    /// <summary>Gets or sets <c>borderType</c>. The text fragment border type.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public ZRLineType? BorderType { get => _p6; set => SetProperty(ref _p6, value, "borderType"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width of the text fragment.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderWidth { get => _p7; set => SetProperty(ref _p7, value, "borderWidth"); }
     private string? _p8;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Text color.</summary>
     /// <remarks>ECharts default: <c>#000</c>.</remarks>
     public string? Color { get => _p8; set => SetProperty(ref _p8, value, "color"); }
     private double? _p9;
@@ -52,41 +52,41 @@ public sealed partial class CalendarOptionDayLabel : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Distance { get => _p9; set => SetProperty(ref _p9, value, "distance"); }
     private string? _p10;
-    /// <summary>Gets or sets <c>ellipsis</c>.</summary>
+    /// <summary>Gets or sets <c>ellipsis</c>. Ellipsis to be displayed when <c>overflow</c> is set to <c>truncate</c>.</summary>
     /// <remarks>ECharts default: <c>'...'</c>.</remarks>
     public string? Ellipsis { get => _p10; set => SetProperty(ref _p10, value, "ellipsis"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>firstDay</c>.</summary>
+    /// <summary>Gets or sets <c>firstDay</c>. A week from the beginning of the week, the default starting on Sunday.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? FirstDay { get => _p11; set => SetProperty(ref _p11, value, "firstDay"); }
     private string? _p12;
-    /// <summary>Gets or sets <c>fontFamily</c>.</summary>
+    /// <summary>Gets or sets <c>fontFamily</c>. Font family.</summary>
     /// <remarks>ECharts default: <c>'sans-serif'</c>.</remarks>
     public string? FontFamily { get => _p12; set => SetProperty(ref _p12, value, "fontFamily"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>fontSize</c>.</summary>
+    /// <summary>Gets or sets <c>fontSize</c>. Font size.</summary>
     /// <remarks>ECharts default: <c>12</c>.</remarks>
     public NumberOrString? FontSize { get => _p13; set => SetProperty(ref _p13, value, "fontSize"); }
     private ZRFontStyle? _p14;
-    /// <summary>Gets or sets <c>fontStyle</c>.</summary>
+    /// <summary>Gets or sets <c>fontStyle</c>. Font style.</summary>
     /// <remarks>ECharts default: <c>'normal'</c>.</remarks>
     public ZRFontStyle? FontStyle { get => _p14; set => SetProperty(ref _p14, value, "fontStyle"); }
     private ZRFontWeight? _p15;
-    /// <summary>Gets or sets <c>fontWeight</c>.</summary>
+    /// <summary>Gets or sets <c>fontWeight</c>. Font thick weight.</summary>
     /// <remarks>ECharts default: <c>'normal'</c>.</remarks>
     public ZRFontWeight? FontWeight { get => _p15; set => SetProperty(ref _p15, value, "fontWeight"); }
     private double? _p16;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of text block.</summary>
     public double? Height { get => _p16; set => SetProperty(ref _p16, value, "height"); }
     private double? _p17;
-    /// <summary>Gets or sets <c>lineHeight</c>.</summary>
+    /// <summary>Gets or sets <c>lineHeight</c>. Line height of the text fragment.</summary>
     public double? LineHeight { get => _p17; set => SetProperty(ref _p17, value, "lineHeight"); }
     private LineOverflow? _p18;
     /// <summary>Gets or sets <c>lineOverflow</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public LineOverflow? LineOverflow { get => _p18; set => SetProperty(ref _p18, value, "lineOverflow"); }
     private NumberOrString? _p19;
-    /// <summary>Gets or sets <c>margin</c>.</summary>
+    /// <summary>Gets or sets <c>margin</c>. The margin between the day label and the axis line.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Margin { get => _p19; set => SetProperty(ref _p19, value, "margin"); }
     private double? _p20;
@@ -94,7 +94,7 @@ public sealed partial class CalendarOptionDayLabel : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? MinMargin { get => _p20; set => SetProperty(ref _p20, value, "minMargin"); }
     private OneOrMany<string>? _p21;
-    /// <summary>Gets or sets <c>nameMap</c>.</summary>
+    /// <summary>Gets or sets <c>nameMap</c>. Week text content, defaults to 'en'.</summary>
     public OneOrMany<string>? NameMap { get => _p21; set => SetProperty(ref _p21, value, "nameMap"); }
     private double?[]? _p22;
     /// <summary>Gets or sets <c>offset</c>.</summary>
@@ -105,15 +105,15 @@ public sealed partial class CalendarOptionDayLabel : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Opacity { get => _p23; set => SetProperty(ref _p23, value, "opacity"); }
     private TextOverflow? _p24;
-    /// <summary>Gets or sets <c>overflow</c>.</summary>
+    /// <summary>Gets or sets <c>overflow</c>. Determine how to display the text when it's overflow.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public TextOverflow? Overflow { get => _p24; set => SetProperty(ref _p24, value, "overflow"); }
     private OneOrMany<double?>? _p25;
-    /// <summary>Gets or sets <c>padding</c>.</summary>
+    /// <summary>Gets or sets <c>padding</c>. Padding of the text fragment.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public OneOrMany<double?>? Padding { get => _p25; set => SetProperty(ref _p25, value, "padding"); }
     private StartOrEndPosition? _p26;
-    /// <summary>Gets or sets <c>position</c>.</summary>
+    /// <summary>Gets or sets <c>position</c>. Position of week, at the beginning or end of the range.</summary>
     /// <remarks>ECharts default: <c>'start'</c>.</remarks>
     public StartOrEndPosition? Position { get => _p26; set => SetProperty(ref _p26, value, "position"); }
     private NumberOrAuto? _p27;
@@ -121,34 +121,34 @@ public sealed partial class CalendarOptionDayLabel : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrAuto? Precision { get => _p27; set => SetProperty(ref _p27, value, "precision"); }
     private OptionDictionary<TextCommonOption?>? _p28;
-    /// <summary>Gets or sets <c>rich</c>.</summary>
+    /// <summary>Gets or sets <c>rich</c>. "Rich text styles" can be defined in this <c>rich</c> property.</summary>
     public OptionDictionary<TextCommonOption?>? Rich { get => _p28; set => SetProperty(ref _p28, value, "rich"); }
     private double? _p29;
     /// <summary>Gets or sets <c>rotate</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Rotate { get => _p29; set => SetProperty(ref _p29, value, "rotate"); }
     private double? _p30;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Show blur of the text block.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowBlur { get => _p30; set => SetProperty(ref _p30, value, "shadowBlur"); }
     private string? _p31;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color of the text block.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public string? ShadowColor { get => _p31; set => SetProperty(ref _p31, value, "shadowColor"); }
     private double? _p32;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Shadow X offset of the text block.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p32; set => SetProperty(ref _p32, value, "shadowOffsetX"); }
     private double? _p33;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Shadow Y offset of the text block.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p33; set => SetProperty(ref _p33, value, "shadowOffsetY"); }
     private bool? _p34;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Set this to <c>false</c> to prevent dayLabel from showing.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p34; set => SetProperty(ref _p34, value, "show"); }
     private bool? _p35;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p35; set => SetProperty(ref _p35, value, "silent"); }
     private string? _p36;
@@ -156,37 +156,37 @@ public sealed partial class CalendarOptionDayLabel : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Tag { get => _p36; set => SetProperty(ref _p36, value, "tag"); }
     private string? _p37;
-    /// <summary>Gets or sets <c>textBorderColor</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderColor</c>. Stroke color of the text.</summary>
     public string? TextBorderColor { get => _p37; set => SetProperty(ref _p37, value, "textBorderColor"); }
     private double? _p38;
-    /// <summary>Gets or sets <c>textBorderDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderDashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextBorderDashOffset { get => _p38; set => SetProperty(ref _p38, value, "textBorderDashOffset"); }
     private ZRLineType? _p39;
-    /// <summary>Gets or sets <c>textBorderType</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderType</c>. Stroke line type of the text.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public ZRLineType? TextBorderType { get => _p39; set => SetProperty(ref _p39, value, "textBorderType"); }
     private double? _p40;
-    /// <summary>Gets or sets <c>textBorderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderWidth</c>. Stroke line width of the text.</summary>
     public double? TextBorderWidth { get => _p40; set => SetProperty(ref _p40, value, "textBorderWidth"); }
     private OneOrMany<double?>? _p41;
     /// <summary>Gets or sets <c>textMargin</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OneOrMany<double?>? TextMargin { get => _p41; set => SetProperty(ref _p41, value, "textMargin"); }
     private double? _p42;
-    /// <summary>Gets or sets <c>textShadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowBlur</c>. Shadow blue of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowBlur { get => _p42; set => SetProperty(ref _p42, value, "textShadowBlur"); }
     private string? _p43;
-    /// <summary>Gets or sets <c>textShadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowColor</c>. Shadow color of the text itself.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public string? TextShadowColor { get => _p43; set => SetProperty(ref _p43, value, "textShadowColor"); }
     private double? _p44;
-    /// <summary>Gets or sets <c>textShadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetX</c>. Shadow X offset of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowOffsetX { get => _p44; set => SetProperty(ref _p44, value, "textShadowOffsetX"); }
     private double? _p45;
-    /// <summary>Gets or sets <c>textShadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetY</c>. Shadow Y offset of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowOffsetY { get => _p45; set => SetProperty(ref _p45, value, "textShadowOffsetY"); }
     private bool? _p46;
@@ -194,13 +194,13 @@ public sealed partial class CalendarOptionDayLabel : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? ValueAnimation { get => _p46; set => SetProperty(ref _p46, value, "valueAnimation"); }
     private TextVerticalAlign? _p47;
-    /// <summary>Gets or sets <c>verticalAlign</c>.</summary>
+    /// <summary>Gets or sets <c>verticalAlign</c>. Vertical alignment of text, automatic by default.</summary>
     public TextVerticalAlign? VerticalAlign { get => _p47; set => SetProperty(ref _p47, value, "verticalAlign"); }
     private NumberOrString? _p48;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of text block.</summary>
     public NumberOrString? Width { get => _p48; set => SetProperty(ref _p48, value, "width"); }
     private bool? _p49;
-    /// <summary>Gets or sets <c>richInheritPlainLabel</c>.</summary>
+    /// <summary>Gets or sets <c>richInheritPlainLabel</c>. Whether rich text inherits plain text style.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? RichInheritPlainLabel { get => _p49; set => SetProperty(ref _p49, value, "richInheritPlainLabel"); }
 }

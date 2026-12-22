@@ -14,10 +14,10 @@ namespace BlazorECharts.Options;
 public sealed partial class ParallelCoordinateSystemOption : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>axisExpandCenter</c>.</summary>
+    /// <summary>Gets or sets <c>axisExpandCenter</c>. Index of the axis which is used as the center of expanding initially.</summary>
     public double? AxisExpandCenter { get => _p0; set => SetProperty(ref _p0, value, "axisExpandCenter"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>axisExpandCount</c>.</summary>
+    /// <summary>Gets or sets <c>axisExpandCount</c>. Defines how many axes are at expanding state initially.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? AxisExpandCount { get => _p1; set => SetProperty(ref _p1, value, "axisExpandCount"); }
     private double? _p2;
@@ -33,11 +33,11 @@ public sealed partial class ParallelCoordinateSystemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ParallelCoordinateSystemOptionAxisExpandSlideTriggerArea? AxisExpandSlideTriggerArea { get => _p4; set => SetProperty(ref _p4, value, "axisExpandSlideTriggerArea"); }
     private ParallelCoordinateSystemOptionAxisExpandTriggerOn? _p5;
-    /// <summary>Gets or sets <c>axisExpandTriggerOn</c>.</summary>
+    /// <summary>Gets or sets <c>axisExpandTriggerOn</c>. Optional values.</summary>
     /// <remarks>ECharts default: <c>'click'</c>.</remarks>
     public ParallelCoordinateSystemOptionAxisExpandTriggerOn? AxisExpandTriggerOn { get => _p5; set => SetProperty(ref _p5, value, "axisExpandTriggerOn"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>axisExpandWidth</c>.</summary>
+    /// <summary>Gets or sets <c>axisExpandWidth</c>. Distance between two axes when at expanding state, in pixels.</summary>
     /// <remarks>ECharts default: <c>50</c>.</remarks>
     public double? AxisExpandWidth { get => _p6; set => SetProperty(ref _p6, value, "axisExpandWidth"); }
     private double?[]? _p7;
@@ -45,53 +45,53 @@ public sealed partial class ParallelCoordinateSystemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double?[]? AxisExpandWindow { get => _p7; set => SetProperty(ref _p7, value, "axisExpandWindow"); }
     private bool? _p8;
-    /// <summary>Gets or sets <c>axisExpandable</c>.</summary>
+    /// <summary>Gets or sets <c>axisExpandable</c>. When dimension number is extremely large, say, more than 50 dimensions, there will be more than 50 axes, which may hardly display in a page.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? AxisExpandable { get => _p8; set => SetProperty(ref _p8, value, "axisExpandable"); }
     private NumberOrString? _p9;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between undefined component and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>60</c>.</remarks>
     public NumberOrString? Bottom { get => _p9; set => SetProperty(ref _p9, value, "bottom"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p10; set => SetProperty(ref _p10, value, "calendarId"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p11; set => SetProperty(ref _p11, value, "calendarIndex"); }
     private CoordinateSystemDataCoord? _p12;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p12; set => SetProperty(ref _p12, value, "coord"); }
     private string? _p13;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>parallel</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p13; set => SetProperty(ref _p13, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p14;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>parallel</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p14; set => SetProperty(ref _p14, value, "coordinateSystemUsage"); }
     private NumberOrString? _p15;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of parallel component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Height { get => _p15; set => SetProperty(ref _p15, value, "height"); }
     private NumberOrString? _p16;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p16; set => SetProperty(ref _p16, value, "id"); }
     private LayoutOrient? _p17;
-    /// <summary>Gets or sets <c>layout</c>.</summary>
+    /// <summary>Gets or sets <c>layout</c>. Layout modes, whose optional values are.</summary>
     /// <remarks>ECharts default: <c>'horizontal'</c>.</remarks>
     public LayoutOrient? Layout { get => _p17; set => SetProperty(ref _p17, value, "layout"); }
     private NumberOrString? _p18;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between undefined component and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>80</c>.</remarks>
     public NumberOrString? Left { get => _p18; set => SetProperty(ref _p18, value, "left"); }
     private NumberOrString? _p19;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p19; set => SetProperty(ref _p19, value, "matrixId"); }
     private double? _p20;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p20; set => SetProperty(ref _p20, value, "matrixIndex"); }
     private NumberOrString? _p21;
@@ -99,14 +99,14 @@ public sealed partial class ParallelCoordinateSystemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p21; set => SetProperty(ref _p21, value, "name"); }
     private ParallelAxisOption? _p22;
-    /// <summary>Gets or sets <c>parallelAxisDefault</c>.</summary>
+    /// <summary>Gets or sets <c>parallelAxisDefault</c>. When configuring multiple parallelAxis, there might be some common attributes in each axis configuration.</summary>
     public ParallelAxisOption? ParallelAxisDefault { get => _p22; set => SetProperty(ref _p22, value, "parallelAxisDefault"); }
     private NumberOrString? _p23;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between undefined component and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>80</c>.</remarks>
     public NumberOrString? Right { get => _p23; set => SetProperty(ref _p23, value, "right"); }
     private NumberOrString? _p24;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between undefined component and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>60</c>.</remarks>
     public NumberOrString? Top { get => _p24; set => SetProperty(ref _p24, value, "top"); }
     private string? _p25;
@@ -114,15 +114,15 @@ public sealed partial class ParallelCoordinateSystemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p25; set => SetProperty(ref _p25, value, "type"); }
     private NumberOrString? _p26;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of parallel component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Width { get => _p26; set => SetProperty(ref _p26, value, "width"); }
     private double? _p27;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p27; set => SetProperty(ref _p27, value, "z"); }
     private double? _p28;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p28; set => SetProperty(ref _p28, value, "zlevel"); }
 }

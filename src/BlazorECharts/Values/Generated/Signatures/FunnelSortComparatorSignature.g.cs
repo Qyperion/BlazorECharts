@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>a</c>, <c>b</c>.</summary>
+/// <summary>Orders the items of a funnel, as the comparator of <c>Array.prototype.sort</c>. Marks a browser callback with the parameters <c>a</c>, <c>b</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>a</c>: the index of one data item, not its value.</description></item>
+/// <item><description><c>b</c>: the index of the other.</description></item>
+/// </list>
+/// <para>Returns: a negative number to put <c>a</c> first, a positive one to put <c>b</c> first.</para>
+/// </remarks>
 public readonly struct FunnelSortComparatorSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

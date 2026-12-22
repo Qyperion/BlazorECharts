@@ -14,9 +14,9 @@ namespace BlazorECharts.Options;
 public sealed partial class SliderDataZoomOptionDataBackground : OptionObject
 {
     private AreaStyleOption? _p0;
-    /// <summary>Gets or sets <c>areaStyle</c>.</summary>
+    /// <summary>Gets or sets <c>areaStyle</c>. Area style of data shadow.</summary>
     public AreaStyleOption? AreaStyle { get => _p0; set => SetProperty(ref _p0, value, "areaStyle"); }
     private LineStyleOption? _p1;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Line style of data shadow.</summary>
     public LineStyleOption? LineStyle { get => _p1; set => SetProperty(ref _p1, value, "lineStyle"); }
 }

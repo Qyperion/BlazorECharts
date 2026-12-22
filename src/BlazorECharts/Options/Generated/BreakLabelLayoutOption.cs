@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class BreakLabelLayoutOption : OptionObject
 {
     private BooleanOrAuto? _p0;
-    /// <summary>Gets or sets <c>moveOverlap</c>.</summary>
+    /// <summary>Gets or sets <c>moveOverlap</c>. When axis break labels overlap, whether to move labels to avoid overlap.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public BooleanOrAuto? MoveOverlap { get => _p0; set => SetProperty(ref _p0, value, "moveOverlap"); }
 }

@@ -18,7 +18,7 @@ public sealed partial class TooltipTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TextAlign? Align { get => _p0; set => SetProperty(ref _p0, value, "align"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Text color.</summary>
     /// <remarks>ECharts default: <c>'#fff'</c>.</remarks>
     public string? Color { get => _p1; set => SetProperty(ref _p1, value, "color"); }
     private string? _p2;
@@ -26,66 +26,66 @@ public sealed partial class TooltipTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Decoration { get => _p2; set => SetProperty(ref _p2, value, "decoration"); }
     private string? _p3;
-    /// <summary>Gets or sets <c>fontFamily</c>.</summary>
+    /// <summary>Gets or sets <c>fontFamily</c>. Font family.</summary>
     /// <remarks>ECharts default: <c>'sans-serif'</c>.</remarks>
     public string? FontFamily { get => _p3; set => SetProperty(ref _p3, value, "fontFamily"); }
     private NumberOrString? _p4;
-    /// <summary>Gets or sets <c>fontSize</c>.</summary>
+    /// <summary>Gets or sets <c>fontSize</c>. Font size.</summary>
     /// <remarks>ECharts default: <c>14</c>.</remarks>
     public NumberOrString? FontSize { get => _p4; set => SetProperty(ref _p4, value, "fontSize"); }
     private ZRFontStyle? _p5;
-    /// <summary>Gets or sets <c>fontStyle</c>.</summary>
+    /// <summary>Gets or sets <c>fontStyle</c>. Font style.</summary>
     /// <remarks>ECharts default: <c>'normal'</c>.</remarks>
     public ZRFontStyle? FontStyle { get => _p5; set => SetProperty(ref _p5, value, "fontStyle"); }
     private ZRFontWeight? _p6;
-    /// <summary>Gets or sets <c>fontWeight</c>.</summary>
+    /// <summary>Gets or sets <c>fontWeight</c>. Font thick weight.</summary>
     /// <remarks>ECharts default: <c>'normal'</c>.</remarks>
     public ZRFontWeight? FontWeight { get => _p6; set => SetProperty(ref _p6, value, "fontWeight"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of text block.</summary>
     public double? Height { get => _p7; set => SetProperty(ref _p7, value, "height"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>lineHeight</c>.</summary>
+    /// <summary>Gets or sets <c>lineHeight</c>. Line height of the text fragment.</summary>
     public double? LineHeight { get => _p8; set => SetProperty(ref _p8, value, "lineHeight"); }
     private string? _p9;
-    /// <summary>Gets or sets <c>textBorderColor</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderColor</c>. Stroke color of the text.</summary>
     public string? TextBorderColor { get => _p9; set => SetProperty(ref _p9, value, "textBorderColor"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>textBorderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderWidth</c>. Stroke line width of the text.</summary>
     public double? TextBorderWidth { get => _p10; set => SetProperty(ref _p10, value, "textBorderWidth"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>textShadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowBlur</c>. Shadow blue of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowBlur { get => _p11; set => SetProperty(ref _p11, value, "textShadowBlur"); }
     private string? _p12;
-    /// <summary>Gets or sets <c>textShadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowColor</c>. Shadow color of the text itself.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public string? TextShadowColor { get => _p12; set => SetProperty(ref _p12, value, "textShadowColor"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>textShadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetX</c>. Shadow X offset of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowOffsetX { get => _p13; set => SetProperty(ref _p13, value, "textShadowOffsetX"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>textShadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetY</c>. Shadow Y offset of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowOffsetY { get => _p14; set => SetProperty(ref _p14, value, "textShadowOffsetY"); }
     private NumberOrString? _p15;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of text block.</summary>
     public NumberOrString? Width { get => _p15; set => SetProperty(ref _p15, value, "width"); }
     private string? _p16;
-    /// <summary>Gets or sets <c>ellipsis</c>.</summary>
+    /// <summary>Gets or sets <c>ellipsis</c>. Ellipsis to be displayed when <c>overflow</c> is set to <c>truncate</c>.</summary>
     /// <remarks>ECharts default: <c>'...'</c>.</remarks>
     public string? Ellipsis { get => _p16; set => SetProperty(ref _p16, value, "ellipsis"); }
     private TextOverflow? _p17;
-    /// <summary>Gets or sets <c>overflow</c>.</summary>
+    /// <summary>Gets or sets <c>overflow</c>. Determine how to display the text when it's overflow.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public TextOverflow? Overflow { get => _p17; set => SetProperty(ref _p17, value, "overflow"); }
     private double? _p18;
-    /// <summary>Gets or sets <c>textBorderDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderDashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextBorderDashOffset { get => _p18; set => SetProperty(ref _p18, value, "textBorderDashOffset"); }
     private ZRLineType? _p19;
-    /// <summary>Gets or sets <c>textBorderType</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderType</c>. Stroke line type of the text.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public ZRLineType? TextBorderType { get => _p19; set => SetProperty(ref _p19, value, "textBorderType"); }
 }

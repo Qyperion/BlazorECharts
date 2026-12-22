@@ -23,6 +23,6 @@ public sealed partial class SankeyBothStateOption : OptionObject
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public SankeyEdgeStyleOption? LineStyle { get => _p2; set => SetProperty(ref _p2, value, "lineStyle"); }
     private SeriesLabelOption? _p3;
-    /// <summary>Gets or sets <c>edgeLabel</c>.</summary>
+    /// <summary>Gets or sets <c>edgeLabel</c>. The label style of each edge/link.</summary>
     public SeriesLabelOption? EdgeLabel { get => _p3; set => SetProperty(ref _p3, value, "edgeLabel"); }
 }

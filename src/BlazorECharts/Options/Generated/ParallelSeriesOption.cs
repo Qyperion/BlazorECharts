@@ -16,39 +16,39 @@ public sealed partial class ParallelSeriesOption : SeriesOption
     /// <summary>Creates the parallel series.</summary>
     public ParallelSeriesOption() : base("parallel") { }
     private double? _p0;
-    /// <summary>Gets or sets <c>activeOpacity</c>.</summary>
+    /// <summary>Gets or sets <c>activeOpacity</c>. When perform brush selection, the selected lines will be set as this transparency rate (which could highlight those lines).</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? ActiveOpacity { get => _p0; set => SetProperty(ref _p0, value, "activeOpacity"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Animation { get => _p1; set => SetProperty(ref _p1, value, "animation"); }
     private AnimationDelay? _p2;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p2; set => SetProperty(ref _p2, value, "animationDelay"); }
     private AnimationDelay? _p3;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p3; set => SetProperty(ref _p3, value, "animationDelayUpdate"); }
     private AnimationDuration? _p4;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p4; set => SetProperty(ref _p4, value, "animationDuration"); }
     private AnimationDuration? _p5;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p5; set => SetProperty(ref _p5, value, "animationDurationUpdate"); }
     private AnimationEasing? _p6;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>linear</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p6; set => SetProperty(ref _p6, value, "animationEasing"); }
     private AnimationEasing? _p7;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p7; set => SetProperty(ref _p7, value, "animationEasingUpdate"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p8; set => SetProperty(ref _p8, value, "animationThreshold"); }
     private string? _p9;
@@ -72,7 +72,7 @@ public sealed partial class ParallelSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColorOneOrMany? Color { get => _p13; set => SetProperty(ref _p13, value, "color"); }
     private ColorBy? _p14;
-    /// <summary>Gets or sets <c>colorBy</c>.</summary>
+    /// <summary>Gets or sets <c>colorBy</c>. The policy to take color from option.color.</summary>
     /// <remarks>ECharts default: <c>'series'</c>.</remarks>
     public ColorBy? ColorBy { get => _p14; set => SetProperty(ref _p14, value, "colorBy"); }
     private ZRColor?[]?[]? _p15;
@@ -80,14 +80,14 @@ public sealed partial class ParallelSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p15; set => SetProperty(ref _p15, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p16;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p16; set => SetProperty(ref _p16, value, "coord"); }
     private string? _p17;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-parallel</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'parallel'</c>.</remarks>
     public string? CoordinateSystem { get => _p17; set => SetProperty(ref _p17, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p18;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-parallel</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p18; set => SetProperty(ref _p18, value, "coordinateSystemUsage"); }
     private string? _p19;
@@ -95,7 +95,7 @@ public sealed partial class ParallelSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p19; set => SetProperty(ref _p19, value, "cursor"); }
     private ParallelSeriesOptionDataItem?[]? _p20;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. For example, series-parallel.data is the following data.</summary>
     public ParallelSeriesOptionDataItem?[]? Data { get => _p20; set => SetProperty(ref _p20, value, "data"); }
     private NumberOrString? _p21;
     /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
@@ -125,10 +125,10 @@ public sealed partial class ParallelSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p27; set => SetProperty(ref _p27, value, "hoverLayerThreshold"); }
     private NumberOrString? _p28;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p28; set => SetProperty(ref _p28, value, "id"); }
     private double? _p29;
-    /// <summary>Gets or sets <c>inactiveOpacity</c>.</summary>
+    /// <summary>Gets or sets <c>inactiveOpacity</c>. When perform brush selection, the unselected lines will be set as this transparency rate (which could darken those lines).</summary>
     /// <remarks>ECharts default: <c>0.05</c>.</remarks>
     public double? InactiveOpacity { get => _p29; set => SetProperty(ref _p29, value, "inactiveOpacity"); }
     private SeriesLabelOption? _p30;
@@ -148,7 +148,7 @@ public sealed partial class ParallelSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? LegendHoverLink { get => _p33; set => SetProperty(ref _p33, value, "legendHoverLink"); }
     private ParallelSeriesLineStyleOption? _p34;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Line style.</summary>
     public ParallelSeriesLineStyleOption? LineStyle { get => _p34; set => SetProperty(ref _p34, value, "lineStyle"); }
     private MarkAreaOption? _p35;
     /// <summary>Gets or sets <c>markArea</c>.</summary>
@@ -171,34 +171,34 @@ public sealed partial class ParallelSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? MatrixIndex { get => _p39; set => SetProperty(ref _p39, value, "matrixIndex"); }
     private NumberOrString? _p40;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p40; set => SetProperty(ref _p40, value, "name"); }
     private ParallelAxisOption? _p41;
     /// <summary>Gets or sets <c>parallelAxisDefault</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ParallelAxisOption? ParallelAxisDefault { get => _p41; set => SetProperty(ref _p41, value, "parallelAxisDefault"); }
     private string? _p42;
-    /// <summary>Gets or sets <c>parallelId</c>.</summary>
+    /// <summary>Gets or sets <c>parallelId</c>. The id of the parallel coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public string? ParallelId { get => _p42; set => SetProperty(ref _p42, value, "parallelId"); }
     private double? _p43;
-    /// <summary>Gets or sets <c>parallelIndex</c>.</summary>
+    /// <summary>Gets or sets <c>parallelIndex</c>. The index of the parallel coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ParallelIndex { get => _p43; set => SetProperty(ref _p43, value, "parallelIndex"); }
     private Progressive? _p44;
-    /// <summary>Gets or sets <c>progressive</c>.</summary>
+    /// <summary>Gets or sets <c>progressive</c>. <c>progressive</c> specifies the amount of graphic elements that can be rendered within a frame (about 16ms) if "progressive rendering" enabled.</summary>
     /// <remarks>ECharts default: <c>500</c>.</remarks>
     public Progressive? Progressive { get => _p44; set => SetProperty(ref _p44, value, "progressive"); }
     private ProgressiveChunkMode? _p45;
-    /// <summary>Gets or sets <c>progressiveChunkMode</c>.</summary>
+    /// <summary>Gets or sets <c>progressiveChunkMode</c>. Chunk approach, optional values.</summary>
     /// <remarks>ECharts default: <c>'sequential'</c>.</remarks>
     public ProgressiveChunkMode? ProgressiveChunkMode { get => _p45; set => SetProperty(ref _p45, value, "progressiveChunkMode"); }
     private double? _p46;
-    /// <summary>Gets or sets <c>progressiveThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>progressiveThreshold</c>. If current data amount is over the threshold, "progressive rendering" is enabled.</summary>
     /// <remarks>ECharts default: <c>3000</c>.</remarks>
     public double? ProgressiveThreshold { get => _p46; set => SetProperty(ref _p46, value, "progressiveThreshold"); }
     private bool? _p47;
-    /// <summary>Gets or sets <c>realtime</c>.</summary>
+    /// <summary>Gets or sets <c>realtime</c>. Whether to update view in realtime.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Realtime { get => _p47; set => SetProperty(ref _p47, value, "realtime"); }
     private ParallelSeriesOptionSelect? _p48;
@@ -218,11 +218,11 @@ public sealed partial class ParallelSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLayoutBy? SeriesLayoutBy { get => _p51; set => SetProperty(ref _p51, value, "seriesLayoutBy"); }
     private bool? _p52;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p52; set => SetProperty(ref _p52, value, "silent"); }
     private BooleanOrNumber? _p53;
-    /// <summary>Gets or sets <c>smooth</c>.</summary>
+    /// <summary>Gets or sets <c>smooth</c>. Whether to smooth the line.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public BooleanOrNumber? Smooth { get => _p53; set => SetProperty(ref _p53, value, "smooth"); }
     private OptionSourceHeader? _p54;
@@ -242,11 +242,11 @@ public sealed partial class ParallelSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public UniversalTransition? UniversalTransition { get => _p57; set => SetProperty(ref _p57, value, "universalTransition"); }
     private double? _p58;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in parallel, which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p58; set => SetProperty(ref _p58, value, "z"); }
     private double? _p59;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in parallel.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p59; set => SetProperty(ref _p59, value, "zlevel"); }
 }

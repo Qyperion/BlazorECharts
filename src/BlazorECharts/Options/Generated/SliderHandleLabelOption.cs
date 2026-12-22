@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class SliderHandleLabelOption : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the label.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Show { get => _p0; set => SetProperty(ref _p0, value, "show"); }
 }

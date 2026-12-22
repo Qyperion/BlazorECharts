@@ -14,11 +14,11 @@ namespace BlazorECharts.Options;
 public sealed partial class NameTruncateOption : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>ellipsis</c>.</summary>
+    /// <summary>Gets or sets <c>ellipsis</c>. The content displayed at the end of the text after truncation.</summary>
     /// <remarks>ECharts default: <c>'...'</c>.</remarks>
     public string? Ellipsis { get => _p0; set => SetProperty(ref _p0, value, "ellipsis"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>maxWidth</c>.</summary>
+    /// <summary>Gets or sets <c>maxWidth</c>. The maximum length for the truncated text.</summary>
     public double? MaxWidth { get => _p1; set => SetProperty(ref _p1, value, "maxWidth"); }
     private string? _p2;
     /// <summary>Gets or sets <c>placeholder</c>.</summary>

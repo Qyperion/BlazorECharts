@@ -14,10 +14,10 @@ namespace BlazorECharts.Options;
 public sealed partial class TimelineEmphasisOption : OptionObject
 {
     private TimelineCheckpointStyle? _p0;
-    /// <summary>Gets or sets <c>checkpointStyle</c>.</summary>
+    /// <summary>Gets or sets <c>checkpointStyle</c>. Style of the checkpoint.</summary>
     public TimelineCheckpointStyle? CheckpointStyle { get => _p0; set => SetProperty(ref _p0, value, "checkpointStyle"); }
     private TimelineControlStyle? _p1;
-    /// <summary>Gets or sets <c>controlStyle</c>.</summary>
+    /// <summary>Gets or sets <c>controlStyle</c>. Style of the control button.</summary>
     public TimelineControlStyle? ControlStyle { get => _p1; set => SetProperty(ref _p1, value, "controlStyle"); }
     private StaticItemStyleOption? _p2;
     /// <summary>Gets or sets <c>itemStyle</c>.</summary>

@@ -14,39 +14,39 @@ namespace BlazorECharts.Options;
 public sealed partial class MarkAreaOption : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Animation { get => _p0; set => SetProperty(ref _p0, value, "animation"); }
     private AnimationDelay? _p1;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p1; set => SetProperty(ref _p1, value, "animationDelay"); }
     private AnimationDelay? _p2;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p2; set => SetProperty(ref _p2, value, "animationDelayUpdate"); }
     private AnimationDuration? _p3;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p3; set => SetProperty(ref _p3, value, "animationDuration"); }
     private AnimationDuration? _p4;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p4; set => SetProperty(ref _p4, value, "animationDurationUpdate"); }
     private AnimationEasing? _p5;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p5; set => SetProperty(ref _p5, value, "animationEasing"); }
     private AnimationEasing? _p6;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p6; set => SetProperty(ref _p6, value, "animationEasingUpdate"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p7; set => SetProperty(ref _p7, value, "animationThreshold"); }
     private MarkAreaStateOption? _p8;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public MarkAreaStateOption? Blur { get => _p8; set => SetProperty(ref _p8, value, "blur"); }
     private CoordinateSystemDataCoord? _p9;
     /// <summary>Gets or sets <c>coord</c>.</summary>
@@ -61,20 +61,20 @@ public sealed partial class MarkAreaOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p11; set => SetProperty(ref _p11, value, "coordinateSystemUsage"); }
     private MarkAreaOptionDataItem?[]? _p12;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. The scope of the area is defined by <c>data</c>, which is an array with two item, representing the left-top point and the right-bottom point of rectangle area.</summary>
     public MarkAreaOptionDataItem?[]? Data { get => _p12; set => SetProperty(ref _p12, value, "data"); }
     private MarkArea2DDataItemDimOptionEmphasis? _p13;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis status of mark area.</summary>
     public MarkArea2DDataItemDimOptionEmphasis? Emphasis { get => _p13; set => SetProperty(ref _p13, value, "emphasis"); }
     private NumberOrString? _p14;
     /// <summary>Gets or sets <c>id</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p14; set => SetProperty(ref _p14, value, "id"); }
     private StaticItemStyleOption? _p15;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Style of the mark area.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p15; set => SetProperty(ref _p15, value, "itemStyle"); }
     private SeriesLabelOption? _p16;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label in mark area.</summary>
     public SeriesLabelOption? Label { get => _p16; set => SetProperty(ref _p16, value, "label"); }
     private NumberOrString? _p17;
     /// <summary>Gets or sets <c>name</c>.</summary>
@@ -89,7 +89,7 @@ public sealed partial class MarkAreaOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MarkArea2DDataItemDimOptionSelect? Select { get => _p19; set => SetProperty(ref _p19, value, "select"); }
     private bool? _p20;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p20; set => SetProperty(ref _p20, value, "silent"); }
     private MarkTooltipOption? _p21;
@@ -101,7 +101,7 @@ public sealed partial class MarkAreaOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p22; set => SetProperty(ref _p22, value, "type"); }
     private double? _p23;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. Components with smaller <c>z</c> values may be overwritten by those with larger <c>z</c> values.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Z { get => _p23; set => SetProperty(ref _p23, value, "z"); }
     private double? _p24;

@@ -52,18 +52,18 @@ public sealed partial class HeatmapSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? BlendMode { get => _p8; set => SetProperty(ref _p8, value, "blendMode"); }
     private HeatmapSeriesOptionBlur? _p9;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public HeatmapSeriesOptionBlur? Blur { get => _p9; set => SetProperty(ref _p9, value, "blur"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>blurSize</c>.</summary>
+    /// <summary>Gets or sets <c>blurSize</c>. Blur size of each data point.</summary>
     /// <remarks>ECharts default: <c>20</c>.</remarks>
     public double? BlurSize { get => _p10; set => SetProperty(ref _p10, value, "blurSize"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p11; set => SetProperty(ref _p11, value, "calendarId"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p12; set => SetProperty(ref _p12, value, "calendarIndex"); }
     private ZRColorOneOrMany? _p13;
@@ -79,14 +79,14 @@ public sealed partial class HeatmapSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p15; set => SetProperty(ref _p15, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p16;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p16; set => SetProperty(ref _p16, value, "coord"); }
     private HeatmapSeriesOptionCoordinateSystem? _p17;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-heatmap</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'cartesian2d'</c>.</remarks>
     public HeatmapSeriesOptionCoordinateSystem? CoordinateSystem { get => _p17; set => SetProperty(ref _p17, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p18;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-heatmap</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p18; set => SetProperty(ref _p18, value, "coordinateSystemUsage"); }
     private string? _p19;
@@ -94,33 +94,33 @@ public sealed partial class HeatmapSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p19; set => SetProperty(ref _p19, value, "cursor"); }
     private HeatmapSeriesOptionDataItem?[]? _p20;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Data array of series, which can be in the following forms.</summary>
     public HeatmapSeriesOptionDataItem?[]? Data { get => _p20; set => SetProperty(ref _p20, value, "data"); }
     private NumberOrString? _p21;
-    /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>dataGroupId</c>. A group ID assigned to all data items in the series.</summary>
     public NumberOrString? DataGroupId { get => _p21; set => SetProperty(ref _p21, value, "dataGroupId"); }
     private NumberOrString? _p22;
-    /// <summary>Gets or sets <c>datasetId</c>.</summary>
+    /// <summary>Gets or sets <c>datasetId</c>. If series.data is not specified, and dataset exists, the series will use <c>dataset</c>.</summary>
     public NumberOrString? DatasetId { get => _p22; set => SetProperty(ref _p22, value, "datasetId"); }
     private double? _p23;
-    /// <summary>Gets or sets <c>datasetIndex</c>.</summary>
+    /// <summary>Gets or sets <c>datasetIndex</c>. If series.data is not specified, and dataset exists, the series will use <c>dataset</c>.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? DatasetIndex { get => _p23; set => SetProperty(ref _p23, value, "datasetIndex"); }
     private DimensionDefinitionLoose?[]? _p24;
-    /// <summary>Gets or sets <c>dimensions</c>.</summary>
+    /// <summary>Gets or sets <c>dimensions</c>. <c>dimensions</c> can be used to define dimension info for <c>series.data</c> or <c>dataset.source</c>.</summary>
     public DimensionDefinitionLoose?[]? Dimensions { get => _p24; set => SetProperty(ref _p24, value, "dimensions"); }
     private HeatmapSeriesOptionEmphasis? _p25;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public HeatmapSeriesOptionEmphasis? Emphasis { get => _p25; set => SetProperty(ref _p25, value, "emphasis"); }
     private OptionEncode? _p26;
-    /// <summary>Gets or sets <c>encode</c>.</summary>
+    /// <summary>Gets or sets <c>encode</c>. Define what is encoded to for each dimension of <c>data</c>.</summary>
     public OptionEncode? Encode { get => _p26; set => SetProperty(ref _p26, value, "encode"); }
     private NumberOrString? _p27;
-    /// <summary>Gets or sets <c>geoId</c>.</summary>
+    /// <summary>Gets or sets <c>geoId</c>. The id of the geographic coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? GeoId { get => _p27; set => SetProperty(ref _p27, value, "geoId"); }
     private double? _p28;
-    /// <summary>Gets or sets <c>geoIndex</c>.</summary>
+    /// <summary>Gets or sets <c>geoIndex</c>. The index of the geographic coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? GeoIndex { get => _p28; set => SetProperty(ref _p28, value, "geoIndex"); }
     private double? _p29;
@@ -128,16 +128,16 @@ public sealed partial class HeatmapSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p29; set => SetProperty(ref _p29, value, "hoverLayerThreshold"); }
     private NumberOrString? _p30;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p30; set => SetProperty(ref _p30, value, "id"); }
     private HeatmapSeriesItemStyleOption? _p31;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Work for coordinateSystem: 'cartesian2d'.</summary>
     public HeatmapSeriesItemStyleOption? ItemStyle { get => _p31; set => SetProperty(ref _p31, value, "itemStyle"); }
     private SeriesLabelOption? _p32;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Work for coordinateSystem: 'cartesian2d'.</summary>
     public SeriesLabelOption? Label { get => _p32; set => SetProperty(ref _p32, value, "label"); }
     private LabelLayout? _p33;
-    /// <summary>Gets or sets <c>labelLayout</c>.</summary>
+    /// <summary>Gets or sets <c>labelLayout</c>. Unified layout configuration of labels.</summary>
     public LabelLayout? LabelLayout { get => _p33; set => SetProperty(ref _p33, value, "labelLayout"); }
     private LabelLineOption? _p34;
     /// <summary>Gets or sets <c>labelLine</c>.</summary>
@@ -148,39 +148,39 @@ public sealed partial class HeatmapSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? LegendHoverLink { get => _p35; set => SetProperty(ref _p35, value, "legendHoverLink"); }
     private MarkAreaOption? _p36;
-    /// <summary>Gets or sets <c>markArea</c>.</summary>
+    /// <summary>Gets or sets <c>markArea</c>. Used to mark an area in chart.</summary>
     public MarkAreaOption? MarkArea { get => _p36; set => SetProperty(ref _p36, value, "markArea"); }
     private MarkLineOption? _p37;
-    /// <summary>Gets or sets <c>markLine</c>.</summary>
+    /// <summary>Gets or sets <c>markLine</c>. Use a line in the chart to illustrate.</summary>
     public MarkLineOption? MarkLine { get => _p37; set => SetProperty(ref _p37, value, "markLine"); }
     private MarkPointOption? _p38;
-    /// <summary>Gets or sets <c>markPoint</c>.</summary>
+    /// <summary>Gets or sets <c>markPoint</c>. Mark point in a chart.</summary>
     public MarkPointOption? MarkPoint { get => _p38; set => SetProperty(ref _p38, value, "markPoint"); }
     private NumberOrString? _p39;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p39; set => SetProperty(ref _p39, value, "matrixId"); }
     private double? _p40;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p40; set => SetProperty(ref _p40, value, "matrixIndex"); }
     private double? _p41;
-    /// <summary>Gets or sets <c>maxOpacity</c>.</summary>
+    /// <summary>Gets or sets <c>maxOpacity</c>. Maximum opacity.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? MaxOpacity { get => _p41; set => SetProperty(ref _p41, value, "maxOpacity"); }
     private double? _p42;
-    /// <summary>Gets or sets <c>minOpacity</c>.</summary>
+    /// <summary>Gets or sets <c>minOpacity</c>. Minimum opacity.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MinOpacity { get => _p42; set => SetProperty(ref _p42, value, "minOpacity"); }
     private NumberOrString? _p43;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p43; set => SetProperty(ref _p43, value, "name"); }
     private double? _p44;
-    /// <summary>Gets or sets <c>pointSize</c>.</summary>
+    /// <summary>Gets or sets <c>pointSize</c>. Point size of each data point.</summary>
     /// <remarks>ECharts default: <c>20</c>.</remarks>
     public double? PointSize { get => _p44; set => SetProperty(ref _p44, value, "pointSize"); }
     private Progressive? _p45;
-    /// <summary>Gets or sets <c>progressive</c>.</summary>
+    /// <summary>Gets or sets <c>progressive</c>. <c>progressive</c> specifies the amount of graphic elements that can be rendered within a frame (about 16ms) if "progressive rendering" enabled.</summary>
     /// <remarks>ECharts default: <c>400</c>.</remarks>
     public Progressive? Progressive { get => _p45; set => SetProperty(ref _p45, value, "progressive"); }
     private ProgressiveChunkMode? _p46;
@@ -188,26 +188,26 @@ public sealed partial class HeatmapSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ProgressiveChunkMode? ProgressiveChunkMode { get => _p46; set => SetProperty(ref _p46, value, "progressiveChunkMode"); }
     private double? _p47;
-    /// <summary>Gets or sets <c>progressiveThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>progressiveThreshold</c>. If current data amount is over the threshold, "progressive rendering" is enabled.</summary>
     /// <remarks>ECharts default: <c>3000</c>.</remarks>
     public double? ProgressiveThreshold { get => _p47; set => SetProperty(ref _p47, value, "progressiveThreshold"); }
     private HeatmapSeriesOptionSelect? _p48;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Configurations of select state.</summary>
     public HeatmapSeriesOptionSelect? Select { get => _p48; set => SetProperty(ref _p48, value, "select"); }
     private SelectedMap? _p49;
     /// <summary>Gets or sets <c>selectedMap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SelectedMap? SelectedMap { get => _p49; set => SetProperty(ref _p49, value, "selectedMap"); }
     private SeriesSelectedMode? _p50;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected mode.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public SeriesSelectedMode? SelectedMode { get => _p50; set => SetProperty(ref _p50, value, "selectedMode"); }
     private SeriesLayoutBy? _p51;
-    /// <summary>Gets or sets <c>seriesLayoutBy</c>.</summary>
+    /// <summary>Gets or sets <c>seriesLayoutBy</c>. When dataset is used, <c>seriesLayoutBy</c> specifies whether the column or the row of <c>dataset</c> is mapped to the series, namely, the series is "layout" on columns or rows.</summary>
     /// <remarks>ECharts default: <c>'column'</c>.</remarks>
     public SeriesLayoutBy? SeriesLayoutBy { get => _p51; set => SetProperty(ref _p51, value, "seriesLayoutBy"); }
     private bool? _p52;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p52; set => SetProperty(ref _p52, value, "silent"); }
     private OptionSourceHeader? _p53;
@@ -219,33 +219,33 @@ public sealed partial class HeatmapSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? StateAnimation { get => _p54; set => SetProperty(ref _p54, value, "stateAnimation"); }
     private SeriesTooltipOption? _p55;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series.</summary>
     public SeriesTooltipOption? Tooltip { get => _p55; set => SetProperty(ref _p55, value, "tooltip"); }
     private UniversalTransition? _p56;
-    /// <summary>Gets or sets <c>universalTransition</c>.</summary>
+    /// <summary>Gets or sets <c>universalTransition</c>. Configuration related to universal transition animation.</summary>
     public UniversalTransition? UniversalTransition { get => _p56; set => SetProperty(ref _p56, value, "universalTransition"); }
     private NumberOrString? _p57;
-    /// <summary>Gets or sets <c>xAxisId</c>.</summary>
+    /// <summary>Gets or sets <c>xAxisId</c>. The id of the xAxis to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? XAxisId { get => _p57; set => SetProperty(ref _p57, value, "xAxisId"); }
     private double? _p58;
-    /// <summary>Gets or sets <c>xAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>xAxisIndex</c>. The index of the xAxis to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? XAxisIndex { get => _p58; set => SetProperty(ref _p58, value, "xAxisIndex"); }
     private NumberOrString? _p59;
-    /// <summary>Gets or sets <c>yAxisId</c>.</summary>
+    /// <summary>Gets or sets <c>yAxisId</c>. The index of the yAxis to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? YAxisId { get => _p59; set => SetProperty(ref _p59, value, "yAxisId"); }
     private double? _p60;
-    /// <summary>Gets or sets <c>yAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>yAxisIndex</c>. The index of the yAxis to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? YAxisIndex { get => _p60; set => SetProperty(ref _p60, value, "yAxisIndex"); }
     private double? _p61;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in heatmap, which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p61; set => SetProperty(ref _p61, value, "z"); }
     private double? _p62;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in heatmap.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p62; set => SetProperty(ref _p62, value, "zlevel"); }
 }

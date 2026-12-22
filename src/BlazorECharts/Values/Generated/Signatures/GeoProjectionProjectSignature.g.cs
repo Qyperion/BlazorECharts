@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>point</c>.</summary>
+/// <summary>Projects a geographic coordinate to the plane. Marks a browser callback with the parameters <c>point</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>point</c>: <c>[longitude, latitude]</c>.</description></item>
+/// </list>
+/// <para>Returns: <c>[x, y]</c>.</para>
+/// </remarks>
 public readonly struct GeoProjectionProjectSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

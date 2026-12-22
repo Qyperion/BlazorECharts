@@ -14,33 +14,33 @@ namespace BlazorECharts.Options;
 public sealed partial class PointerOption : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>icon</c>.</summary>
+    /// <summary>Gets or sets <c>icon</c>. Icon types provided by ECharts includes.</summary>
     public string? Icon { get => _p0; set => SetProperty(ref _p0, value, "icon"); }
     private StaticItemStyleOption? _p1;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of pointer.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p1; set => SetProperty(ref _p1, value, "itemStyle"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>keepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>keepAspect</c>. Whether to keep aspect for icons in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? KeepAspect { get => _p2; set => SetProperty(ref _p2, value, "keepAspect"); }
     private NumberOrString? _p3;
-    /// <summary>Gets or sets <c>length</c>.</summary>
+    /// <summary>Gets or sets <c>length</c>. The length of pointer which could be absolute value and also the percentage relative to radius.</summary>
     /// <remarks>ECharts default: <c>'60%'</c>.</remarks>
     public NumberOrString? Length { get => _p3; set => SetProperty(ref _p3, value, "length"); }
     private NumberOrString?[]? _p4;
-    /// <summary>Gets or sets <c>offsetCenter</c>.</summary>
+    /// <summary>Gets or sets <c>offsetCenter</c>. The offset position relative to the center of gauge chart.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public NumberOrString?[]? OffsetCenter { get => _p4; set => SetProperty(ref _p4, value, "offsetCenter"); }
     private bool? _p5;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the pointer.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p5; set => SetProperty(ref _p5, value, "show"); }
     private bool? _p6;
-    /// <summary>Gets or sets <c>showAbove</c>.</summary>
+    /// <summary>Gets or sets <c>showAbove</c>. Whether to show the pointer above detail and title.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ShowAbove { get => _p6; set => SetProperty(ref _p6, value, "showAbove"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. The width of pointer.</summary>
     /// <remarks>ECharts default: <c>6</c>.</remarks>
     public double? Width { get => _p7; set => SetProperty(ref _p7, value, "width"); }
 }

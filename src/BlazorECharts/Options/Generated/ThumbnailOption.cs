@@ -14,48 +14,48 @@ namespace BlazorECharts.Options;
 public sealed partial class ThumbnailOption : OptionObject
 {
     private NumberOrString? _p0;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between undefined component and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Bottom { get => _p0; set => SetProperty(ref _p0, value, "bottom"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p1; set => SetProperty(ref _p1, value, "calendarId"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p2; set => SetProperty(ref _p2, value, "calendarIndex"); }
     private CoordinateSystemDataCoord? _p3;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p3; set => SetProperty(ref _p3, value, "coord"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>thumbnail</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p4; set => SetProperty(ref _p4, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p5;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>thumbnail</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p5; set => SetProperty(ref _p5, value, "coordinateSystemUsage"); }
     private NumberOrString? _p6;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of thumbnail component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Height { get => _p6; set => SetProperty(ref _p6, value, "height"); }
     private NumberOrString? _p7;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p7; set => SetProperty(ref _p7, value, "id"); }
     private StaticItemStyleOption? _p8;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of the box and background of the thumbnail.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p8; set => SetProperty(ref _p8, value, "itemStyle"); }
     private NumberOrString? _p9;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between undefined component and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>25%</c>.</remarks>
     public NumberOrString? Left { get => _p9; set => SetProperty(ref _p9, value, "left"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p10; set => SetProperty(ref _p10, value, "matrixId"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p11; set => SetProperty(ref _p11, value, "matrixIndex"); }
     private NumberOrString? _p12;
@@ -63,21 +63,21 @@ public sealed partial class ThumbnailOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p12; set => SetProperty(ref _p12, value, "name"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between undefined component and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Right { get => _p13; set => SetProperty(ref _p13, value, "right"); }
     private OneOrMany<string>? _p14;
-    /// <summary>Gets or sets <c>seriesId</c>.</summary>
+    /// <summary>Gets or sets <c>seriesId</c>. Specify which series this thumbnail is for.</summary>
     public OneOrMany<string>? SeriesId { get => _p14; set => SetProperty(ref _p14, value, "seriesId"); }
     private OneOrMany<double?>? _p15;
-    /// <summary>Gets or sets <c>seriesIndex</c>.</summary>
+    /// <summary>Gets or sets <c>seriesIndex</c>. Specify which series this thumbnail is for.</summary>
     public OneOrMany<double?>? SeriesIndex { get => _p15; set => SetProperty(ref _p15, value, "seriesIndex"); }
     private bool? _p16;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to display the thumbnail component.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p16; set => SetProperty(ref _p16, value, "show"); }
     private NumberOrString? _p17;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between undefined component and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>25%</c>.</remarks>
     public NumberOrString? Top { get => _p17; set => SetProperty(ref _p17, value, "top"); }
     private string? _p18;
@@ -85,18 +85,18 @@ public sealed partial class ThumbnailOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p18; set => SetProperty(ref _p18, value, "type"); }
     private NumberOrString? _p19;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of thumbnail component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Width { get => _p19; set => SetProperty(ref _p19, value, "width"); }
     private StaticItemStyleOption? _p20;
-    /// <summary>Gets or sets <c>windowStyle</c>.</summary>
+    /// <summary>Gets or sets <c>windowStyle</c>. The style of the window of the thumbnail.</summary>
     public StaticItemStyleOption? WindowStyle { get => _p20; set => SetProperty(ref _p20, value, "windowStyle"); }
     private double? _p21;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p21; set => SetProperty(ref _p21, value, "z"); }
     private double? _p22;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p22; set => SetProperty(ref _p22, value, "zlevel"); }
 }

@@ -54,13 +54,13 @@ public sealed partial class ChordEdgeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Selected { get => _p9; set => SetProperty(ref _p9, value, "selected"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>source</c>.</summary>
+    /// <summary>Gets or sets <c>source</c>. The source node name (data.name) as a string, or the index of the source node as a number.</summary>
     public NumberOrString? Source { get => _p10; set => SetProperty(ref _p10, value, "source"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>target</c>.</summary>
+    /// <summary>Gets or sets <c>target</c>. The target node name (data.name) as a string, or the index of the target node as a number.</summary>
     public NumberOrString? Target { get => _p11; set => SetProperty(ref _p11, value, "target"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Value of the edge.</summary>
     public double? Value { get => _p12; set => SetProperty(ref _p12, value, "value"); }
     private TooltipOption? _p13;
     /// <summary>Gets or sets <c>tooltip</c>.</summary>

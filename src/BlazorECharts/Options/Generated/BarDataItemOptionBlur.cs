@@ -14,12 +14,12 @@ namespace BlazorECharts.Options;
 public sealed partial class BarDataItemOptionBlur : OptionObject
 {
     private StaticBarItemStyleOption? _p0;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Rectangle style configurations of single data.</summary>
     public StaticBarItemStyleOption? ItemStyle { get => _p0; set => SetProperty(ref _p0, value, "itemStyle"); }
     private BarLabelOption? _p1;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label style configurations of single data.</summary>
     public BarLabelOption? Label { get => _p1; set => SetProperty(ref _p1, value, "label"); }
     private LabelLineOption? _p2;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p2; set => SetProperty(ref _p2, value, "labelLine"); }
 }

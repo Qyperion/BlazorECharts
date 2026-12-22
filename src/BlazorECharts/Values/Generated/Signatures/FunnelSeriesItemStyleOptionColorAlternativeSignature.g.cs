@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <summary>Chooses the color of a data item. Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>params</c>: the data item: <c>name</c>, <c>value</c>, <c>data</c>, <c>dataIndex</c>, <c>seriesName</c>, <c>seriesIndex</c>, <c>color</c> and other fields of ECharts callback parameters, with <c>percent</c>.</description></item>
+/// </list>
+/// <para>Returns: a CSS color string, a gradient or a pattern.</para>
+/// </remarks>
 public readonly struct FunnelSeriesItemStyleOptionColorAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

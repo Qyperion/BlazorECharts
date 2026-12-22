@@ -14,23 +14,23 @@ namespace BlazorECharts.Options;
 public sealed partial class TimelineControlStyle : OptionObject
 {
     private CanvasLineCap? _p0;
-    /// <summary>Gets or sets <c>borderCap</c>.</summary>
+    /// <summary>Gets or sets <c>borderCap</c>. To specify how to draw the end points of the line.</summary>
     /// <remarks>ECharts default: <c>'butt'</c>.</remarks>
     public CanvasLineCap? BorderCap { get => _p0; set => SetProperty(ref _p0, value, "borderCap"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color, whose format is similar to that of <c>color</c>.</summary>
     /// <remarks>ECharts default: <c>'#A4B1D7'</c>.</remarks>
     public ZRColor? BorderColor { get => _p1; set => SetProperty(ref _p1, value, "borderColor"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>borderDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>borderDashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderDashOffset { get => _p2; set => SetProperty(ref _p2, value, "borderDashOffset"); }
     private CanvasLineJoin? _p3;
-    /// <summary>Gets or sets <c>borderJoin</c>.</summary>
+    /// <summary>Gets or sets <c>borderJoin</c>. To determine the shape used to join two line segments where they meet.</summary>
     /// <remarks>ECharts default: <c>'bevel'</c>.</remarks>
     public CanvasLineJoin? BorderJoin { get => _p3; set => SetProperty(ref _p3, value, "borderJoin"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>borderMiterLimit</c>.</summary>
+    /// <summary>Gets or sets <c>borderMiterLimit</c>. To set the miter limit ratio.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? BorderMiterLimit { get => _p4; set => SetProperty(ref _p4, value, "borderMiterLimit"); }
     private NumberOrStringOneOrMany? _p5;
@@ -38,11 +38,11 @@ public sealed partial class TimelineControlStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? BorderRadius { get => _p5; set => SetProperty(ref _p5, value, "borderRadius"); }
     private ZRLineType? _p6;
-    /// <summary>Gets or sets <c>borderType</c>.</summary>
+    /// <summary>Gets or sets <c>borderType</c>. Border type.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public ZRLineType? BorderType { get => _p6; set => SetProperty(ref _p6, value, "borderType"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? BorderWidth { get => _p7; set => SetProperty(ref _p7, value, "borderWidth"); }
     private ZRColor? _p8;
@@ -54,11 +54,11 @@ public sealed partial class TimelineControlStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public StyleDecal? Decal { get => _p9; set => SetProperty(ref _p9, value, "decal"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>itemGap</c>.</summary>
+    /// <summary>Gets or sets <c>itemGap</c>. Interval between control button, in pixels (px).</summary>
     /// <remarks>ECharts default: <c>12</c>.</remarks>
     public double? ItemGap { get => _p10; set => SetProperty(ref _p10, value, "itemGap"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>itemSize</c>.</summary>
+    /// <summary>Gets or sets <c>itemSize</c>. Size of control button, in pixels (px).</summary>
     /// <remarks>ECharts default: <c>22</c>.</remarks>
     public double? ItemSize { get => _p11; set => SetProperty(ref _p11, value, "itemSize"); }
     private NumberOrString? _p12;
@@ -66,20 +66,20 @@ public sealed partial class TimelineControlStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? NextBtnSize { get => _p12; set => SetProperty(ref _p12, value, "nextBtnSize"); }
     private string? _p13;
-    /// <summary>Gets or sets <c>nextIcon</c>.</summary>
+    /// <summary>Gets or sets <c>nextIcon</c>. Icon of next button.</summary>
     public string? NextIcon { get => _p13; set => SetProperty(ref _p13, value, "nextIcon"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of the component.</summary>
     public double? Opacity { get => _p14; set => SetProperty(ref _p14, value, "opacity"); }
     private NumberOrString? _p15;
     /// <summary>Gets or sets <c>playBtnSize</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? PlayBtnSize { get => _p15; set => SetProperty(ref _p15, value, "playBtnSize"); }
     private string? _p16;
-    /// <summary>Gets or sets <c>playIcon</c>.</summary>
+    /// <summary>Gets or sets <c>playIcon</c>. Icon of play status for play button.</summary>
     public string? PlayIcon { get => _p16; set => SetProperty(ref _p16, value, "playIcon"); }
     private EdgePosition? _p17;
-    /// <summary>Gets or sets <c>position</c>.</summary>
+    /// <summary>Gets or sets <c>position</c>. The location of control button.</summary>
     /// <remarks>ECharts default: <c>'left'</c>.</remarks>
     public EdgePosition? Position { get => _p17; set => SetProperty(ref _p17, value, "position"); }
     private NumberOrString? _p18;
@@ -87,36 +87,36 @@ public sealed partial class TimelineControlStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? PrevBtnSize { get => _p18; set => SetProperty(ref _p18, value, "prevBtnSize"); }
     private string? _p19;
-    /// <summary>Gets or sets <c>prevIcon</c>.</summary>
+    /// <summary>Gets or sets <c>prevIcon</c>. Icon of previous button.</summary>
     public string? PrevIcon { get => _p19; set => SetProperty(ref _p19, value, "prevIcon"); }
     private double? _p20;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     public double? ShadowBlur { get => _p20; set => SetProperty(ref _p20, value, "shadowBlur"); }
     private string? _p21;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p21; set => SetProperty(ref _p21, value, "shadowColor"); }
     private double? _p22;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p22; set => SetProperty(ref _p22, value, "shadowOffsetX"); }
     private double? _p23;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p23; set => SetProperty(ref _p23, value, "shadowOffsetY"); }
     private bool? _p24;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show control button.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p24; set => SetProperty(ref _p24, value, "show"); }
     private bool? _p25;
-    /// <summary>Gets or sets <c>showNextBtn</c>.</summary>
+    /// <summary>Gets or sets <c>showNextBtn</c>. Whether to show next button.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ShowNextBtn { get => _p25; set => SetProperty(ref _p25, value, "showNextBtn"); }
     private bool? _p26;
-    /// <summary>Gets or sets <c>showPlayBtn</c>.</summary>
+    /// <summary>Gets or sets <c>showPlayBtn</c>. Whether to show play button.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ShowPlayBtn { get => _p26; set => SetProperty(ref _p26, value, "showPlayBtn"); }
     private bool? _p27;
-    /// <summary>Gets or sets <c>showPrevBtn</c>.</summary>
+    /// <summary>Gets or sets <c>showPrevBtn</c>. Whether to show previous button.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ShowPrevBtn { get => _p27; set => SetProperty(ref _p27, value, "showPrevBtn"); }
     private NumberOrString? _p28;
@@ -124,6 +124,6 @@ public sealed partial class TimelineControlStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? StopBtnSize { get => _p28; set => SetProperty(ref _p28, value, "stopBtnSize"); }
     private string? _p29;
-    /// <summary>Gets or sets <c>stopIcon</c>.</summary>
+    /// <summary>Gets or sets <c>stopIcon</c>. Icon of stop status for play button.</summary>
     public string? StopIcon { get => _p29; set => SetProperty(ref _p29, value, "stopIcon"); }
 }

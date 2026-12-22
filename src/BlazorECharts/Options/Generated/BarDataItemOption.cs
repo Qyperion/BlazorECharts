@@ -14,46 +14,46 @@ namespace BlazorECharts.Options;
 public sealed partial class BarDataItemOption : OptionObject
 {
     private BarDataItemOptionBlur? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state of single data.</summary>
     public BarDataItemOptionBlur? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>childGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>childGroupId</c>. The group ID of the child data of a data item.</summary>
     public NumberOrString? ChildGroupId { get => _p1; set => SetProperty(ref _p1, value, "childGroupId"); }
     private string? _p2;
     /// <summary>Gets or sets <c>cursor</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p2; set => SetProperty(ref _p2, value, "cursor"); }
     private BarDataItemOptionEmphasis? _p3;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of single data.</summary>
     public BarDataItemOptionEmphasis? Emphasis { get => _p3; set => SetProperty(ref _p3, value, "emphasis"); }
     private NumberOrString? _p4;
-    /// <summary>Gets or sets <c>groupId</c>.</summary>
+    /// <summary>Gets or sets <c>groupId</c>. The group ID of a data item.</summary>
     public NumberOrString? GroupId { get => _p4; set => SetProperty(ref _p4, value, "groupId"); }
     private NumberOrString? _p5;
     /// <summary>Gets or sets <c>id</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p5; set => SetProperty(ref _p5, value, "id"); }
     private StaticBarItemStyleOption? _p6;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Rectangle style configurations of single data.</summary>
     public StaticBarItemStyleOption? ItemStyle { get => _p6; set => SetProperty(ref _p6, value, "itemStyle"); }
     private BarLabelOption? _p7;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label style configurations of single data.</summary>
     public BarLabelOption? Label { get => _p7; set => SetProperty(ref _p7, value, "label"); }
     private NumberOrString? _p8;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. The name of data item.</summary>
     public NumberOrString? Name { get => _p8; set => SetProperty(ref _p8, value, "name"); }
     private BarDataItemOptionSelect? _p9;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of single data.</summary>
     public BarDataItemOptionSelect? Select { get => _p9; set => SetProperty(ref _p9, value, "select"); }
     private bool? _p10;
     /// <summary>Gets or sets <c>selected</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Selected { get => _p10; set => SetProperty(ref _p10, value, "selected"); }
     private OptionDataItemValue? _p11;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. The value of a single data item.</summary>
     public OptionDataItemValue? Value { get => _p11; set => SetProperty(ref _p11, value, "value"); }
     private LabelLineOption? _p12;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p12; set => SetProperty(ref _p12, value, "labelLine"); }
     private TooltipOption? _p13;
     /// <summary>Gets or sets <c>tooltip</c>.</summary>

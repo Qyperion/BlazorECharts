@@ -8,7 +8,13 @@ using BlazorECharts.Serialization;
 using BlazorECharts.Values;
 namespace BlazorECharts.WordCloud;
 
-/// <summary>Browser callback (theta: number) returns number.</summary>
+/// <summary>Computes the outline of the cloud in polar coordinates. Marks a browser callback with the parameters <c>theta</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>theta</c>: the angle in radians, from 0 to 2π.</description></item>
+/// </list>
+/// <para>Returns: the distance of the outline from the center, from 0 to 1.</para>
+/// </remarks>
 public readonly struct WordCloudShapeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the source contract identity.</summary>

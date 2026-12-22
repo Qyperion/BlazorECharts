@@ -14,14 +14,14 @@ namespace BlazorECharts.Options;
 public sealed partial class SunburstSeriesNodeItemOption : OptionObject
 {
     private SunburstStateOption? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state.</summary>
     public SunburstStateOption? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private NumberOrString? _p1;
     /// <summary>Gets or sets <c>childGroupId</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? ChildGroupId { get => _p1; set => SetProperty(ref _p1, value, "childGroupId"); }
     private SunburstSeriesNodeItemOption?[]? _p2;
-    /// <summary>Gets or sets <c>children</c>.</summary>
+    /// <summary>Gets or sets <c>children</c>. The children nodes defined recursively.</summary>
     public SunburstSeriesNodeItemOption?[]? Children { get => _p2; set => SetProperty(ref _p2, value, "children"); }
     private bool? _p3;
     /// <summary>Gets or sets <c>collapsed</c>.</summary>
@@ -32,7 +32,7 @@ public sealed partial class SunburstSeriesNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p4; set => SetProperty(ref _p4, value, "cursor"); }
     private SunburstSeriesEmphasisOption? _p5;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state.</summary>
     public SunburstSeriesEmphasisOption? Emphasis { get => _p5; set => SetProperty(ref _p5, value, "emphasis"); }
     private NumberOrString? _p6;
     /// <summary>Gets or sets <c>groupId</c>.</summary>
@@ -43,39 +43,39 @@ public sealed partial class SunburstSeriesNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p7; set => SetProperty(ref _p7, value, "id"); }
     private SunburstItemStyleOption? _p8;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. To specify the style of the sector of the sunburst chart.</summary>
     public SunburstItemStyleOption? ItemStyle { get => _p8; set => SetProperty(ref _p8, value, "itemStyle"); }
     private SunburstLabelOption? _p9;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. To specify the style of the label of the sector.</summary>
     public SunburstLabelOption? Label { get => _p9; set => SetProperty(ref _p9, value, "label"); }
     private string? _p10;
-    /// <summary>Gets or sets <c>link</c>.</summary>
+    /// <summary>Gets or sets <c>link</c>. Link address that redirects to when this sector is clicked.</summary>
     public string? Link { get => _p10; set => SetProperty(ref _p10, value, "link"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name displayed in each sector.</summary>
     public NumberOrString? Name { get => _p11; set => SetProperty(ref _p11, value, "name"); }
     private NodeClick? _p12;
     /// <summary>Gets or sets <c>nodeClick</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NodeClick? NodeClick { get => _p12; set => SetProperty(ref _p12, value, "nodeClick"); }
     private SunburstSeriesSelectOption? _p13;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state.</summary>
     public SunburstSeriesSelectOption? Select { get => _p13; set => SetProperty(ref _p13, value, "select"); }
     private bool? _p14;
     /// <summary>Gets or sets <c>selected</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Selected { get => _p14; set => SetProperty(ref _p14, value, "selected"); }
     private string? _p15;
-    /// <summary>Gets or sets <c>target</c>.</summary>
+    /// <summary>Gets or sets <c>target</c>. Like <c>target</c> attribute of HTML <c>&lt;a></c>, which can either be <c>'blank'</c> or <c>'self'</c>.</summary>
     /// <remarks>ECharts default: <c>'blank'</c>.</remarks>
     public string? Target { get => _p15; set => SetProperty(ref _p15, value, "target"); }
     private OptionDataItemValue? _p16;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Value for each item.</summary>
     public OptionDataItemValue? Value { get => _p16; set => SetProperty(ref _p16, value, "value"); }
     private LabelLineOption? _p17;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p17; set => SetProperty(ref _p17, value, "labelLine"); }
     private TooltipOption? _p18;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p18; set => SetProperty(ref _p18, value, "tooltip"); }
 }

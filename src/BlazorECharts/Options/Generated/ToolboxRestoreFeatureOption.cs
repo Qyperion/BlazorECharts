@@ -17,21 +17,21 @@ public sealed partial class ToolboxRestoreFeatureOption : OptionObject
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
     public ToolboxFeatureEmphasisOption? Emphasis { get => _p0; set => SetProperty(ref _p0, value, "emphasis"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>icon</c>.</summary>
+    /// <summary>Gets or sets <c>icon</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Icon { get => _p1; set => SetProperty(ref _p1, value, "icon"); }
     private OptionDictionary<DisplayState?>? _p2;
     /// <summary>Gets or sets <c>iconStatus</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDictionary<DisplayState?>? IconStatus { get => _p2; set => SetProperty(ref _p2, value, "iconStatus"); }
     private IconStyle? _p3;
-    /// <summary>Gets or sets <c>iconStyle</c>.</summary>
+    /// <summary>Gets or sets <c>iconStyle</c>. The style setting of restore icon.</summary>
     public IconStyle? IconStyle { get => _p3; set => SetProperty(ref _p3, value, "iconStyle"); }
     private JsFunction<OnClickSignature>? _p4;
     /// <summary>Gets or sets <c>onclick</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public JsFunction<OnClickSignature>? OnClick { get => _p4; set => SetProperty(ref _p4, value, "onclick"); }
     private bool? _p5;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the tool.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p5; set => SetProperty(ref _p5, value, "show"); }
     private string? _p6;

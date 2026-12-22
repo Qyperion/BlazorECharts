@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>value</c>, <c>dataIndex</c>.</summary>
+/// <summary>Formats a value in the default content of the tooltip. Marks a browser callback with the parameters <c>value</c>, <c>dataIndex</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>value</c>: the value, or an array of the values that the tooltip shows for the item.</description></item>
+/// <item><description><c>dataIndex</c>: the index of the data item.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct ValueFormatterSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

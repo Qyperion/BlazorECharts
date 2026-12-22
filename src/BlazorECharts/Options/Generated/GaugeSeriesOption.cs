@@ -16,48 +16,48 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <summary>Creates the gauge series.</summary>
     public GaugeSeriesOption() : base("gauge") { }
     private AnchorOption? _p0;
-    /// <summary>Gets or sets <c>anchor</c>.</summary>
+    /// <summary>Gets or sets <c>anchor</c>. The fixed point of a pointer in a dial.</summary>
     public AnchorOption? Anchor { get => _p0; set => SetProperty(ref _p0, value, "anchor"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Animation { get => _p1; set => SetProperty(ref _p1, value, "animation"); }
     private AnimationDelay? _p2;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p2; set => SetProperty(ref _p2, value, "animationDelay"); }
     private AnimationDelay? _p3;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p3; set => SetProperty(ref _p3, value, "animationDelayUpdate"); }
     private AnimationDuration? _p4;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p4; set => SetProperty(ref _p4, value, "animationDuration"); }
     private AnimationDuration? _p5;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p5; set => SetProperty(ref _p5, value, "animationDurationUpdate"); }
     private AnimationEasing? _p6;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p6; set => SetProperty(ref _p6, value, "animationEasing"); }
     private AnimationEasing? _p7;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p7; set => SetProperty(ref _p7, value, "animationEasingUpdate"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p8; set => SetProperty(ref _p8, value, "animationThreshold"); }
     private GaugeSeriesOptionAxisLabel? _p9;
-    /// <summary>Gets or sets <c>axisLabel</c>.</summary>
+    /// <summary>Gets or sets <c>axisLabel</c>. Axis tick label.</summary>
     public GaugeSeriesOptionAxisLabel? AxisLabel { get => _p9; set => SetProperty(ref _p9, value, "axisLabel"); }
     private GaugeSeriesOptionAxisLine? _p10;
-    /// <summary>Gets or sets <c>axisLine</c>.</summary>
+    /// <summary>Gets or sets <c>axisLine</c>. The related configuration about the axis line of gauge chart.</summary>
     public GaugeSeriesOptionAxisLine? AxisLine { get => _p10; set => SetProperty(ref _p10, value, "axisLine"); }
     private GaugeSeriesOptionAxisTick? _p11;
-    /// <summary>Gets or sets <c>axisTick</c>.</summary>
+    /// <summary>Gets or sets <c>axisTick</c>. The tick line style.</summary>
     public GaugeSeriesOptionAxisTick? AxisTick { get => _p11; set => SetProperty(ref _p11, value, "axisTick"); }
     private string? _p12;
     /// <summary>Gets or sets <c>blendMode</c>.</summary>
@@ -68,19 +68,19 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GaugeSeriesOptionBlur? Blur { get => _p13; set => SetProperty(ref _p13, value, "blur"); }
     private NumberOrString? _p14;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p14; set => SetProperty(ref _p14, value, "calendarId"); }
     private double? _p15;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p15; set => SetProperty(ref _p15, value, "calendarIndex"); }
     private NumberOrString?[]? _p16;
-    /// <summary>Gets or sets <c>center</c>.</summary>
+    /// <summary>Gets or sets <c>center</c>. Center position of , the first of which is the horizontal position, and the second is the vertical position.</summary>
     /// <remarks>ECharts default: <c>['50%', '50%']</c>.</remarks>
     public NumberOrString?[]? Center { get => _p16; set => SetProperty(ref _p16, value, "center"); }
     private bool? _p17;
-    /// <summary>Gets or sets <c>clockwise</c>.</summary>
+    /// <summary>Gets or sets <c>clockwise</c>. Whether the scale in gauge chart increases clockwise.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Clockwise { get => _p17; set => SetProperty(ref _p17, value, "clockwise"); }
     private ZRColorOneOrMany? _p18;
@@ -88,7 +88,7 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColorOneOrMany? Color { get => _p18; set => SetProperty(ref _p18, value, "color"); }
     private ColorBy? _p19;
-    /// <summary>Gets or sets <c>colorBy</c>.</summary>
+    /// <summary>Gets or sets <c>colorBy</c>. The policy to take color from option.color.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public ColorBy? ColorBy { get => _p19; set => SetProperty(ref _p19, value, "colorBy"); }
     private ZRColor?[]?[]? _p20;
@@ -96,14 +96,14 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p20; set => SetProperty(ref _p20, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p21;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p21; set => SetProperty(ref _p21, value, "coord"); }
     private string? _p22;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-gauge</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p22; set => SetProperty(ref _p22, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p23;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-gauge</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p23; set => SetProperty(ref _p23, value, "coordinateSystemUsage"); }
     private string? _p24;
@@ -111,7 +111,7 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p24; set => SetProperty(ref _p24, value, "cursor"); }
     private GaugeSeriesOptionDataItem?[]? _p25;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Data array of series, which can be a single data value.</summary>
     public GaugeSeriesOptionDataItem?[]? Data { get => _p25; set => SetProperty(ref _p25, value, "data"); }
     private NumberOrString? _p26;
     /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
@@ -126,21 +126,21 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? DatasetIndex { get => _p28; set => SetProperty(ref _p28, value, "datasetIndex"); }
     private DetailOption? _p29;
-    /// <summary>Gets or sets <c>detail</c>.</summary>
+    /// <summary>Gets or sets <c>detail</c>. The detail about gauge chart which is used to show data.</summary>
     public DetailOption? Detail { get => _p29; set => SetProperty(ref _p29, value, "detail"); }
     private DimensionDefinitionLoose?[]? _p30;
     /// <summary>Gets or sets <c>dimensions</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public DimensionDefinitionLoose?[]? Dimensions { get => _p30; set => SetProperty(ref _p30, value, "dimensions"); }
     private GaugeSeriesOptionEmphasis? _p31;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public GaugeSeriesOptionEmphasis? Emphasis { get => _p31; set => SetProperty(ref _p31, value, "emphasis"); }
     private OptionEncode? _p32;
     /// <summary>Gets or sets <c>encode</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionEncode? Encode { get => _p32; set => SetProperty(ref _p32, value, "encode"); }
     private double? _p33;
-    /// <summary>Gets or sets <c>endAngle</c>.</summary>
+    /// <summary>Gets or sets <c>endAngle</c>. The end angle of gauge chart.</summary>
     /// <remarks>ECharts default: <c>-45</c>.</remarks>
     public double? EndAngle { get => _p33; set => SetProperty(ref _p33, value, "endAngle"); }
     private double? _p34;
@@ -148,10 +148,10 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p34; set => SetProperty(ref _p34, value, "hoverLayerThreshold"); }
     private NumberOrString? _p35;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p35; set => SetProperty(ref _p35, value, "id"); }
     private StaticItemStyleOption? _p36;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of gauge chart.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p36; set => SetProperty(ref _p36, value, "itemStyle"); }
     private LabelLayout? _p37;
     /// <summary>Gets or sets <c>labelLayout</c>.</summary>
@@ -162,42 +162,42 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public LabelLineOption? LabelLine { get => _p38; set => SetProperty(ref _p38, value, "labelLine"); }
     private bool? _p39;
-    /// <summary>Gets or sets <c>legendHoverLink</c>.</summary>
+    /// <summary>Gets or sets <c>legendHoverLink</c>. Whether to enable highlighting chart when legend is being hovered.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? LegendHoverLink { get => _p39; set => SetProperty(ref _p39, value, "legendHoverLink"); }
     private MarkAreaOption? _p40;
-    /// <summary>Gets or sets <c>markArea</c>.</summary>
+    /// <summary>Gets or sets <c>markArea</c>. Used to mark an area in chart.</summary>
     public MarkAreaOption? MarkArea { get => _p40; set => SetProperty(ref _p40, value, "markArea"); }
     private MarkLineOption? _p41;
-    /// <summary>Gets or sets <c>markLine</c>.</summary>
+    /// <summary>Gets or sets <c>markLine</c>. Use a line in the chart to illustrate.</summary>
     public MarkLineOption? MarkLine { get => _p41; set => SetProperty(ref _p41, value, "markLine"); }
     private MarkPointOption? _p42;
-    /// <summary>Gets or sets <c>markPoint</c>.</summary>
+    /// <summary>Gets or sets <c>markPoint</c>. Mark point in a chart.</summary>
     public MarkPointOption? MarkPoint { get => _p42; set => SetProperty(ref _p42, value, "markPoint"); }
     private NumberOrString? _p43;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p43; set => SetProperty(ref _p43, value, "matrixId"); }
     private double? _p44;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p44; set => SetProperty(ref _p44, value, "matrixIndex"); }
     private double? _p45;
-    /// <summary>Gets or sets <c>max</c>.</summary>
+    /// <summary>Gets or sets <c>max</c>. The maximum data value which map to maxAngle.</summary>
     /// <remarks>ECharts default: <c>100</c>.</remarks>
     public double? Max { get => _p45; set => SetProperty(ref _p45, value, "max"); }
     private double? _p46;
-    /// <summary>Gets or sets <c>min</c>.</summary>
+    /// <summary>Gets or sets <c>min</c>. The minimum data value which map to minAngle.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Min { get => _p46; set => SetProperty(ref _p46, value, "min"); }
     private NumberOrString? _p47;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p47; set => SetProperty(ref _p47, value, "name"); }
     private PointerOption? _p48;
-    /// <summary>Gets or sets <c>pointer</c>.</summary>
+    /// <summary>Gets or sets <c>pointer</c>. Gauge chart pointer.</summary>
     public PointerOption? Pointer { get => _p48; set => SetProperty(ref _p48, value, "pointer"); }
     private ProgressOption? _p49;
-    /// <summary>Gets or sets <c>progress</c>.</summary>
+    /// <summary>Gets or sets <c>progress</c>. Used to show current progress.</summary>
     public ProgressOption? Progress { get => _p49; set => SetProperty(ref _p49, value, "progress"); }
     private Progressive? _p50;
     /// <summary>Gets or sets <c>progressive</c>.</summary>
@@ -212,7 +212,7 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ProgressiveThreshold { get => _p52; set => SetProperty(ref _p52, value, "progressiveThreshold"); }
     private NumberOrString? _p53;
-    /// <summary>Gets or sets <c>radius</c>.</summary>
+    /// <summary>Gets or sets <c>radius</c>. The radius of gauge chart.</summary>
     /// <remarks>ECharts default: <c>'75%'</c>.</remarks>
     public NumberOrString? Radius { get => _p53; set => SetProperty(ref _p53, value, "radius"); }
     private GaugeSeriesOptionSelect? _p54;
@@ -232,7 +232,7 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLayoutBy? SeriesLayoutBy { get => _p57; set => SetProperty(ref _p57, value, "seriesLayoutBy"); }
     private bool? _p58;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p58; set => SetProperty(ref _p58, value, "silent"); }
     private OptionSourceHeader? _p59;
@@ -240,14 +240,14 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionSourceHeader? SourceHeader { get => _p59; set => SetProperty(ref _p59, value, "sourceHeader"); }
     private GaugeSeriesOptionSplitLine? _p60;
-    /// <summary>Gets or sets <c>splitLine</c>.</summary>
+    /// <summary>Gets or sets <c>splitLine</c>. The style of split line.</summary>
     public GaugeSeriesOptionSplitLine? SplitLine { get => _p60; set => SetProperty(ref _p60, value, "splitLine"); }
     private double? _p61;
-    /// <summary>Gets or sets <c>splitNumber</c>.</summary>
+    /// <summary>Gets or sets <c>splitNumber</c>. The number of split segments of gauge chart scale.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? SplitNumber { get => _p61; set => SetProperty(ref _p61, value, "splitNumber"); }
     private double? _p62;
-    /// <summary>Gets or sets <c>startAngle</c>.</summary>
+    /// <summary>Gets or sets <c>startAngle</c>. The start angle of gauge chart.</summary>
     /// <remarks>ECharts default: <c>225</c>.</remarks>
     public double? StartAngle { get => _p62; set => SetProperty(ref _p62, value, "startAngle"); }
     private AnimationOption? _p63;
@@ -255,21 +255,21 @@ public sealed partial class GaugeSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? StateAnimation { get => _p63; set => SetProperty(ref _p63, value, "stateAnimation"); }
     private GaugeTitleOption? _p64;
-    /// <summary>Gets or sets <c>title</c>.</summary>
+    /// <summary>Gets or sets <c>title</c>. The title of gauge chart.</summary>
     public GaugeTitleOption? Title { get => _p64; set => SetProperty(ref _p64, value, "title"); }
     private SeriesTooltipOption? _p65;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series.</summary>
     public SeriesTooltipOption? Tooltip { get => _p65; set => SetProperty(ref _p65, value, "tooltip"); }
     private UniversalTransition? _p66;
     /// <summary>Gets or sets <c>universalTransition</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public UniversalTransition? UniversalTransition { get => _p66; set => SetProperty(ref _p66, value, "universalTransition"); }
     private double? _p67;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p67; set => SetProperty(ref _p67, value, "z"); }
     private double? _p68;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p68; set => SetProperty(ref _p68, value, "zlevel"); }
 }

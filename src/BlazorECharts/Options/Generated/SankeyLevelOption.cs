@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class SankeyLevelOption : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>depth</c>.</summary>
+    /// <summary>Gets or sets <c>depth</c>. Specify which layer is set, value starts from 0.</summary>
     public double? Depth { get => _p0; set => SetProperty(ref _p0, value, "depth"); }
     private StaticItemStyleOption? _p1;
     /// <summary>Gets or sets <c>itemStyle</c>.</summary>
@@ -26,7 +26,7 @@ public sealed partial class SankeyLevelOption : OptionObject
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public SankeyEdgeStyleOption? LineStyle { get => _p3; set => SetProperty(ref _p3, value, "lineStyle"); }
     private SeriesLabelOption? _p4;
-    /// <summary>Gets or sets <c>edgeLabel</c>.</summary>
+    /// <summary>Gets or sets <c>edgeLabel</c>. The label style of each edge/link.</summary>
     public SeriesLabelOption? EdgeLabel { get => _p4; set => SetProperty(ref _p4, value, "edgeLabel"); }
     private SankeyBothStateOption? _p5;
     /// <summary>Gets or sets <c>blur</c>.</summary>

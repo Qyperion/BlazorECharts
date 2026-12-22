@@ -14,16 +14,16 @@ namespace BlazorECharts.Options;
 public sealed partial class CustomDataItemOption : OptionObject
 {
     private NumberOrString? _p0;
-    /// <summary>Gets or sets <c>childGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>childGroupId</c>. The group ID of the child data of a data item.</summary>
     public NumberOrString? ChildGroupId { get => _p0; set => SetProperty(ref _p0, value, "childGroupId"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>groupId</c>.</summary>
+    /// <summary>Gets or sets <c>groupId</c>. The group ID of a data item.</summary>
     public NumberOrString? GroupId { get => _p1; set => SetProperty(ref _p1, value, "groupId"); }
     private NumberOrString? _p2;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name of data item.</summary>
     public NumberOrString? Name { get => _p2; set => SetProperty(ref _p2, value, "name"); }
     private OptionDataItemValue? _p3;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Value of data item.</summary>
     public OptionDataItemValue? Value { get => _p3; set => SetProperty(ref _p3, value, "value"); }
     private CustomEmphasisOption? _p4;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
@@ -32,6 +32,6 @@ public sealed partial class CustomDataItemOption : OptionObject
     /// <summary>Gets or sets <c>itemStyle</c>.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p5; set => SetProperty(ref _p5, value, "itemStyle"); }
     private TooltipOption? _p6;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p6; set => SetProperty(ref _p6, value, "tooltip"); }
 }

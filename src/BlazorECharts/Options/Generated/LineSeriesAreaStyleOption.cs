@@ -14,29 +14,29 @@ namespace BlazorECharts.Options;
 public sealed partial class LineSeriesAreaStyleOption : OptionObject
 {
     private ZRColor? _p0;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Fill color.</summary>
     /// <remarks>ECharts default: <c>"#000"</c>.</remarks>
     public ZRColor? Color { get => _p0; set => SetProperty(ref _p0, value, "color"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of the component.</summary>
     /// <remarks>ECharts default: <c>0.7</c>.</remarks>
     public double? Opacity { get => _p1; set => SetProperty(ref _p1, value, "opacity"); }
     private LineSeriesAreaStyleOptionOrigin? _p2;
-    /// <summary>Gets or sets <c>origin</c>.</summary>
+    /// <summary>Gets or sets <c>origin</c>. Origin position of area.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public LineSeriesAreaStyleOptionOrigin? Origin { get => _p2; set => SetProperty(ref _p2, value, "origin"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     public double? ShadowBlur { get => _p3; set => SetProperty(ref _p3, value, "shadowBlur"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p4; set => SetProperty(ref _p4, value, "shadowColor"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p5; set => SetProperty(ref _p5, value, "shadowOffsetX"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p6; set => SetProperty(ref _p6, value, "shadowOffsetY"); }
 }

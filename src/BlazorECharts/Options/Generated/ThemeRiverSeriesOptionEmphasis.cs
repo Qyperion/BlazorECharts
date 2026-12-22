@@ -14,15 +14,15 @@ namespace BlazorECharts.Options;
 public sealed partial class ThemeRiverSeriesOptionEmphasis : OptionObject
 {
     private BlurScope? _p0;
-    /// <summary>Gets or sets <c>blurScope</c>.</summary>
+    /// <summary>Gets or sets <c>blurScope</c>. The range of fade out when <c>focus</c> is enabled.</summary>
     /// <remarks>ECharts default: <c>'coordinateSystem'</c>.</remarks>
     public BlurScope? BlurScope { get => _p0; set => SetProperty(ref _p0, value, "blurScope"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. Whether to disable the emphasis state.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p1; set => SetProperty(ref _p1, value, "disabled"); }
     private EmphasisFocus? _p2;
-    /// <summary>Gets or sets <c>focus</c>.</summary>
+    /// <summary>Gets or sets <c>focus</c>. When the data is highlighted, whether to fade out of other data to focus the highlighted.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public EmphasisFocus? Focus { get => _p2; set => SetProperty(ref _p2, value, "focus"); }
     private ItemStyleOption? _p3;
@@ -32,6 +32,6 @@ public sealed partial class ThemeRiverSeriesOptionEmphasis : OptionObject
     /// <summary>Gets or sets <c>label</c>.</summary>
     public ThemeRiverSeriesLabelOption? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private LabelLineOption? _p5;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p5; set => SetProperty(ref _p5, value, "labelLine"); }
 }

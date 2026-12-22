@@ -14,18 +14,18 @@ namespace BlazorECharts.Options;
 public sealed partial class AriaSeriesOptionMultiple : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>prefix</c>.</summary>
+    /// <summary>Gets or sets <c>prefix</c>. A holistic description for all series is displayed before each series description.</summary>
     /// <remarks>ECharts default: <c>'. It consists of {seriesCount} series count.'</c>.</remarks>
     public string? Prefix { get => _p0; set => SetProperty(ref _p0, value, "prefix"); }
     private AriaSeriesOptionMultipleSeparator? _p1;
-    /// <summary>Gets or sets <c>separator</c>.</summary>
+    /// <summary>Gets or sets <c>separator</c>. The separator between the series and the description of the series.</summary>
     public AriaSeriesOptionMultipleSeparator? Separator { get => _p1; set => SetProperty(ref _p1, value, "separator"); }
     private string? _p2;
-    /// <summary>Gets or sets <c>withName</c>.</summary>
+    /// <summary>Gets or sets <c>withName</c>. This description is used if the series has the <c>name</c> attribute.</summary>
     /// <remarks>ECharts default: <c>' The {seriesId} series is a {seriesType} representing {seriesName}.</c>.</remarks>
     public string? WithName { get => _p2; set => SetProperty(ref _p2, value, "withName"); }
     private string? _p3;
-    /// <summary>Gets or sets <c>withoutName</c>.</summary>
+    /// <summary>Gets or sets <c>withoutName</c>. This description is used if the series has no <c>name</c> attribute.</summary>
     /// <remarks>ECharts default: <c>' The {seriesId} series is a {seriesType}.'</c>.</remarks>
     public string? WithoutName { get => _p3; set => SetProperty(ref _p3, value, "withoutName"); }
 }

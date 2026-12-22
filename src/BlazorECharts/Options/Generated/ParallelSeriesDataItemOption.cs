@@ -25,17 +25,17 @@ public sealed partial class ParallelSeriesDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLabelOption? Label { get => _p2; set => SetProperty(ref _p2, value, "label"); }
     private LineStyleOption? _p3;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Line style.</summary>
     public LineStyleOption? LineStyle { get => _p3; set => SetProperty(ref _p3, value, "lineStyle"); }
     private ParallelSeriesDataItemOptionSelect? _p4;
     /// <summary>Gets or sets <c>select</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ParallelSeriesDataItemOptionSelect? Select { get => _p4; set => SetProperty(ref _p4, value, "select"); }
     private OptionDataValue?[]? _p5;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. The value of a data item.</summary>
     public OptionDataValue?[]? Value { get => _p5; set => SetProperty(ref _p5, value, "value"); }
     private NumberOrString? _p6;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. The name of a data item.</summary>
     public NumberOrString? Name { get => _p6; set => SetProperty(ref _p6, value, "name"); }
     private TooltipOption? _p7;
     /// <summary>Gets or sets <c>tooltip</c>.</summary>

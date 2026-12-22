@@ -22,26 +22,26 @@ public sealed partial class MarkPointDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MarkPointStateOption? Blur { get => _p1; set => SetProperty(ref _p1, value, "blur"); }
     private OptionDataValue?[]? _p2;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. Coordinates of the starting point or ending point, whose format depends on the coordinate of the series.</summary>
     public OptionDataValue?[]? Coord { get => _p2; set => SetProperty(ref _p2, value, "coord"); }
     private MarkPointEmphasisOption? _p3;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
     public MarkPointEmphasisOption? Emphasis { get => _p3; set => SetProperty(ref _p3, value, "emphasis"); }
     private StaticItemStyleOption? _p4;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Mark point style.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p4; set => SetProperty(ref _p4, value, "itemStyle"); }
     private SeriesLabelOption? _p5;
     /// <summary>Gets or sets <c>label</c>.</summary>
     public SeriesLabelOption? Label { get => _p5; set => SetProperty(ref _p5, value, "label"); }
     private string? _p6;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Mark point name.</summary>
     public string? Name { get => _p6; set => SetProperty(ref _p6, value, "name"); }
     private OptionDataValue? _p7;
     /// <summary>Gets or sets <c>radiusAxis</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDataValue? RadiusAxis { get => _p7; set => SetProperty(ref _p7, value, "radiusAxis"); }
     private RelativeTo? _p8;
-    /// <summary>Gets or sets <c>relativeTo</c>.</summary>
+    /// <summary>Gets or sets <c>relativeTo</c>. Options: <c>'container'</c> or <c>'coordinate'</c>.</summary>
     public RelativeTo? RelativeTo { get => _p8; set => SetProperty(ref _p8, value, "relativeTo"); }
     private MarkPointSelectOption? _p9;
     /// <summary>Gets or sets <c>select</c>.</summary>
@@ -51,46 +51,46 @@ public sealed partial class MarkPointDataItemOption : OptionObject
     /// <summary>Gets or sets <c>symbol</c>.</summary>
     public Symbol? Symbol { get => _p10; set => SetProperty(ref _p10, value, "symbol"); }
     private bool? _p11;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether to keep aspect for symbols in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p11; set => SetProperty(ref _p11, value, "symbolKeepAspect"); }
     private SymbolOffset? _p12;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Offset of symbol relative to original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public SymbolOffset? SymbolOffset { get => _p12; set => SetProperty(ref _p12, value, "symbolOffset"); }
     private SymbolRotate? _p13;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotate degree of symbol.</summary>
     public SymbolRotate? SymbolRotate { get => _p13; set => SetProperty(ref _p13, value, "symbolRotate"); }
     private SymbolSize? _p14;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Symbol size.</summary>
     public SymbolSize? SymbolSize { get => _p14; set => SetProperty(ref _p14, value, "symbolSize"); }
     private MarkerStatisticType? _p15;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. Special label types, are used to label maximum value, minimum value and so on.</summary>
     public MarkerStatisticType? Type { get => _p15; set => SetProperty(ref _p15, value, "type"); }
     private NumberOrString? _p16;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Label value, which can be ignored.</summary>
     public NumberOrString? Value { get => _p16; set => SetProperty(ref _p16, value, "value"); }
     private string? _p17;
-    /// <summary>Gets or sets <c>valueDim</c>.</summary>
+    /// <summary>Gets or sets <c>valueDim</c>. Works only when type is assigned.</summary>
     public string? ValueDim { get => _p17; set => SetProperty(ref _p17, value, "valueDim"); }
     private double? _p18;
-    /// <summary>Gets or sets <c>valueIndex</c>.</summary>
+    /// <summary>Gets or sets <c>valueIndex</c>. Available when using type it is used to assign maximum value and minimum value in dimensions, it could be <c>0</c> (xAxis, radiusAxis), <c>1</c> (yAxis, angleAxis), and use the first value axis dimension by default.</summary>
     public double? ValueIndex { get => _p18; set => SetProperty(ref _p18, value, "valueIndex"); }
     private NumberOrString? _p19;
-    /// <summary>Gets or sets <c>x</c>.</summary>
+    /// <summary>Gets or sets <c>x</c>. X position according to container, in pixel.</summary>
     public NumberOrString? X { get => _p19; set => SetProperty(ref _p19, value, "x"); }
     private OptionDataValue? _p20;
     /// <summary>Gets or sets <c>xAxis</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDataValue? XAxis { get => _p20; set => SetProperty(ref _p20, value, "xAxis"); }
     private NumberOrString? _p21;
-    /// <summary>Gets or sets <c>y</c>.</summary>
+    /// <summary>Gets or sets <c>y</c>. Y position according to container, in pixel.</summary>
     public NumberOrString? Y { get => _p21; set => SetProperty(ref _p21, value, "y"); }
     private OptionDataValue? _p22;
     /// <summary>Gets or sets <c>yAxis</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDataValue? YAxis { get => _p22; set => SetProperty(ref _p22, value, "yAxis"); }
     private double? _p23;
-    /// <summary>Gets or sets <c>z2</c>.</summary>
+    /// <summary>Gets or sets <c>z2</c>. Specify the relationship of overlap between graphic elements.</summary>
     public double? Z2 { get => _p23; set => SetProperty(ref _p23, value, "z2"); }
 }

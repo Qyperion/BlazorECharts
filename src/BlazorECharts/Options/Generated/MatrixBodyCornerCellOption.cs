@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class MatrixBodyCornerCellOption : OptionObject
 {
     private NumberOrStringOneOrMany?[]? _p0;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. Body/Corner Cell Locating.</summary>
     public NumberOrStringOneOrMany?[]? Coord { get => _p0; set => SetProperty(ref _p0, value, "coord"); }
     private bool? _p1;
     /// <summary>Gets or sets <c>coordClamp</c>.</summary>
@@ -32,14 +32,14 @@ public sealed partial class MatrixBodyCornerCellOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MatrixLabelOption? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private bool? _p5;
-    /// <summary>Gets or sets <c>mergeCells</c>.</summary>
+    /// <summary>Gets or sets <c>mergeCells</c>. Body cells or corner cells can be merged.</summary>
     public bool? MergeCells { get => _p5; set => SetProperty(ref _p5, value, "mergeCells"); }
     private bool? _p6;
     /// <summary>Gets or sets <c>silent</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Silent { get => _p6; set => SetProperty(ref _p6, value, "silent"); }
     private string? _p7;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Text to display in the cell.</summary>
     public string? Value { get => _p7; set => SetProperty(ref _p7, value, "value"); }
     private double? _p8;
     /// <summary>Gets or sets <c>z2</c>.</summary>

@@ -17,7 +17,7 @@ public sealed partial class LinesDataItemOption : OptionObject
     /// <summary>Gets or sets <c>blur</c>.</summary>
     public LinesStateOption? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private double?[]?[]? _p1;
-    /// <summary>Gets or sets <c>coords</c>.</summary>
+    /// <summary>Gets or sets <c>coords</c>. An array includes two ore more than two coordinates.</summary>
     public double?[]?[]? Coords { get => _p1; set => SetProperty(ref _p1, value, "coords"); }
     private LinesDataItemOptionEffect? _p2;
     /// <summary>Gets or sets <c>effect</c>.</summary>
@@ -31,13 +31,13 @@ public sealed partial class LinesDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? FromName { get => _p4; set => SetProperty(ref _p4, value, "fromName"); }
     private SeriesLineLabelOption? _p5;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label of a single line.</summary>
     public SeriesLineLabelOption? Label { get => _p5; set => SetProperty(ref _p5, value, "label"); }
     private LinesLineStyleOption? _p6;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. The line style of this data item.</summary>
     public LinesLineStyleOption? LineStyle { get => _p6; set => SetProperty(ref _p6, value, "lineStyle"); }
     private string? _p7;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. The name of data.</summary>
     public string? Name { get => _p7; set => SetProperty(ref _p7, value, "name"); }
     private LinesSelectOption? _p8;
     /// <summary>Gets or sets <c>select</c>.</summary>
@@ -59,12 +59,12 @@ public sealed partial class LinesDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDataItemValue? Value { get => _p12; set => SetProperty(ref _p12, value, "value"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>childGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>childGroupId</c>. The group ID of the child data of a data item.</summary>
     public NumberOrString? ChildGroupId { get => _p13; set => SetProperty(ref _p13, value, "childGroupId"); }
     private NumberOrString? _p14;
-    /// <summary>Gets or sets <c>groupId</c>.</summary>
+    /// <summary>Gets or sets <c>groupId</c>. The group ID of a data item.</summary>
     public NumberOrString? GroupId { get => _p14; set => SetProperty(ref _p14, value, "groupId"); }
     private TooltipOption? _p15;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p15; set => SetProperty(ref _p15, value, "tooltip"); }
 }

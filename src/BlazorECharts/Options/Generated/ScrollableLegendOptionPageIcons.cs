@@ -14,9 +14,9 @@ namespace BlazorECharts.Options;
 public sealed partial class ScrollableLegendOptionPageIcons : OptionObject
 {
     private string?[]? _p0;
-    /// <summary>Gets or sets <c>horizontal</c>.</summary>
+    /// <summary>Gets or sets <c>horizontal</c>. The icons of page buttons when legend.orient is <c>'horizontal'</c>.</summary>
     public string?[]? Horizontal { get => _p0; set => SetProperty(ref _p0, value, "horizontal"); }
     private string?[]? _p1;
-    /// <summary>Gets or sets <c>vertical</c>.</summary>
+    /// <summary>Gets or sets <c>vertical</c>. The icons of page buttons when legend.orient is <c>'vertical'</c>.</summary>
     public string?[]? Vertical { get => _p1; set => SetProperty(ref _p1, value, "vertical"); }
 }

@@ -2,7 +2,15 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>params</c>, <c>asyncTicket</c>, <c>callback</c>.</summary>
+/// <summary>Builds the content of the tooltip of a legend item. Marks a browser callback with the parameters <c>params</c>, <c>asyncTicket</c>, <c>callback</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>params</c>: <c>name</c> of the item and <c>legendIndex</c>.</description></item>
+/// <item><description><c>asyncTicket</c>: identifies this request for <c>callback</c>.</description></item>
+/// <item><description><c>callback</c>: <c>callback(asyncTicket, content)</c> sets content that is ready later.</description></item>
+/// </list>
+/// <para>Returns: HTML, a DOM element or an array of them. With <c>renderMode: "richText"</c>, text.</para>
+/// </remarks>
 public readonly struct LegendTooltipOptionFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

@@ -20,6 +20,6 @@ public sealed partial class ScatterSeriesOptionBlur : OptionObject
     /// <summary>Gets or sets <c>label</c>.</summary>
     public SeriesLabelOption? Label { get => _p1; set => SetProperty(ref _p1, value, "label"); }
     private LabelLineOption? _p2;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p2; set => SetProperty(ref _p2, value, "labelLine"); }
 }

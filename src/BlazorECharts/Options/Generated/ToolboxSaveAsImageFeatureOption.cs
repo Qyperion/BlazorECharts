@@ -14,47 +14,47 @@ namespace BlazorECharts.Options;
 public sealed partial class ToolboxSaveAsImageFeatureOption : OptionObject
 {
     private ZRColor? _p0;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. Background color to save the image, whose default value is backgroundColor.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public ZRColor? BackgroundColor { get => _p0; set => SetProperty(ref _p0, value, "backgroundColor"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>connectedBackgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>connectedBackgroundColor</c>. When echarts.connect is used to connect the interaction of multiple chart series, they will all be included in the exported image.</summary>
     /// <remarks>ECharts default: <c>'#fff'</c>.</remarks>
     public ZRColor? ConnectedBackgroundColor { get => _p1; set => SetProperty(ref _p1, value, "connectedBackgroundColor"); }
     private ToolboxFeatureEmphasisOption? _p2;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
     public ToolboxFeatureEmphasisOption? Emphasis { get => _p2; set => SetProperty(ref _p2, value, "emphasis"); }
     private string?[]? _p3;
-    /// <summary>Gets or sets <c>excludeComponents</c>.</summary>
+    /// <summary>Gets or sets <c>excludeComponents</c>. Components to be excluded when export.</summary>
     /// <remarks>ECharts default: <c>['toolbox']</c>.</remarks>
     public string?[]? ExcludeComponents { get => _p3; set => SetProperty(ref _p3, value, "excludeComponents"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>icon</c>.</summary>
+    /// <summary>Gets or sets <c>icon</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Icon { get => _p4; set => SetProperty(ref _p4, value, "icon"); }
     private OptionDictionary<DisplayState?>? _p5;
     /// <summary>Gets or sets <c>iconStatus</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDictionary<DisplayState?>? IconStatus { get => _p5; set => SetProperty(ref _p5, value, "iconStatus"); }
     private IconStyle? _p6;
-    /// <summary>Gets or sets <c>iconStyle</c>.</summary>
+    /// <summary>Gets or sets <c>iconStyle</c>. The style setting of save as image icon.</summary>
     public IconStyle? IconStyle { get => _p6; set => SetProperty(ref _p6, value, "iconStyle"); }
     private string?[]? _p7;
     /// <summary>Gets or sets <c>lang</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string?[]? Lang { get => _p7; set => SetProperty(ref _p7, value, "lang"); }
     private string? _p8;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name (file stem) to save the image.</summary>
     public string? Name { get => _p8; set => SetProperty(ref _p8, value, "name"); }
     private JsFunction<OnClickSignature>? _p9;
     /// <summary>Gets or sets <c>onclick</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public JsFunction<OnClickSignature>? OnClick { get => _p9; set => SetProperty(ref _p9, value, "onclick"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>pixelRatio</c>.</summary>
+    /// <summary>Gets or sets <c>pixelRatio</c>. Resolution ratio to save image, whose default value is that of the container.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? PixelRatio { get => _p10; set => SetProperty(ref _p10, value, "pixelRatio"); }
     private bool? _p11;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the tool.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p11; set => SetProperty(ref _p11, value, "show"); }
     private string? _p12;
@@ -62,7 +62,7 @@ public sealed partial class ToolboxSaveAsImageFeatureOption : OptionObject
     /// <remarks>ECharts default: <c>'save as image'</c>.</remarks>
     public string? Title { get => _p12; set => SetProperty(ref _p12, value, "title"); }
     private ToolboxSaveAsImageFeatureOptionType? _p13;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. File suffix of the image saved.</summary>
     /// <remarks>ECharts default: <c>'png'</c>.</remarks>
     public ToolboxSaveAsImageFeatureOptionType? Type { get => _p13; set => SetProperty(ref _p13, value, "type"); }
 }

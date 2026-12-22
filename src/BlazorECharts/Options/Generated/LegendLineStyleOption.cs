@@ -14,58 +14,58 @@ namespace BlazorECharts.Options;
 public sealed partial class LegendLineStyleOption : OptionObject
 {
     private LegendBorderCap? _p0;
-    /// <summary>Gets or sets <c>cap</c>.</summary>
+    /// <summary>Gets or sets <c>cap</c>. To specify how to draw the end points of the line.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public LegendBorderCap? Cap { get => _p0; set => SetProperty(ref _p0, value, "cap"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Line color.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public ZRColor? Color { get => _p1; set => SetProperty(ref _p1, value, "color"); }
     private NumberOrInherit? _p2;
-    /// <summary>Gets or sets <c>dashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>dashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public NumberOrInherit? DashOffset { get => _p2; set => SetProperty(ref _p2, value, "dashOffset"); }
     private string? _p3;
-    /// <summary>Gets or sets <c>inactiveColor</c>.</summary>
+    /// <summary>Gets or sets <c>inactiveColor</c>. Legend line stroke color when not selected.</summary>
     /// <remarks>ECharts default: <c>'#ccc'</c>.</remarks>
     public string? InactiveColor { get => _p3; set => SetProperty(ref _p3, value, "inactiveColor"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>inactiveWidth</c>.</summary>
+    /// <summary>Gets or sets <c>inactiveWidth</c>. Legend line stroke width when not selected.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? InactiveWidth { get => _p4; set => SetProperty(ref _p4, value, "inactiveWidth"); }
     private LegendBorderJoin? _p5;
-    /// <summary>Gets or sets <c>join</c>.</summary>
+    /// <summary>Gets or sets <c>join</c>. To determine the shape used to join two line segments where they meet.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public LegendBorderJoin? Join { get => _p5; set => SetProperty(ref _p5, value, "join"); }
     private NumberOrInherit? _p6;
-    /// <summary>Gets or sets <c>miterLimit</c>.</summary>
+    /// <summary>Gets or sets <c>miterLimit</c>. To set the miter limit ratio.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public NumberOrInherit? MiterLimit { get => _p6; set => SetProperty(ref _p6, value, "miterLimit"); }
     private NumberOrInherit? _p7;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of the component.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public NumberOrInherit? Opacity { get => _p7; set => SetProperty(ref _p7, value, "opacity"); }
     private NumberOrInherit? _p8;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public NumberOrInherit? ShadowBlur { get => _p8; set => SetProperty(ref _p8, value, "shadowBlur"); }
     private string? _p9;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p9; set => SetProperty(ref _p9, value, "shadowColor"); }
     private NumberOrInherit? _p10;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrInherit? ShadowOffsetX { get => _p10; set => SetProperty(ref _p10, value, "shadowOffsetX"); }
     private NumberOrInherit? _p11;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrInherit? ShadowOffsetY { get => _p11; set => SetProperty(ref _p11, value, "shadowOffsetY"); }
     private LegendBorderType? _p12;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. Line type.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public LegendBorderType? Type { get => _p12; set => SetProperty(ref _p12, value, "type"); }
     private LegendBorderWidth? _p13;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Line width.</summary>
     /// <remarks>ECharts default: <c>auto</c>.</remarks>
     public LegendBorderWidth? Width { get => _p13; set => SetProperty(ref _p13, value, "width"); }
 }

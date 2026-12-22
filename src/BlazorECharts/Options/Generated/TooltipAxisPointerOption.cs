@@ -14,19 +14,19 @@ namespace BlazorECharts.Options;
 public sealed partial class TooltipAxisPointerOption : OptionObject
 {
     private BooleanOrAuto? _p0;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public BooleanOrAuto? Animation { get => _p0; set => SetProperty(ref _p0, value, "animation"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>200</c>.</remarks>
     public double? AnimationDurationUpdate { get => _p1; set => SetProperty(ref _p1, value, "animationDurationUpdate"); }
     private AnimationEasing? _p2;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>exponentialOut</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p2; set => SetProperty(ref _p2, value, "animationEasingUpdate"); }
     private TooltipAxisPointerOptionAxis? _p3;
-    /// <summary>Gets or sets <c>axis</c>.</summary>
+    /// <summary>Gets or sets <c>axis</c>. The coordinate axis, which could be <c>'x'</c>, <c>'y'</c>, <c>'radius'</c>, or <c>'angle'</c>.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public TooltipAxisPointerOptionAxis? Axis { get => _p3; set => SetProperty(ref _p3, value, "axis"); }
     private CoordinateSystemDataCoord? _p4;
@@ -42,7 +42,7 @@ public sealed partial class TooltipAxisPointerOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p6; set => SetProperty(ref _p6, value, "coordinateSystemUsage"); }
     private TooltipAxisPointerOptionCrossStyle? _p7;
-    /// <summary>Gets or sets <c>crossStyle</c>.</summary>
+    /// <summary>Gets or sets <c>crossStyle</c>. It is valid when axisPointer.type is <c>'cross'</c>.</summary>
     public TooltipAxisPointerOptionCrossStyle? CrossStyle { get => _p7; set => SetProperty(ref _p7, value, "crossStyle"); }
     private HandleOption? _p8;
     /// <summary>Gets or sets <c>handle</c>.</summary>
@@ -53,10 +53,10 @@ public sealed partial class TooltipAxisPointerOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p9; set => SetProperty(ref _p9, value, "id"); }
     private AxisPointerLabelOption? _p10;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label of axisPointer.</summary>
     public AxisPointerLabelOption? Label { get => _p10; set => SetProperty(ref _p10, value, "label"); }
     private LineStyleOption? _p11;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. It is valid when axisPointer.type is <c>'line'</c>.</summary>
     public LineStyleOption? LineStyle { get => _p11; set => SetProperty(ref _p11, value, "lineStyle"); }
     private AxisPointerLink?[]? _p12;
     /// <summary>Gets or sets <c>link</c>.</summary>
@@ -71,14 +71,14 @@ public sealed partial class TooltipAxisPointerOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CommonAxisPointerOptionSeriesDataIndicesItem?[]? SeriesDataIndices { get => _p14; set => SetProperty(ref _p14, value, "seriesDataIndices"); }
     private AreaStyleOption? _p15;
-    /// <summary>Gets or sets <c>shadowStyle</c>.</summary>
+    /// <summary>Gets or sets <c>shadowStyle</c>. It is valid when axisPointer.type is <c>'shadow'</c>.</summary>
     public AreaStyleOption? ShadowStyle { get => _p15; set => SetProperty(ref _p15, value, "shadowStyle"); }
     private BooleanOrAuto? _p16;
     /// <summary>Gets or sets <c>show</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public BooleanOrAuto? Show { get => _p16; set => SetProperty(ref _p16, value, "show"); }
     private bool? _p17;
-    /// <summary>Gets or sets <c>snap</c>.</summary>
+    /// <summary>Gets or sets <c>snap</c>. Whether snap to point automatically.</summary>
     public bool? Snap { get => _p17; set => SetProperty(ref _p17, value, "snap"); }
     private Status? _p18;
     /// <summary>Gets or sets <c>status</c>.</summary>
@@ -97,7 +97,7 @@ public sealed partial class TooltipAxisPointerOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? TriggerTooltip { get => _p21; set => SetProperty(ref _p21, value, "triggerTooltip"); }
     private AxisPointerType? _p22;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. Indicator type.</summary>
     /// <remarks>ECharts default: <c>'line'</c>.</remarks>
     public AxisPointerType? Type { get => _p22; set => SetProperty(ref _p22, value, "type"); }
     private OptionDataValue? _p23;
@@ -105,30 +105,30 @@ public sealed partial class TooltipAxisPointerOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDataValue? Value { get => _p23; set => SetProperty(ref _p23, value, "value"); }
     private double? _p24;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. Z value, which controls order of drawing graphical components.</summary>
     public double? Z { get => _p24; set => SetProperty(ref _p24, value, "z"); }
     private double? _p25;
     /// <summary>Gets or sets <c>zlevel</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Zlevel { get => _p25; set => SetProperty(ref _p25, value, "zlevel"); }
     private AnimationDelay? _p26;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p26; set => SetProperty(ref _p26, value, "animationDelay"); }
     private AnimationDelay? _p27;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p27; set => SetProperty(ref _p27, value, "animationDelayUpdate"); }
     private AnimationDuration? _p28;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p28; set => SetProperty(ref _p28, value, "animationDuration"); }
     private AnimationEasing? _p29;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p29; set => SetProperty(ref _p29, value, "animationEasing"); }
     private double? _p30;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p30; set => SetProperty(ref _p30, value, "animationThreshold"); }
 }

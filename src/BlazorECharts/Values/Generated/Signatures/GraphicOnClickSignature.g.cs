@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>e</c>.</summary>
+/// <summary>Handles a pointer event of a graphic element. Marks a browser callback with the parameters <c>e</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>e</c>: the event: <c>offsetX</c>, <c>offsetY</c>, <c>target</c> and <c>event</c>, the DOM event.</description></item>
+/// </list>
+/// <para>Returns: <c>true</c> to stop the event from bubbling to the parent element.</para>
+/// </remarks>
 public readonly struct GraphicOnClickSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

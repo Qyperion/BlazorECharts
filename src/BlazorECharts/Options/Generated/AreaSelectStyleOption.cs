@@ -14,23 +14,23 @@ namespace BlazorECharts.Options;
 public sealed partial class AreaSelectStyleOption : OptionObject
 {
     private ZRColor? _p0;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color of the select box.</summary>
     /// <remarks>ECharts default: <c>'rgba(160,197,232)'</c>.</remarks>
     public ZRColor? BorderColor { get => _p0; set => SetProperty(ref _p0, value, "borderColor"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width of the select box.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? BorderWidth { get => _p1; set => SetProperty(ref _p1, value, "borderWidth"); }
     private ZRColor? _p2;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Border fill color of the select box.</summary>
     /// <remarks>ECharts default: <c>'rgba(160,197,232)'</c>.</remarks>
     public ZRColor? Color { get => _p2; set => SetProperty(ref _p2, value, "color"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of the select box.</summary>
     /// <remarks>ECharts default: <c>0.3</c>.</remarks>
     public double? Opacity { get => _p3; set => SetProperty(ref _p3, value, "opacity"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of selecting box.</summary>
     /// <remarks>ECharts default: <c>20</c>.</remarks>
     public double? Width { get => _p4; set => SetProperty(ref _p4, value, "width"); }
 }

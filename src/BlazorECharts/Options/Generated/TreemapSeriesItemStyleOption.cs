@@ -18,11 +18,11 @@ public sealed partial class TreemapSeriesItemStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CanvasLineCap? BorderCap { get => _p0; set => SetProperty(ref _p0, value, "borderCap"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. The border color and gap color of a node.</summary>
     /// <remarks>ECharts default: <c>'#fff',</c>.</remarks>
     public ZRColor? BorderColor { get => _p1; set => SetProperty(ref _p1, value, "borderColor"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>borderColorSaturation</c>.</summary>
+    /// <summary>Gets or sets <c>borderColorSaturation</c>. The color saturation of a border or gap.</summary>
     public double? BorderColorSaturation { get => _p2; set => SetProperty(ref _p2, value, "borderColorSaturation"); }
     private double? _p3;
     /// <summary>Gets or sets <c>borderDashOffset</c>.</summary>
@@ -37,7 +37,7 @@ public sealed partial class TreemapSeriesItemStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? BorderMiterLimit { get => _p5; set => SetProperty(ref _p5, value, "borderMiterLimit"); }
     private OneOrMany<double?>? _p6;
-    /// <summary>Gets or sets <c>borderRadius</c>.</summary>
+    /// <summary>Gets or sets <c>borderRadius</c>. Border radius.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public OneOrMany<double?>? BorderRadius { get => _p6; set => SetProperty(ref _p6, value, "borderRadius"); }
     private ZRLineType? _p7;
@@ -45,11 +45,11 @@ public sealed partial class TreemapSeriesItemStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRLineType? BorderType { get => _p7; set => SetProperty(ref _p7, value, "borderType"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. The border width of a node.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderWidth { get => _p8; set => SetProperty(ref _p8, value, "borderWidth"); }
     private TreemapSeriesItemStyleOptionColor? _p9;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. The color of a node.</summary>
     public TreemapSeriesItemStyleOptionColor? Color { get => _p9; set => SetProperty(ref _p9, value, "color"); }
     private double? _p10;
     /// <summary>Gets or sets <c>colorAlpha</c>.</summary>
@@ -60,27 +60,27 @@ public sealed partial class TreemapSeriesItemStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ColorSaturation { get => _p11; set => SetProperty(ref _p11, value, "colorSaturation"); }
     private StyleDecal? _p12;
-    /// <summary>Gets or sets <c>decal</c>.</summary>
+    /// <summary>Gets or sets <c>decal</c>. The style of the decal pattern.</summary>
     public StyleDecal? Decal { get => _p12; set => SetProperty(ref _p12, value, "decal"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>gapWidth</c>.</summary>
+    /// <summary>Gets or sets <c>gapWidth</c>. Gaps between child nodes.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? GapWidth { get => _p13; set => SetProperty(ref _p13, value, "gapWidth"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of the component.</summary>
     public double? Opacity { get => _p14; set => SetProperty(ref _p14, value, "opacity"); }
     private double? _p15;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     public double? ShadowBlur { get => _p15; set => SetProperty(ref _p15, value, "shadowBlur"); }
     private string? _p16;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p16; set => SetProperty(ref _p16, value, "shadowColor"); }
     private double? _p17;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p17; set => SetProperty(ref _p17, value, "shadowOffsetX"); }
     private double? _p18;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p18; set => SetProperty(ref _p18, value, "shadowOffsetY"); }
 }

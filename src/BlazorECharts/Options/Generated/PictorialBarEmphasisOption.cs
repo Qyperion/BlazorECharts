@@ -14,28 +14,28 @@ namespace BlazorECharts.Options;
 public sealed partial class PictorialBarEmphasisOption : OptionObject
 {
     private BlurScope? _p0;
-    /// <summary>Gets or sets <c>blurScope</c>.</summary>
+    /// <summary>Gets or sets <c>blurScope</c>. The range of fade out when <c>focus</c> is enabled.</summary>
     /// <remarks>ECharts default: <c>'coordinateSystem'</c>.</remarks>
     public BlurScope? BlurScope { get => _p0; set => SetProperty(ref _p0, value, "blurScope"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. Whether to disable the emphasis state.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p1; set => SetProperty(ref _p1, value, "disabled"); }
     private EmphasisFocus? _p2;
-    /// <summary>Gets or sets <c>focus</c>.</summary>
+    /// <summary>Gets or sets <c>focus</c>. When the data is highlighted, whether to fade out of other data to focus the highlighted.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public EmphasisFocus? Focus { get => _p2; set => SetProperty(ref _p2, value, "focus"); }
     private StaticItemStyleOption? _p3;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Rectangle style configurations of single data.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p3; set => SetProperty(ref _p3, value, "itemStyle"); }
     private PictorialBarLabelOption? _p4;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label style configurations of single data.</summary>
     public PictorialBarLabelOption? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private bool? _p5;
-    /// <summary>Gets or sets <c>scale</c>.</summary>
+    /// <summary>Gets or sets <c>scale</c>. Whether to enable hover animation.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Scale { get => _p5; set => SetProperty(ref _p5, value, "scale"); }
     private LabelLineOption? _p6;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p6; set => SetProperty(ref _p6, value, "labelLine"); }
 }

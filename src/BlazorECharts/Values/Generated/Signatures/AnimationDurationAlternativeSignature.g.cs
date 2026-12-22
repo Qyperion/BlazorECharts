@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>idx</c>.</summary>
+/// <summary>Computes the duration of the animation of a data item. Marks a browser callback with the parameters <c>idx</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>idx</c>: the index of the item.</description></item>
+/// </list>
+/// <para>Returns: milliseconds.</para>
+/// </remarks>
 public readonly struct AnimationDurationAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

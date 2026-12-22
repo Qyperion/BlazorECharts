@@ -2,7 +2,15 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>sourceVal</c>, <c>sourceAxisInfo</c>, <c>targetAxisInfo</c>.</summary>
+/// <summary>Maps the pointer value of one linked axis to another. Marks a browser callback with the parameters <c>sourceVal</c>, <c>sourceAxisInfo</c>, <c>targetAxisInfo</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>sourceVal</c>: the value on the axis under the pointer.</description></item>
+/// <item><description><c>sourceAxisInfo</c>: <c>{ axisDim, axisId, axisName, axisIndex }</c> of that axis.</description></item>
+/// <item><description><c>targetAxisInfo</c>: the same of the axis to move.</description></item>
+/// </list>
+/// <para>Returns: the value on the target axis.</para>
+/// </remarks>
 public readonly struct AxisPointerLinkMapperSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

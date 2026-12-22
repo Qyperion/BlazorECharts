@@ -14,10 +14,10 @@ namespace BlazorECharts.Options;
 public sealed partial class EffectScatterDataItemOption : OptionObject
 {
     private EffectScatterDataItemOptionBlur? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state of the specified single data.</summary>
     public EffectScatterDataItemOptionBlur? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private EffectScatterDataItemOptionEmphasis? _p1;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of the specified single data.</summary>
     public EffectScatterDataItemOptionEmphasis? Emphasis { get => _p1; set => SetProperty(ref _p1, value, "emphasis"); }
     private StaticItemStyleOption? _p2;
     /// <summary>Gets or sets <c>itemStyle</c>.</summary>
@@ -34,25 +34,25 @@ public sealed partial class EffectScatterDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public RippleEffectOption? RippleEffect { get => _p5; set => SetProperty(ref _p5, value, "rippleEffect"); }
     private EffectScatterDataItemOptionSelect? _p6;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of the specified single data.</summary>
     public EffectScatterDataItemOptionSelect? Select { get => _p6; set => SetProperty(ref _p6, value, "select"); }
     private string? _p7;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. Symbol of single data.</summary>
     /// <remarks>ECharts default: <c>'circle'</c>.</remarks>
     public string? Symbol { get => _p7; set => SetProperty(ref _p7, value, "symbol"); }
     private bool? _p8;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether to keep aspect for symbols in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p8; set => SetProperty(ref _p8, value, "symbolKeepAspect"); }
     private NumberOrStringOneOrMany? _p9;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Offset of single data symbol relative to original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public NumberOrStringOneOrMany? SymbolOffset { get => _p9; set => SetProperty(ref _p9, value, "symbolOffset"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotate degree of single data symbol.</summary>
     public double? SymbolRotate { get => _p10; set => SetProperty(ref _p10, value, "symbolRotate"); }
     private OneOrMany<double?>? _p11;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Single data symbol size.</summary>
     /// <remarks>ECharts default: <c>4</c>.</remarks>
     public OneOrMany<double?>? SymbolSize { get => _p11; set => SetProperty(ref _p11, value, "symbolSize"); }
     private OptionDataItemValue? _p12;
@@ -60,9 +60,9 @@ public sealed partial class EffectScatterDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDataItemValue? Value { get => _p12; set => SetProperty(ref _p12, value, "value"); }
     private LabelLineOption? _p13;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p13; set => SetProperty(ref _p13, value, "labelLine"); }
     private TooltipOption? _p14;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p14; set => SetProperty(ref _p14, value, "tooltip"); }
 }

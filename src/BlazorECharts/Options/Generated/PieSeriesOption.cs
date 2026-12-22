@@ -16,47 +16,47 @@ public sealed partial class PieSeriesOption : SeriesOption
     /// <summary>Creates the pie series.</summary>
     public PieSeriesOption() : base("pie") { }
     private bool? _p0;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Animation { get => _p0; set => SetProperty(ref _p0, value, "animation"); }
     private AnimationDelay? _p1;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p1; set => SetProperty(ref _p1, value, "animationDelay"); }
     private AnimationDelay? _p2;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p2; set => SetProperty(ref _p2, value, "animationDelayUpdate"); }
     private AnimationDuration? _p3;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p3; set => SetProperty(ref _p3, value, "animationDuration"); }
     private AnimationDuration? _p4;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p4; set => SetProperty(ref _p4, value, "animationDurationUpdate"); }
     private AnimationEasing? _p5;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p5; set => SetProperty(ref _p5, value, "animationEasing"); }
     private AnimationEasing? _p6;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p6; set => SetProperty(ref _p6, value, "animationEasingUpdate"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p7; set => SetProperty(ref _p7, value, "animationThreshold"); }
     private AnimationType? _p8;
-    /// <summary>Gets or sets <c>animationType</c>.</summary>
+    /// <summary>Gets or sets <c>animationType</c>. Initial animation type.</summary>
     /// <remarks>ECharts default: <c>'expansion'</c>.</remarks>
     public AnimationType? AnimationType { get => _p8; set => SetProperty(ref _p8, value, "animationType"); }
     private PieSeriesOptionAnimationTypeUpdate? _p9;
-    /// <summary>Gets or sets <c>animationTypeUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationTypeUpdate</c>. Animation type when data updates.</summary>
     /// <remarks>ECharts default: <c>'transition'</c>.</remarks>
     public PieSeriesOptionAnimationTypeUpdate? AnimationTypeUpdate { get => _p9; set => SetProperty(ref _p9, value, "animationTypeUpdate"); }
     private bool? _p10;
-    /// <summary>Gets or sets <c>avoidLabelOverlap</c>.</summary>
+    /// <summary>Gets or sets <c>avoidLabelOverlap</c>. Whether to enable the strategy to avoid labels overlap.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? AvoidLabelOverlap { get => _p10; set => SetProperty(ref _p10, value, "avoidLabelOverlap"); }
     private string? _p11;
@@ -64,26 +64,26 @@ public sealed partial class PieSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? BlendMode { get => _p11; set => SetProperty(ref _p11, value, "blendMode"); }
     private PieSeriesOptionBlur? _p12;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public PieSeriesOptionBlur? Blur { get => _p12; set => SetProperty(ref _p12, value, "blur"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between pie series and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Bottom { get => _p13; set => SetProperty(ref _p13, value, "bottom"); }
     private NumberOrString? _p14;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p14; set => SetProperty(ref _p14, value, "calendarId"); }
     private double? _p15;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p15; set => SetProperty(ref _p15, value, "calendarIndex"); }
     private NumberOrStringOneOrMany? _p16;
-    /// <summary>Gets or sets <c>center</c>.</summary>
+    /// <summary>Gets or sets <c>center</c>. Center position of Pie chart, the first of which is the horizontal position, and the second is the vertical position.</summary>
     /// <remarks>ECharts default: <c>['50%', '50%']</c>.</remarks>
     public NumberOrStringOneOrMany? Center { get => _p16; set => SetProperty(ref _p16, value, "center"); }
     private bool? _p17;
-    /// <summary>Gets or sets <c>clockwise</c>.</summary>
+    /// <summary>Gets or sets <c>clockwise</c>. Whether the layout of sectors of pie chart is clockwise.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Clockwise { get => _p17; set => SetProperty(ref _p17, value, "clockwise"); }
     private ZRColorOneOrMany? _p18;
@@ -91,7 +91,7 @@ public sealed partial class PieSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColorOneOrMany? Color { get => _p18; set => SetProperty(ref _p18, value, "color"); }
     private ColorBy? _p19;
-    /// <summary>Gets or sets <c>colorBy</c>.</summary>
+    /// <summary>Gets or sets <c>colorBy</c>. The policy to take color from option.color.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public ColorBy? ColorBy { get => _p19; set => SetProperty(ref _p19, value, "colorBy"); }
     private ZRColor?[]?[]? _p20;
@@ -99,59 +99,59 @@ public sealed partial class PieSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p20; set => SetProperty(ref _p20, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p21;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p21; set => SetProperty(ref _p21, value, "coord"); }
     private string? _p22;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-pie</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p22; set => SetProperty(ref _p22, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p23;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-pie</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p23; set => SetProperty(ref _p23, value, "coordinateSystemUsage"); }
     private string? _p24;
-    /// <summary>Gets or sets <c>cursor</c>.</summary>
+    /// <summary>Gets or sets <c>cursor</c>. The mouse style when mouse hovers over an element, the same as <c>cursor</c> property in <c>CSS</c>.</summary>
     /// <remarks>ECharts default: <c>pointer</c>.</remarks>
     public string? Cursor { get => _p24; set => SetProperty(ref _p24, value, "cursor"); }
     private PieSeriesOptionDataItem?[]? _p25;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Data array of series, which can be a single data value.</summary>
     public PieSeriesOptionDataItem?[]? Data { get => _p25; set => SetProperty(ref _p25, value, "data"); }
     private NumberOrString? _p26;
-    /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>dataGroupId</c>. A group ID assigned to all data items in the series.</summary>
     public NumberOrString? DataGroupId { get => _p26; set => SetProperty(ref _p26, value, "dataGroupId"); }
     private NumberOrString? _p27;
-    /// <summary>Gets or sets <c>datasetId</c>.</summary>
+    /// <summary>Gets or sets <c>datasetId</c>. If series.data is not specified, and dataset exists, the series will use <c>dataset</c>.</summary>
     public NumberOrString? DatasetId { get => _p27; set => SetProperty(ref _p27, value, "datasetId"); }
     private double? _p28;
-    /// <summary>Gets or sets <c>datasetIndex</c>.</summary>
+    /// <summary>Gets or sets <c>datasetIndex</c>. If series.data is not specified, and dataset exists, the series will use <c>dataset</c>.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? DatasetIndex { get => _p28; set => SetProperty(ref _p28, value, "datasetIndex"); }
     private DimensionDefinitionLoose?[]? _p29;
-    /// <summary>Gets or sets <c>dimensions</c>.</summary>
+    /// <summary>Gets or sets <c>dimensions</c>. <c>dimensions</c> can be used to define dimension info for <c>series.data</c> or <c>dataset.source</c>.</summary>
     public DimensionDefinitionLoose?[]? Dimensions { get => _p29; set => SetProperty(ref _p29, value, "dimensions"); }
     private PieSeriesOptionEmphasis? _p30;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public PieSeriesOptionEmphasis? Emphasis { get => _p30; set => SetProperty(ref _p30, value, "emphasis"); }
     private StaticPieItemStyleOption? _p31;
-    /// <summary>Gets or sets <c>emptyCircleStyle</c>.</summary>
+    /// <summary>Gets or sets <c>emptyCircleStyle</c>. Style of circle placeholder.</summary>
     public StaticPieItemStyleOption? EmptyCircleStyle { get => _p31; set => SetProperty(ref _p31, value, "emptyCircleStyle"); }
     private OptionEncode? _p32;
-    /// <summary>Gets or sets <c>encode</c>.</summary>
+    /// <summary>Gets or sets <c>encode</c>. Define what is encoded to for each dimension of <c>data</c>.</summary>
     public OptionEncode? Encode { get => _p32; set => SetProperty(ref _p32, value, "encode"); }
     private NumberOrAuto? _p33;
-    /// <summary>Gets or sets <c>endAngle</c>.</summary>
+    /// <summary>Gets or sets <c>endAngle</c>. The end angle, the default value is <c>'auto'</c>.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrAuto? EndAngle { get => _p33; set => SetProperty(ref _p33, value, "endAngle"); }
     private NumberOrString? _p34;
-    /// <summary>Gets or sets <c>geoId</c>.</summary>
+    /// <summary>Gets or sets <c>geoId</c>. The id of the geographic coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? GeoId { get => _p34; set => SetProperty(ref _p34, value, "geoId"); }
     private double? _p35;
-    /// <summary>Gets or sets <c>geoIndex</c>.</summary>
+    /// <summary>Gets or sets <c>geoIndex</c>. The index of the geographic coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? GeoIndex { get => _p35; set => SetProperty(ref _p35, value, "geoIndex"); }
     private NumberOrString? _p36;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of pie series.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Height { get => _p36; set => SetProperty(ref _p36, value, "height"); }
     private double? _p37;
@@ -159,62 +159,62 @@ public sealed partial class PieSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p37; set => SetProperty(ref _p37, value, "hoverLayerThreshold"); }
     private NumberOrString? _p38;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p38; set => SetProperty(ref _p38, value, "id"); }
     private PieItemStyleOption? _p39;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of , <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public PieItemStyleOption? ItemStyle { get => _p39; set => SetProperty(ref _p39, value, "itemStyle"); }
     private PieLabelOption? _p40;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Text label of pie chart, to explain some data information about graphic item like value, name and so on.</summary>
     public PieLabelOption? Label { get => _p40; set => SetProperty(ref _p40, value, "label"); }
     private LabelLayout? _p41;
-    /// <summary>Gets or sets <c>labelLayout</c>.</summary>
+    /// <summary>Gets or sets <c>labelLayout</c>. Unified layout configuration of labels.</summary>
     public LabelLayout? LabelLayout { get => _p41; set => SetProperty(ref _p41, value, "labelLayout"); }
     private PieLabelLineOption? _p42;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. The style of visual guide line.</summary>
     public PieLabelLineOption? LabelLine { get => _p42; set => SetProperty(ref _p42, value, "labelLine"); }
     private NumberOrString? _p43;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between pie series and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Left { get => _p43; set => SetProperty(ref _p43, value, "left"); }
     private bool? _p44;
-    /// <summary>Gets or sets <c>legendHoverLink</c>.</summary>
+    /// <summary>Gets or sets <c>legendHoverLink</c>. Whether to enable highlighting chart when legend is being hovered.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? LegendHoverLink { get => _p44; set => SetProperty(ref _p44, value, "legendHoverLink"); }
     private MarkAreaOption? _p45;
-    /// <summary>Gets or sets <c>markArea</c>.</summary>
+    /// <summary>Gets or sets <c>markArea</c>. Used to mark an area in chart.</summary>
     public MarkAreaOption? MarkArea { get => _p45; set => SetProperty(ref _p45, value, "markArea"); }
     private MarkLineOption? _p46;
-    /// <summary>Gets or sets <c>markLine</c>.</summary>
+    /// <summary>Gets or sets <c>markLine</c>. Use a line in the chart to illustrate.</summary>
     public MarkLineOption? MarkLine { get => _p46; set => SetProperty(ref _p46, value, "markLine"); }
     private MarkPointOption? _p47;
-    /// <summary>Gets or sets <c>markPoint</c>.</summary>
+    /// <summary>Gets or sets <c>markPoint</c>. Mark point in a chart.</summary>
     public MarkPointOption? MarkPoint { get => _p47; set => SetProperty(ref _p47, value, "markPoint"); }
     private NumberOrString? _p48;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p48; set => SetProperty(ref _p48, value, "matrixId"); }
     private double? _p49;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p49; set => SetProperty(ref _p49, value, "matrixIndex"); }
     private double? _p50;
-    /// <summary>Gets or sets <c>minAngle</c>.</summary>
+    /// <summary>Gets or sets <c>minAngle</c>. The minimum angle of sector (0 ~ 360).</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MinAngle { get => _p50; set => SetProperty(ref _p50, value, "minAngle"); }
     private double? _p51;
-    /// <summary>Gets or sets <c>minShowLabelAngle</c>.</summary>
+    /// <summary>Gets or sets <c>minShowLabelAngle</c>. If a sector is less than this angle (0 ~ 360), label and labelLine will not be displayed.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MinShowLabelAngle { get => _p51; set => SetProperty(ref _p51, value, "minShowLabelAngle"); }
     private NumberOrString? _p52;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p52; set => SetProperty(ref _p52, value, "name"); }
     private double? _p53;
-    /// <summary>Gets or sets <c>padAngle</c>.</summary>
+    /// <summary>Gets or sets <c>padAngle</c>. The interval angle between the sectors (0 ~ 360).</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? PadAngle { get => _p53; set => SetProperty(ref _p53, value, "padAngle"); }
     private double? _p54;
-    /// <summary>Gets or sets <c>percentPrecision</c>.</summary>
+    /// <summary>Gets or sets <c>percentPrecision</c>. The precision of the percentage value.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? PercentPrecision { get => _p54; set => SetProperty(ref _p54, value, "percentPrecision"); }
     private Progressive? _p55;
@@ -230,42 +230,42 @@ public sealed partial class PieSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ProgressiveThreshold { get => _p57; set => SetProperty(ref _p57, value, "progressiveThreshold"); }
     private NumberOrStringOneOrMany? _p58;
-    /// <summary>Gets or sets <c>radius</c>.</summary>
+    /// <summary>Gets or sets <c>radius</c>. Radius of Pie chart.</summary>
     /// <remarks>ECharts default: <c>[0, '75%']</c>.</remarks>
     public NumberOrStringOneOrMany? Radius { get => _p58; set => SetProperty(ref _p58, value, "radius"); }
     private NumberOrString? _p59;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between pie series and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Right { get => _p59; set => SetProperty(ref _p59, value, "right"); }
     private PieSeriesOptionRoseType? _p60;
-    /// <summary>Gets or sets <c>roseType</c>.</summary>
+    /// <summary>Gets or sets <c>roseType</c>. Whether to show as Nightingale chart, which distinguishs data through radius.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public PieSeriesOptionRoseType? RoseType { get => _p60; set => SetProperty(ref _p60, value, "roseType"); }
     private PieSeriesOptionSelect? _p61;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Configurations of select state.</summary>
     public PieSeriesOptionSelect? Select { get => _p61; set => SetProperty(ref _p61, value, "select"); }
     private SelectedMap? _p62;
     /// <summary>Gets or sets <c>selectedMap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SelectedMap? SelectedMap { get => _p62; set => SetProperty(ref _p62, value, "selectedMap"); }
     private SeriesSelectedMode? _p63;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected mode.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public SeriesSelectedMode? SelectedMode { get => _p63; set => SetProperty(ref _p63, value, "selectedMode"); }
     private double? _p64;
-    /// <summary>Gets or sets <c>selectedOffset</c>.</summary>
+    /// <summary>Gets or sets <c>selectedOffset</c>. The offset distance of selected sector.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? SelectedOffset { get => _p64; set => SetProperty(ref _p64, value, "selectedOffset"); }
     private SeriesLayoutBy? _p65;
-    /// <summary>Gets or sets <c>seriesLayoutBy</c>.</summary>
+    /// <summary>Gets or sets <c>seriesLayoutBy</c>. When dataset is used, <c>seriesLayoutBy</c> specifies whether the column or the row of <c>dataset</c> is mapped to the series, namely, the series is "layout" on columns or rows.</summary>
     /// <remarks>ECharts default: <c>'column'</c>.</remarks>
     public SeriesLayoutBy? SeriesLayoutBy { get => _p65; set => SetProperty(ref _p65, value, "seriesLayoutBy"); }
     private bool? _p66;
-    /// <summary>Gets or sets <c>showEmptyCircle</c>.</summary>
+    /// <summary>Gets or sets <c>showEmptyCircle</c>. If display an placeholder circle when there is no data.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? ShowEmptyCircle { get => _p66; set => SetProperty(ref _p66, value, "showEmptyCircle"); }
     private bool? _p67;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p67; set => SetProperty(ref _p67, value, "silent"); }
     private OptionSourceHeader? _p68;
@@ -273,7 +273,7 @@ public sealed partial class PieSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionSourceHeader? SourceHeader { get => _p68; set => SetProperty(ref _p68, value, "sourceHeader"); }
     private double? _p69;
-    /// <summary>Gets or sets <c>startAngle</c>.</summary>
+    /// <summary>Gets or sets <c>startAngle</c>. The start angle, which range is [0, 360].</summary>
     /// <remarks>ECharts default: <c>90</c>.</remarks>
     public double? StartAngle { get => _p69; set => SetProperty(ref _p69, value, "startAngle"); }
     private AnimationOption? _p70;
@@ -281,21 +281,21 @@ public sealed partial class PieSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? StateAnimation { get => _p70; set => SetProperty(ref _p70, value, "stateAnimation"); }
     private bool? _p71;
-    /// <summary>Gets or sets <c>stillShowZeroSum</c>.</summary>
+    /// <summary>Gets or sets <c>stillShowZeroSum</c>. Whether to show sector when all data are zero.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? StillShowZeroSum { get => _p71; set => SetProperty(ref _p71, value, "stillShowZeroSum"); }
     private SeriesTooltipOption? _p72;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series.</summary>
     public SeriesTooltipOption? Tooltip { get => _p72; set => SetProperty(ref _p72, value, "tooltip"); }
     private NumberOrString? _p73;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between pie series and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Top { get => _p73; set => SetProperty(ref _p73, value, "top"); }
     private UniversalTransition? _p74;
-    /// <summary>Gets or sets <c>universalTransition</c>.</summary>
+    /// <summary>Gets or sets <c>universalTransition</c>. Configuration related to universal transition animation.</summary>
     public UniversalTransition? UniversalTransition { get => _p74; set => SetProperty(ref _p74, value, "universalTransition"); }
     private NumberOrString? _p75;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of pie series.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Width { get => _p75; set => SetProperty(ref _p75, value, "width"); }
     private NumberOrString? _p76;
@@ -315,11 +315,11 @@ public sealed partial class PieSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? YAxisIndex { get => _p79; set => SetProperty(ref _p79, value, "yAxisIndex"); }
     private double? _p80;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p80; set => SetProperty(ref _p80, value, "z"); }
     private double? _p81;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p81; set => SetProperty(ref _p81, value, "zlevel"); }
 }

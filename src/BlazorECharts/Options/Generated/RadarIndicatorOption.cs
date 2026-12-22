@@ -18,16 +18,16 @@ public sealed partial class RadarIndicatorOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public RadarIndicatorOptionAxisType? AxisType { get => _p0; set => SetProperty(ref _p0, value, "axisType"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Specify a color of the indicator.</summary>
     public string? Color { get => _p1; set => SetProperty(ref _p1, value, "color"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>max</c>.</summary>
+    /// <summary>Gets or sets <c>max</c>. The maximum value of indicator.</summary>
     public double? Max { get => _p2; set => SetProperty(ref _p2, value, "max"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>min</c>.</summary>
+    /// <summary>Gets or sets <c>min</c>. The minimum value of indicator.</summary>
     public double? Min { get => _p3; set => SetProperty(ref _p3, value, "min"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Indicator's name.</summary>
     public string? Name { get => _p4; set => SetProperty(ref _p4, value, "name"); }
     private string? _p5;
     /// <summary>Gets or sets <c>text</c>.</summary>

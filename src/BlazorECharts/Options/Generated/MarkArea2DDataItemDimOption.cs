@@ -21,19 +21,19 @@ public sealed partial class MarkArea2DDataItemDimOption : OptionObject
     /// <summary>Gets or sets <c>blur</c>.</summary>
     public MarkAreaStateOption? Blur { get => _p1; set => SetProperty(ref _p1, value, "blur"); }
     private OptionDataValue?[]? _p2;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. The format is [start coordinate, end coordinate], where the coordinate system can be <c>x</c>, <c>y</c> on cartesian, or <c>radius</c>, <c>angle</c> on polar.</summary>
     public OptionDataValue?[]? Coord { get => _p2; set => SetProperty(ref _p2, value, "coord"); }
     private MarkArea2DDataItemDimOptionEmphasis? _p3;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
     public MarkArea2DDataItemDimOptionEmphasis? Emphasis { get => _p3; set => SetProperty(ref _p3, value, "emphasis"); }
     private StaticItemStyleOption? _p4;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Style of the item.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p4; set => SetProperty(ref _p4, value, "itemStyle"); }
     private SeriesLabelOption? _p5;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label style of the item.</summary>
     public SeriesLabelOption? Label { get => _p5; set => SetProperty(ref _p5, value, "label"); }
     private string? _p6;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name of the marker, which will display as a label.</summary>
     /// <remarks>ECharts default: <c>''</c>.</remarks>
     public string? Name { get => _p6; set => SetProperty(ref _p6, value, "name"); }
     private OptionDataValue? _p7;
@@ -49,32 +49,32 @@ public sealed partial class MarkArea2DDataItemDimOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MarkArea2DDataItemDimOptionSelect? Select { get => _p9; set => SetProperty(ref _p9, value, "select"); }
     private MarkerStatisticType? _p10;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. Specify this item is on min or max or average value.</summary>
     public MarkerStatisticType? Type { get => _p10; set => SetProperty(ref _p10, value, "type"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Value of the item, not necessary.</summary>
     public NumberOrString? Value { get => _p11; set => SetProperty(ref _p11, value, "value"); }
     private string? _p12;
-    /// <summary>Gets or sets <c>valueDim</c>.</summary>
+    /// <summary>Gets or sets <c>valueDim</c>. Specify the dimension on which min, max, average are calculated, available when type used.</summary>
     public string? ValueDim { get => _p12; set => SetProperty(ref _p12, value, "valueDim"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>valueIndex</c>.</summary>
+    /// <summary>Gets or sets <c>valueIndex</c>. Specify the dimension on which min, max, average are calculated, available when type used.</summary>
     public double? ValueIndex { get => _p13; set => SetProperty(ref _p13, value, "valueIndex"); }
     private NumberOrString? _p14;
-    /// <summary>Gets or sets <c>x</c>.</summary>
+    /// <summary>Gets or sets <c>x</c>. X value on screen coordinate system, can be pixel number (like <c>5</c>), or percent value (like <c>'20%'</c>).</summary>
     public NumberOrString? X { get => _p14; set => SetProperty(ref _p14, value, "x"); }
     private OptionDataValue? _p15;
     /// <summary>Gets or sets <c>xAxis</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDataValue? XAxis { get => _p15; set => SetProperty(ref _p15, value, "xAxis"); }
     private NumberOrString? _p16;
-    /// <summary>Gets or sets <c>y</c>.</summary>
+    /// <summary>Gets or sets <c>y</c>. Y value on screen coordinate system, can be pixel number (like <c>5</c>), or percent value (like <c>'20%'</c>).</summary>
     public NumberOrString? Y { get => _p16; set => SetProperty(ref _p16, value, "y"); }
     private OptionDataValue? _p17;
     /// <summary>Gets or sets <c>yAxis</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDataValue? YAxis { get => _p17; set => SetProperty(ref _p17, value, "yAxis"); }
     private double? _p18;
-    /// <summary>Gets or sets <c>z2</c>.</summary>
+    /// <summary>Gets or sets <c>z2</c>. Specify the relationship of overlap between graphic elements.</summary>
     public double? Z2 { get => _p18; set => SetProperty(ref _p18, value, "z2"); }
 }

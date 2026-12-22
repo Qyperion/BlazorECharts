@@ -14,22 +14,22 @@ namespace BlazorECharts.Options;
 public sealed partial class MatrixCornerOption : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>cursor</c>.</summary>
+    /// <summary>Gets or sets <c>cursor</c>. Mouse cursor when hovering on the cell.</summary>
     public string? Cursor { get => _p0; set => SetProperty(ref _p0, value, "cursor"); }
     private MatrixBodyCornerCellOption?[]? _p1;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Only specify some special cell definitions for Corner cells.</summary>
     public MatrixBodyCornerCellOption?[]? Data { get => _p1; set => SetProperty(ref _p1, value, "data"); }
     private StaticItemStyleOption? _p2;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of Corner cells, <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p2; set => SetProperty(ref _p2, value, "itemStyle"); }
     private MatrixLabelOption? _p3;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Text label of Corner cells, to explain some data information about graphic item like value, name and so on.</summary>
     public MatrixLabelOption? Label { get => _p3; set => SetProperty(ref _p3, value, "label"); }
     private bool? _p4;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p4; set => SetProperty(ref _p4, value, "silent"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>z2</c>.</summary>
+    /// <summary>Gets or sets <c>z2</c>. Specify the z-index (z-order) of the cell.</summary>
     public double? Z2 { get => _p5; set => SetProperty(ref _p5, value, "z2"); }
 }

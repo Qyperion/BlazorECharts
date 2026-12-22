@@ -14,22 +14,22 @@ namespace BlazorECharts.Options;
 public sealed partial class GraphicSectorShape : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>clockwise</c>.</summary>
+    /// <summary>Gets or sets <c>clockwise</c>. Whether draw clockwise.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Clockwise { get => _p0; set => SetProperty(ref _p0, value, "clockwise"); }
     private OneOrMany<double?>? _p1;
-    /// <summary>Gets or sets <c>cornerRadius</c>.</summary>
+    /// <summary>Gets or sets <c>cornerRadius</c>. The corner radius of the sector.</summary>
     public OneOrMany<double?>? CornerRadius { get => _p1; set => SetProperty(ref _p1, value, "cornerRadius"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>cx</c>.</summary>
+    /// <summary>Gets or sets <c>cx</c>. The x value of the center of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Cx { get => _p2; set => SetProperty(ref _p2, value, "cx"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>cy</c>.</summary>
+    /// <summary>Gets or sets <c>cy</c>. The y value of the center of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Cy { get => _p3; set => SetProperty(ref _p3, value, "cy"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>endAngle</c>.</summary>
+    /// <summary>Gets or sets <c>endAngle</c>. End angle, in radian.</summary>
     /// <remarks>ECharts default: <c>Math.PI * 2</c>.</remarks>
     public double? EndAngle { get => _p4; set => SetProperty(ref _p4, value, "endAngle"); }
     private AnimationOption? _p5;
@@ -49,19 +49,19 @@ public sealed partial class GraphicSectorShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GraphicSectorShapeEnterFrom? LeaveTo { get => _p8; set => SetProperty(ref _p8, value, "leaveTo"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>r</c>.</summary>
+    /// <summary>Gets or sets <c>r</c>. Outside radius.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? R { get => _p9; set => SetProperty(ref _p9, value, "r"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>r0</c>.</summary>
+    /// <summary>Gets or sets <c>r0</c>. Inside radius.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? R0 { get => _p10; set => SetProperty(ref _p10, value, "r0"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>startAngle</c>.</summary>
+    /// <summary>Gets or sets <c>startAngle</c>. Start angle, in radian.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? StartAngle { get => _p11; set => SetProperty(ref _p11, value, "startAngle"); }
     private GraphicSectorShapeTransition? _p12;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. Can be a single property name or an array of property names.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public GraphicSectorShapeTransition? Transition { get => _p12; set => SetProperty(ref _p12, value, "transition"); }
     private AnimationOption? _p13;

@@ -14,11 +14,11 @@ namespace BlazorECharts.Options;
 public sealed partial class GeneralOption : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>withTitle</c>.</summary>
+    /// <summary>Gets or sets <c>withTitle</c>. If the chart exists title.text, then <c>withTitle</c> is used.</summary>
     /// <remarks>ECharts default: <c>'This is a chart about "{title}".'</c>.</remarks>
     public string? WithTitle { get => _p0; set => SetProperty(ref _p0, value, "withTitle"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>withoutTitle</c>.</summary>
+    /// <summary>Gets or sets <c>withoutTitle</c>. If the chart does not have title.text, then <c>withoutTitle</c> is used.</summary>
     /// <remarks>ECharts default: <c>'This is a chart,'</c>.</remarks>
     public string? WithoutTitle { get => _p1; set => SetProperty(ref _p1, value, "withoutTitle"); }
 }

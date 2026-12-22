@@ -26,33 +26,33 @@ public sealed partial class CommonAxisPointerOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p2; set => SetProperty(ref _p2, value, "animationEasingUpdate"); }
     private HandleOption? _p3;
-    /// <summary>Gets or sets <c>handle</c>.</summary>
+    /// <summary>Gets or sets <c>handle</c>. A button used to drag axisPointer.</summary>
     public HandleOption? Handle { get => _p3; set => SetProperty(ref _p3, value, "handle"); }
     private AxisPointerLabelOption? _p4;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label of axisPointer.</summary>
     public AxisPointerLabelOption? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private LineStyleOption? _p5;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. It is valid when axisPointer.type is <c>'line'</c>.</summary>
     public LineStyleOption? LineStyle { get => _p5; set => SetProperty(ref _p5, value, "lineStyle"); }
     private CommonAxisPointerOptionSeriesDataIndicesItem?[]? _p6;
     /// <summary>Gets or sets <c>seriesDataIndices</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CommonAxisPointerOptionSeriesDataIndicesItem?[]? SeriesDataIndices { get => _p6; set => SetProperty(ref _p6, value, "seriesDataIndices"); }
     private AreaStyleOption? _p7;
-    /// <summary>Gets or sets <c>shadowStyle</c>.</summary>
+    /// <summary>Gets or sets <c>shadowStyle</c>. It is valid when axisPointer.type is <c>'shadow'</c>.</summary>
     public AreaStyleOption? ShadowStyle { get => _p7; set => SetProperty(ref _p7, value, "shadowStyle"); }
     private BooleanOrAuto? _p8;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. axisPointer will not be displayed by default.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public BooleanOrAuto? Show { get => _p8; set => SetProperty(ref _p8, value, "show"); }
     private bool? _p9;
-    /// <summary>Gets or sets <c>snap</c>.</summary>
+    /// <summary>Gets or sets <c>snap</c>. Whether snap to point automatically.</summary>
     public bool? Snap { get => _p9; set => SetProperty(ref _p9, value, "snap"); }
     private Status? _p10;
-    /// <summary>Gets or sets <c>status</c>.</summary>
+    /// <summary>Gets or sets <c>status</c>. Current status, can be <c>'show'</c> or <c>'hide'</c>.</summary>
     public Status? Status { get => _p10; set => SetProperty(ref _p10, value, "status"); }
     private bool? _p11;
-    /// <summary>Gets or sets <c>triggerEmphasis</c>.</summary>
+    /// <summary>Gets or sets <c>triggerEmphasis</c>. Whether to trigger emphasis of series.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? TriggerEmphasis { get => _p11; set => SetProperty(ref _p11, value, "triggerEmphasis"); }
     private AxisPointerTriggerOn? _p12;
@@ -60,18 +60,18 @@ public sealed partial class CommonAxisPointerOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AxisPointerTriggerOn? TriggerOn { get => _p12; set => SetProperty(ref _p12, value, "triggerOn"); }
     private bool? _p13;
-    /// <summary>Gets or sets <c>triggerTooltip</c>.</summary>
+    /// <summary>Gets or sets <c>triggerTooltip</c>. Whether to trigger tooltip.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? TriggerTooltip { get => _p13; set => SetProperty(ref _p13, value, "triggerTooltip"); }
     private CommonAxisPointerOptionType? _p14;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. Indicator type.</summary>
     /// <remarks>ECharts default: <c>'line'</c>.</remarks>
     public CommonAxisPointerOptionType? Type { get => _p14; set => SetProperty(ref _p14, value, "type"); }
     private OptionDataValue? _p15;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Current value.</summary>
     public OptionDataValue? Value { get => _p15; set => SetProperty(ref _p15, value, "value"); }
     private double? _p16;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. Z value, which controls order of drawing graphical components.</summary>
     public double? Z { get => _p16; set => SetProperty(ref _p16, value, "z"); }
     private double? _p17;
     /// <summary>Gets or sets <c>zlevel</c>.</summary>

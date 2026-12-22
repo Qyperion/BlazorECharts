@@ -14,9 +14,9 @@ namespace BlazorECharts.Options;
 public sealed partial class ScaleLimitOption : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>max</c>.</summary>
+    /// <summary>Gets or sets <c>max</c>. Maximum zoom.</summary>
     public double? Max { get => _p0; set => SetProperty(ref _p0, value, "max"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>min</c>.</summary>
+    /// <summary>Gets or sets <c>min</c>. Minimum zoom.</summary>
     public double? Min { get => _p1; set => SetProperty(ref _p1, value, "min"); }
 }

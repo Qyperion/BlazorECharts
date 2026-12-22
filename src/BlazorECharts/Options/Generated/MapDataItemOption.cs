@@ -18,49 +18,49 @@ public sealed partial class MapDataItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MapDataItemOptionBlur? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>childGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>childGroupId</c>. The group ID of the child data of a data item.</summary>
     public NumberOrString? ChildGroupId { get => _p1; set => SetProperty(ref _p1, value, "childGroupId"); }
     private string? _p2;
     /// <summary>Gets or sets <c>cursor</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p2; set => SetProperty(ref _p2, value, "cursor"); }
     private MapDataItemOptionEmphasis? _p3;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of specified region.</summary>
     public MapDataItemOptionEmphasis? Emphasis { get => _p3; set => SetProperty(ref _p3, value, "emphasis"); }
     private NumberOrString? _p4;
-    /// <summary>Gets or sets <c>groupId</c>.</summary>
+    /// <summary>Gets or sets <c>groupId</c>. The group ID of a data item.</summary>
     public NumberOrString? GroupId { get => _p4; set => SetProperty(ref _p4, value, "groupId"); }
     private NumberOrString? _p5;
     /// <summary>Gets or sets <c>id</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p5; set => SetProperty(ref _p5, value, "id"); }
     private StaticGeoItemStyleOption? _p6;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Style of item polygon.</summary>
     public StaticGeoItemStyleOption? ItemStyle { get => _p6; set => SetProperty(ref _p6, value, "itemStyle"); }
     private SeriesLabelOption? _p7;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Text label of , to explain some data information about graphic item like value, name and so on.</summary>
     public SeriesLabelOption? Label { get => _p7; set => SetProperty(ref _p7, value, "label"); }
     private NumberOrString? _p8;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. The name of the map area where the data belongs to, such as <c>'China'</c> or <c>'United Kingdom'</c>.</summary>
     public NumberOrString? Name { get => _p8; set => SetProperty(ref _p8, value, "name"); }
     private MapDataItemOptionSelect? _p9;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of polygon.</summary>
     public MapDataItemOptionSelect? Select { get => _p9; set => SetProperty(ref _p9, value, "select"); }
     private bool? _p10;
-    /// <summary>Gets or sets <c>selected</c>.</summary>
+    /// <summary>Gets or sets <c>selected</c>. Whether the are selected.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Selected { get => _p10; set => SetProperty(ref _p10, value, "selected"); }
     private bool? _p11;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p11; set => SetProperty(ref _p11, value, "silent"); }
     private OptionDataValueNumericOneOrMany? _p12;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. The numerical value of this area.</summary>
     public OptionDataValueNumericOneOrMany? Value { get => _p12; set => SetProperty(ref _p12, value, "value"); }
     private LabelLineOption? _p13;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p13; set => SetProperty(ref _p13, value, "labelLine"); }
     private TooltipOption? _p14;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p14; set => SetProperty(ref _p14, value, "tooltip"); }
 }

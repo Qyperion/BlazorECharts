@@ -14,10 +14,10 @@ namespace BlazorECharts.Options;
 public sealed partial class GraphNodeItemOption : OptionObject
 {
     private GraphNodeStateOption? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state of specified node.</summary>
     public GraphNodeStateOption? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>category</c>.</summary>
+    /// <summary>Gets or sets <c>category</c>. Index of category which the data item belongs to.</summary>
     public NumberOrString? Category { get => _p1; set => SetProperty(ref _p1, value, "category"); }
     private string? _p2;
     /// <summary>Gets or sets <c>cursor</c>.</summary>
@@ -28,54 +28,54 @@ public sealed partial class GraphNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Draggable { get => _p3; set => SetProperty(ref _p3, value, "draggable"); }
     private GraphItemEmphasisOption? _p4;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of specified node.</summary>
     public GraphItemEmphasisOption? Emphasis { get => _p4; set => SetProperty(ref _p4, value, "emphasis"); }
     private bool? _p5;
-    /// <summary>Gets or sets <c>fixed</c>.</summary>
+    /// <summary>Gets or sets <c>fixed</c>. If node are fixed when doing force directed layout.</summary>
     public bool? Fixed { get => _p5; set => SetProperty(ref _p5, value, "fixed"); }
     private string? _p6;
     /// <summary>Gets or sets <c>id</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Id { get => _p6; set => SetProperty(ref _p6, value, "id"); }
     private StaticItemStyleOption? _p7;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of this node.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p7; set => SetProperty(ref _p7, value, "itemStyle"); }
     private SeriesLabelOption? _p8;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. The label style of this node.</summary>
     public SeriesLabelOption? Label { get => _p8; set => SetProperty(ref _p8, value, "label"); }
     private string? _p9;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name of data item.</summary>
     public string? Name { get => _p9; set => SetProperty(ref _p9, value, "name"); }
     private GraphItemSelectOption? _p10;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of specified node.</summary>
     public GraphItemSelectOption? Select { get => _p10; set => SetProperty(ref _p10, value, "select"); }
     private string? _p11;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. Symbol of node of this category.</summary>
     public string? Symbol { get => _p11; set => SetProperty(ref _p11, value, "symbol"); }
     private bool? _p12;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether to keep aspect for symbols in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p12; set => SetProperty(ref _p12, value, "symbolKeepAspect"); }
     private NumberOrStringOneOrMany? _p13;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Offset of node of this category symbol relative to original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public NumberOrStringOneOrMany? SymbolOffset { get => _p13; set => SetProperty(ref _p13, value, "symbolOffset"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotate degree of node of this category symbol.</summary>
     public double? SymbolRotate { get => _p14; set => SetProperty(ref _p14, value, "symbolRotate"); }
     private OneOrMany<double?>? _p15;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Node of this category symbol size.</summary>
     public OneOrMany<double?>? SymbolSize { get => _p15; set => SetProperty(ref _p15, value, "symbolSize"); }
     private OptionDataItemValue? _p16;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Value of data item.</summary>
     public OptionDataItemValue? Value { get => _p16; set => SetProperty(ref _p16, value, "value"); }
     private double? _p17;
-    /// <summary>Gets or sets <c>x</c>.</summary>
+    /// <summary>Gets or sets <c>x</c>. <c>x</c> value of node position.</summary>
     public double? X { get => _p17; set => SetProperty(ref _p17, value, "x"); }
     private double? _p18;
-    /// <summary>Gets or sets <c>y</c>.</summary>
+    /// <summary>Gets or sets <c>y</c>. <c>y</c> value of node position.</summary>
     public double? Y { get => _p18; set => SetProperty(ref _p18, value, "y"); }
     private TooltipOption? _p19;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p19; set => SetProperty(ref _p19, value, "tooltip"); }
 }

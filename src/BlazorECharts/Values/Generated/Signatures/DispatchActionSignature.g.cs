@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>payload</c>, <c>opt</c>.</summary>
+/// <summary>Dispatches an action of the chart. Marks a browser callback with the parameters <c>payload</c>, <c>opt</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>payload</c>: the action, with its <c>type</c>.</description></item>
+/// <item><description><c>opt</c>: <c>silent</c> and <c>flush</c> settings.</description></item>
+/// </list>
+/// </remarks>
 public readonly struct DispatchActionSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

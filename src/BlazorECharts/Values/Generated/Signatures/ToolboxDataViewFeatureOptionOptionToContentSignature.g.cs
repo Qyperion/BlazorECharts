@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>option</c>.</summary>
+/// <summary>Builds the content of the data view of the toolbox. Set <c>contentToOption</c> too: ECharts ignores an edit with only one of the two. Marks a browser callback with the parameters <c>option</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>option</c>: the current option of the chart.</description></item>
+/// </list>
+/// <para>Returns: HTML or a DOM element.</para>
+/// </remarks>
 public readonly struct ToolboxDataViewFeatureOptionOptionToContentSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

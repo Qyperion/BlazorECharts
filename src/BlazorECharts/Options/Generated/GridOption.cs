@@ -14,62 +14,62 @@ namespace BlazorECharts.Options;
 public sealed partial class GridOption : OptionObject
 {
     private ZRColor? _p0;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. Background color of grid, which is transparent by default.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public ZRColor? BackgroundColor { get => _p0; set => SetProperty(ref _p0, value, "backgroundColor"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color of grid.</summary>
     /// <remarks>ECharts default: <c>'#ccc'</c>.</remarks>
     public ZRColor? BorderColor { get => _p1; set => SetProperty(ref _p1, value, "borderColor"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width of grid.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? BorderWidth { get => _p2; set => SetProperty(ref _p2, value, "borderWidth"); }
     private NumberOrString? _p3;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between undefined component and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>60</c>.</remarks>
     public NumberOrString? Bottom { get => _p3; set => SetProperty(ref _p3, value, "bottom"); }
     private NumberOrString? _p4;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p4; set => SetProperty(ref _p4, value, "calendarId"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p5; set => SetProperty(ref _p5, value, "calendarIndex"); }
     private bool? _p6;
-    /// <summary>Gets or sets <c>containLabel</c>.</summary>
+    /// <summary>Gets or sets <c>containLabel</c>. Whether the grid region contains axis tick label.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     [Obsolete("Deprecated in ECharts 6.1.0: Use `grid.outerBounds` instead.")]
     public bool? ContainLabel { get => _p6; set => SetProperty(ref _p6, value, "containLabel"); }
     private CoordinateSystemDataCoord? _p7;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p7; set => SetProperty(ref _p7, value, "coord"); }
     private string? _p8;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>grid</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p8; set => SetProperty(ref _p8, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p9;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>grid</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p9; set => SetProperty(ref _p9, value, "coordinateSystemUsage"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of grid component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Height { get => _p10; set => SetProperty(ref _p10, value, "height"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p11; set => SetProperty(ref _p11, value, "id"); }
     private NumberOrString? _p12;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between undefined component and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>'10%'</c>.</remarks>
     public NumberOrString? Left { get => _p12; set => SetProperty(ref _p12, value, "left"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p13; set => SetProperty(ref _p13, value, "matrixId"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p14; set => SetProperty(ref _p14, value, "matrixIndex"); }
     private NumberOrString? _p15;
@@ -77,7 +77,7 @@ public sealed partial class GridOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p15; set => SetProperty(ref _p15, value, "name"); }
     private BoxLayoutOptionMixin? _p16;
-    /// <summary>Gets or sets <c>outerBounds</c>.</summary>
+    /// <summary>Gets or sets <c>outerBounds</c>. See details in grid.outerBoundsMode.</summary>
     public BoxLayoutOptionMixin? OuterBounds { get => _p16; set => SetProperty(ref _p16, value, "outerBounds"); }
     private NumberOrString? _p17;
     /// <summary>Gets or sets <c>outerBoundsClampHeight</c>.</summary>
@@ -92,36 +92,36 @@ public sealed partial class GridOption : OptionObject
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public GridOptionOuterBoundsContain? OuterBoundsContain { get => _p19; set => SetProperty(ref _p19, value, "outerBoundsContain"); }
     private GridOptionOuterBoundsMode? _p20;
-    /// <summary>Gets or sets <c>outerBoundsMode</c>.</summary>
+    /// <summary>Gets or sets <c>outerBoundsMode</c>. The "outer bounds" is a constraint rectangle used to prevent axis labels and axis names from overflowing.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public GridOptionOuterBoundsMode? OuterBoundsMode { get => _p20; set => SetProperty(ref _p20, value, "outerBoundsMode"); }
     private NumberOrString? _p21;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between undefined component and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>'10%'</c>.</remarks>
     public NumberOrString? Right { get => _p21; set => SetProperty(ref _p21, value, "right"); }
     private double? _p22;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     public double? ShadowBlur { get => _p22; set => SetProperty(ref _p22, value, "shadowBlur"); }
     private string? _p23;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p23; set => SetProperty(ref _p23, value, "shadowColor"); }
     private double? _p24;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p24; set => SetProperty(ref _p24, value, "shadowOffsetX"); }
     private double? _p25;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p25; set => SetProperty(ref _p25, value, "shadowOffsetY"); }
     private bool? _p26;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the grid in rectangular coordinate.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Show { get => _p26; set => SetProperty(ref _p26, value, "show"); }
     private GridTooltip? _p27;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in the coordinate system component.</summary>
     public GridTooltip? Tooltip { get => _p27; set => SetProperty(ref _p27, value, "tooltip"); }
     private NumberOrString? _p28;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between undefined component and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>60</c>.</remarks>
     public NumberOrString? Top { get => _p28; set => SetProperty(ref _p28, value, "top"); }
     private string? _p29;
@@ -129,19 +129,19 @@ public sealed partial class GridOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p29; set => SetProperty(ref _p29, value, "type"); }
     private NumberOrString? _p30;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of grid component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Width { get => _p30; set => SetProperty(ref _p30, value, "width"); }
     private double? _p31;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p31; set => SetProperty(ref _p31, value, "z"); }
     private double? _p32;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p32; set => SetProperty(ref _p32, value, "zlevel"); }
     private double? _p33;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of grid background and border.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Opacity { get => _p33; set => SetProperty(ref _p33, value, "opacity"); }
 }

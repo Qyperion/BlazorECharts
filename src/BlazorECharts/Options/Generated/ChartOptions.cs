@@ -14,86 +14,86 @@ namespace BlazorECharts.Options;
 public sealed partial class ChartOptions : OptionObject
 {
     private OneOrMany<AngleAxisOption?>? _p0;
-    /// <summary>Gets or sets <c>angleAxis</c>.</summary>
+    /// <summary>Gets or sets <c>angleAxis</c>. The angle axis in Polar Coordinate.</summary>
     public OneOrMany<AngleAxisOption?>? AngleAxis { get => _p0; set => SetProperty(ref _p0, value, "angleAxis"); }
     private BooleanOrAuto? _p1;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public BooleanOrAuto? Animation { get => _p1; set => SetProperty(ref _p1, value, "animation"); }
     private AnimationDelay? _p2;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p2; set => SetProperty(ref _p2, value, "animationDelay"); }
     private AnimationDelay? _p3;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p3; set => SetProperty(ref _p3, value, "animationDelayUpdate"); }
     private AnimationDuration? _p4;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p4; set => SetProperty(ref _p4, value, "animationDuration"); }
     private AnimationDuration? _p5;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p5; set => SetProperty(ref _p5, value, "animationDurationUpdate"); }
     private AnimationEasing? _p6;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p6; set => SetProperty(ref _p6, value, "animationEasing"); }
     private AnimationEasing? _p7;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p7; set => SetProperty(ref _p7, value, "animationEasingUpdate"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p8; set => SetProperty(ref _p8, value, "animationThreshold"); }
     private AriaOption? _p9;
-    /// <summary>Gets or sets <c>aria</c>.</summary>
+    /// <summary>Gets or sets <c>aria</c>. The W3C has developed the WAI-ARIA, the Accessible Rich Internet Applications Suite, which is dedicated to making web content and web applications accessible.</summary>
     public AriaOption? Aria { get => _p9; set => SetProperty(ref _p9, value, "aria"); }
     private OneOrMany<AxisPointerOption>? _p10;
-    /// <summary>Gets or sets <c>axisPointer</c>.</summary>
+    /// <summary>Gets or sets <c>axisPointer</c>. This is the global configurations of axisPointer.</summary>
     public OneOrMany<AxisPointerOption>? AxisPointer { get => _p10; set => SetProperty(ref _p10, value, "axisPointer"); }
     private ZRColor? _p11;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. Background color.</summary>
     public ZRColor? BackgroundColor { get => _p11; set => SetProperty(ref _p11, value, "backgroundColor"); }
     private ChartOptions? _p12;
     /// <summary>Gets or sets <c>baseOption</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ChartOptions? BaseOption { get => _p12; set => SetProperty(ref _p12, value, "baseOption"); }
     private OneOrMany<BrushOption>? _p13;
-    /// <summary>Gets or sets <c>brush</c>.</summary>
+    /// <summary>Gets or sets <c>brush</c>. <c>brush</c> is an area-selecting component, with which user can select part of data from a chart to display in detail, or do calculations with them.</summary>
     public OneOrMany<BrushOption>? Brush { get => _p13; set => SetProperty(ref _p13, value, "brush"); }
     private OneOrMany<CalendarOption>? _p14;
-    /// <summary>Gets or sets <c>calendar</c>.</summary>
+    /// <summary>Gets or sets <c>calendar</c>. Calendar coordinates.</summary>
     public OneOrMany<CalendarOption>? Calendar { get => _p14; set => SetProperty(ref _p14, value, "calendar"); }
     private ZRColorOneOrMany? _p15;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. The color list of palette.</summary>
     public ZRColorOneOrMany? Color { get => _p15; set => SetProperty(ref _p15, value, "color"); }
     private ZRColor?[]?[]? _p16;
     /// <summary>Gets or sets <c>colorLayer</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p16; set => SetProperty(ref _p16, value, "colorLayer"); }
     private BooleanOrAuto? _p17;
-    /// <summary>Gets or sets <c>darkMode</c>.</summary>
+    /// <summary>Gets or sets <c>darkMode</c>. To specify whether it's dark mode.</summary>
     public BooleanOrAuto? DarkMode { get => _p17; set => SetProperty(ref _p17, value, "darkMode"); }
     private OneOrMany<DataZoomOption?>? _p18;
-    /// <summary>Gets or sets <c>dataZoom</c>.</summary>
+    /// <summary>Gets or sets <c>dataZoom</c>. <c>dataZoom</c> component is used for zooming a specific area, which enables user to investigate data in detail, or get an overview of the data, or get rid of outlier points.</summary>
     public OneOrMany<DataZoomOption?>? DataZoom { get => _p18; set => SetProperty(ref _p18, value, "dataZoom"); }
     private OneOrMany<DatasetOption>? _p19;
-    /// <summary>Gets or sets <c>dataset</c>.</summary>
+    /// <summary>Gets or sets <c>dataset</c>. <c>dataset</c> component is published since ECharts 4. <c>dataset</c> brings convenience in data management separated with styles and enables data reuse by different series.</summary>
     public OneOrMany<DatasetOption>? Dataset { get => _p19; set => SetProperty(ref _p19, value, "dataset"); }
     private OneOrMany<GeoOption>? _p20;
-    /// <summary>Gets or sets <c>geo</c>.</summary>
+    /// <summary>Gets or sets <c>geo</c>. Geographic coordinate system component.</summary>
     public OneOrMany<GeoOption>? Geo { get => _p20; set => SetProperty(ref _p20, value, "geo"); }
     private OneOrMany<GraphicOption?>? _p21;
-    /// <summary>Gets or sets <c>graphic</c>.</summary>
+    /// <summary>Gets or sets <c>graphic</c>. <c>graphic</c> component enables creating graphic elements in ECharts.</summary>
     public OneOrMany<GraphicOption?>? Graphic { get => _p21; set => SetProperty(ref _p21, value, "graphic"); }
     private OneOrMany<GridOption>? _p22;
-    /// <summary>Gets or sets <c>grid</c>.</summary>
+    /// <summary>Gets or sets <c>grid</c>. The <c>grid component</c> is a rectangular container, used to lay out two-dimensional rectangular coordinate system (also known as <c>cartesian2d</c> coordinate system).</summary>
     public OneOrMany<GridOption>? Grid { get => _p22; set => SetProperty(ref _p22, value, "grid"); }
     private double? _p23;
-    /// <summary>Gets or sets <c>hoverLayerThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>hoverLayerThreshold</c>. When the number of element of the whole chart is larger than <c>hoverLayerThreshold</c>, a separate hover layer is used to render hovered elements.</summary>
     /// <remarks>ECharts default: <c>3000</c>.</remarks>
     public double? HoverLayerThreshold { get => _p23; set => SetProperty(ref _p23, value, "hoverLayerThreshold"); }
     private bool? _p24;
@@ -105,79 +105,79 @@ public sealed partial class ChartOptions : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? LegacyViewCoordSysCenterBase { get => _p25; set => SetProperty(ref _p25, value, "legacyViewCoordSysCenterBase"); }
     private OneOrMany<LegendComponentOption?>? _p26;
-    /// <summary>Gets or sets <c>legend</c>.</summary>
+    /// <summary>Gets or sets <c>legend</c>. Legend component.</summary>
     public OneOrMany<LegendComponentOption?>? Legend { get => _p26; set => SetProperty(ref _p26, value, "legend"); }
     private OneOrMany<MatrixOption>? _p27;
-    /// <summary>Gets or sets <c>matrix</c>.</summary>
+    /// <summary>Gets or sets <c>matrix</c>. Matrix coordinate system component.</summary>
     public OneOrMany<MatrixOption>? Matrix { get => _p27; set => SetProperty(ref _p27, value, "matrix"); }
     private MediaOption?[]? _p28;
-    /// <summary>Gets or sets <c>media</c>.</summary>
+    /// <summary>Gets or sets <c>media</c>. See Responsive Mobile-End for details.</summary>
     public MediaOption?[]? Media { get => _p28; set => SetProperty(ref _p28, value, "media"); }
     private ChartOptions?[]? _p29;
-    /// <summary>Gets or sets <c>options</c>.</summary>
+    /// <summary>Gets or sets <c>options</c>. Option array used in timeline.</summary>
     public ChartOptions?[]? Options { get => _p29; set => SetProperty(ref _p29, value, "options"); }
     private OneOrMany<ParallelCoordinateSystemOption>? _p30;
-    /// <summary>Gets or sets <c>parallel</c>.</summary>
+    /// <summary>Gets or sets <c>parallel</c>. Introduction about Parallel coordinates.</summary>
     public OneOrMany<ParallelCoordinateSystemOption>? Parallel { get => _p30; set => SetProperty(ref _p30, value, "parallel"); }
     private OneOrMany<ParallelAxisOption?>? _p31;
-    /// <summary>Gets or sets <c>parallelAxis</c>.</summary>
+    /// <summary>Gets or sets <c>parallelAxis</c>. This component is the coordinate axis for parallel coordinate.</summary>
     public OneOrMany<ParallelAxisOption?>? ParallelAxis { get => _p31; set => SetProperty(ref _p31, value, "parallelAxis"); }
     private OneOrMany<PolarOption>? _p32;
-    /// <summary>Gets or sets <c>polar</c>.</summary>
+    /// <summary>Gets or sets <c>polar</c>. Polar coordinate can be used in scatter and line chart.</summary>
     public OneOrMany<PolarOption>? Polar { get => _p32; set => SetProperty(ref _p32, value, "polar"); }
     private OneOrMany<RadarOption>? _p33;
-    /// <summary>Gets or sets <c>radar</c>.</summary>
+    /// <summary>Gets or sets <c>radar</c>. Coordinate for radar charts.</summary>
     public OneOrMany<RadarOption>? Radar { get => _p33; set => SetProperty(ref _p33, value, "radar"); }
     private OneOrMany<RadiusAxisOption?>? _p34;
-    /// <summary>Gets or sets <c>radiusAxis</c>.</summary>
+    /// <summary>Gets or sets <c>radiusAxis</c>. Radial axis of polar coordinate.</summary>
     public OneOrMany<RadiusAxisOption?>? RadiusAxis { get => _p34; set => SetProperty(ref _p34, value, "radiusAxis"); }
     private OneOrMany<SeriesOption>? _p35;
     /// <summary>Gets or sets <c>series</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OneOrMany<SeriesOption>? Series { get => _p35; set => SetProperty(ref _p35, value, "series"); }
     private OneOrMany<SingleAxisOption?>? _p36;
-    /// <summary>Gets or sets <c>singleAxis</c>.</summary>
+    /// <summary>Gets or sets <c>singleAxis</c>. An axis with a single dimension.</summary>
     public OneOrMany<SingleAxisOption?>? SingleAxis { get => _p36; set => SetProperty(ref _p36, value, "singleAxis"); }
     private AnimationOption? _p37;
-    /// <summary>Gets or sets <c>stateAnimation</c>.</summary>
+    /// <summary>Gets or sets <c>stateAnimation</c>. Animation configurations of state switchment.</summary>
     public AnimationOption? StateAnimation { get => _p37; set => SetProperty(ref _p37, value, "stateAnimation"); }
     private ChartOptionsTextStyle? _p38;
-    /// <summary>Gets or sets <c>textStyle</c>.</summary>
+    /// <summary>Gets or sets <c>textStyle</c>. Global font style.</summary>
     public ChartOptionsTextStyle? TextStyle { get => _p38; set => SetProperty(ref _p38, value, "textStyle"); }
     private OneOrMany<ThumbnailOption>? _p39;
-    /// <summary>Gets or sets <c>thumbnail</c>.</summary>
+    /// <summary>Gets or sets <c>thumbnail</c>. Thumbnail component.</summary>
     public OneOrMany<ThumbnailOption>? Thumbnail { get => _p39; set => SetProperty(ref _p39, value, "thumbnail"); }
     private OneOrMany<TimelineComponentOption?>? _p40;
-    /// <summary>Gets or sets <c>timeline</c>.</summary>
+    /// <summary>Gets or sets <c>timeline</c>. <c>timeline</c> component, which provides functions like switching and playing between multiple ECharts <c>options</c>.</summary>
     public OneOrMany<TimelineComponentOption?>? Timeline { get => _p40; set => SetProperty(ref _p40, value, "timeline"); }
     private OneOrMany<TitleOption>? _p41;
-    /// <summary>Gets or sets <c>title</c>.</summary>
+    /// <summary>Gets or sets <c>title</c>. Title component, including main title and subtitle.</summary>
     public OneOrMany<TitleOption>? Title { get => _p41; set => SetProperty(ref _p41, value, "title"); }
     private OneOrMany<ToolboxComponentOption>? _p42;
-    /// <summary>Gets or sets <c>toolbox</c>.</summary>
+    /// <summary>Gets or sets <c>toolbox</c>. A group of utility tools, which includes export, data view, dynamic type switching, data area zooming, and reset.</summary>
     public OneOrMany<ToolboxComponentOption>? Toolbox { get => _p42; set => SetProperty(ref _p42, value, "toolbox"); }
     private OneOrMany<TooltipOption>? _p43;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip component.</summary>
     public OneOrMany<TooltipOption>? Tooltip { get => _p43; set => SetProperty(ref _p43, value, "tooltip"); }
     private bool? _p44;
-    /// <summary>Gets or sets <c>useUTC</c>.</summary>
+    /// <summary>Gets or sets <c>useUTC</c>. Whether to use UTC in display.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? UseUTC { get => _p44; set => SetProperty(ref _p44, value, "useUTC"); }
     private OneOrMany<VisualMapOption?>? _p45;
-    /// <summary>Gets or sets <c>visualMap</c>.</summary>
+    /// <summary>Gets or sets <c>visualMap</c>. <c>visualMap</c> is a type of component for visual encoding, which maps the data to visual channels, including.</summary>
     public OneOrMany<VisualMapOption?>? VisualMap { get => _p45; set => SetProperty(ref _p45, value, "visualMap"); }
     private OneOrMany<XAxisOption?>? _p46;
-    /// <summary>Gets or sets <c>xAxis</c>.</summary>
+    /// <summary>Gets or sets <c>xAxis</c>. The x axis in cartesian(rectangular) coordinate.</summary>
     public OneOrMany<XAxisOption?>? XAxis { get => _p46; set => SetProperty(ref _p46, value, "xAxis"); }
     private OneOrMany<YAxisOption?>? _p47;
-    /// <summary>Gets or sets <c>yAxis</c>.</summary>
+    /// <summary>Gets or sets <c>yAxis</c>. The y axis in cartesian(rectangular) coordinate.</summary>
     public OneOrMany<YAxisOption?>? YAxis { get => _p47; set => SetProperty(ref _p47, value, "yAxis"); }
     private string? _p48;
-    /// <summary>Gets or sets <c>blendMode</c>.</summary>
+    /// <summary>Gets or sets <c>blendMode</c>. Sets the type of compositing operation to apply when drawing a new shape.</summary>
     /// <remarks>ECharts default: <c>'source-over'</c>.</remarks>
     public string? BlendMode { get => _p48; set => SetProperty(ref _p48, value, "blendMode"); }
     private bool? _p49;
-    /// <summary>Gets or sets <c>richInheritPlainLabel</c>.</summary>
+    /// <summary>Gets or sets <c>richInheritPlainLabel</c>. Whether rich text inherits plain text style.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? RichInheritPlainLabel { get => _p49; set => SetProperty(ref _p49, value, "richInheritPlainLabel"); }
 }

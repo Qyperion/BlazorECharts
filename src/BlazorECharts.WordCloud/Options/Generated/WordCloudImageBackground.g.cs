@@ -12,6 +12,6 @@ namespace BlazorECharts.WordCloud;
 public sealed class WordCloudImageBackground : OptionObject
 {
     private WordCloudImage? _image;
-    /// <summary>Gets or sets the exact upstream image value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>image</c>. The background image: a URL or a browser image.</summary>
     public WordCloudImage? Image { get => _image; set { SetProperty(ref _image, value, "image"); } }
 }

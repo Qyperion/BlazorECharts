@@ -67,7 +67,7 @@ public sealed partial class GraphicEllipseOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public Hv? Hv { get => _p11; set => SetProperty(ref _p11, value, "hv"); }
     private NumberOrString? _p12;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p12; set => SetProperty(ref _p12, value, "id"); }
     private bool? _p13;
     /// <summary>Gets or sets <c>ignore</c>.</summary>

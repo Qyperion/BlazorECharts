@@ -14,19 +14,19 @@ namespace BlazorECharts.Options;
 public sealed partial class DatasetOption : OptionObject
 {
     private DimensionDefinitionLoose?[]? _p0;
-    /// <summary>Gets or sets <c>dimensions</c>.</summary>
+    /// <summary>Gets or sets <c>dimensions</c>. <c>dimensions</c> can be used to define dimension info for <c>series.data</c> or <c>dataset.source</c>.</summary>
     public DimensionDefinitionLoose?[]? Dimensions { get => _p0; set => SetProperty(ref _p0, value, "dimensions"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>fromDatasetId</c>.</summary>
+    /// <summary>Gets or sets <c>fromDatasetId</c>. Specify the input dataset for dataset.transform.</summary>
     public string? FromDatasetId { get => _p1; set => SetProperty(ref _p1, value, "fromDatasetId"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>fromDatasetIndex</c>.</summary>
+    /// <summary>Gets or sets <c>fromDatasetIndex</c>. Specify the input dataset for dataset.transform.</summary>
     public double? FromDatasetIndex { get => _p2; set => SetProperty(ref _p2, value, "fromDatasetIndex"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>fromTransformResult</c>.</summary>
+    /// <summary>Gets or sets <c>fromTransformResult</c>. If a dataset.transform produces more than one result, we can use <c>fromTransformResult</c> to retrieve some certain result.</summary>
     public double? FromTransformResult { get => _p3; set => SetProperty(ref _p3, value, "fromTransformResult"); }
     private NumberOrString? _p4;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p4; set => SetProperty(ref _p4, value, "id"); }
     private NumberOrString? _p5;
     /// <summary>Gets or sets <c>name</c>.</summary>
@@ -37,13 +37,13 @@ public sealed partial class DatasetOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLayoutBy? SeriesLayoutBy { get => _p6; set => SetProperty(ref _p6, value, "seriesLayoutBy"); }
     private DatasetOptionSource? _p7;
-    /// <summary>Gets or sets <c>source</c>.</summary>
+    /// <summary>Gets or sets <c>source</c>. Source data.</summary>
     public DatasetOptionSource? Source { get => _p7; set => SetProperty(ref _p7, value, "source"); }
     private OptionSourceHeader? _p8;
-    /// <summary>Gets or sets <c>sourceHeader</c>.</summary>
+    /// <summary>Gets or sets <c>sourceHeader</c>. Whether the first row/column of <c>dataset.source</c> represents dimension names.</summary>
     public OptionSourceHeader? SourceHeader { get => _p8; set => SetProperty(ref _p8, value, "sourceHeader"); }
     private OneOrMany<ComponentTransform?>? _p9;
-    /// <summary>Gets or sets <c>transform</c>.</summary>
+    /// <summary>Gets or sets <c>transform</c>. See the tutorial of data transform.</summary>
     public OneOrMany<ComponentTransform?>? Transform { get => _p9; set => SetProperty(ref _p9, value, "transform"); }
     private string? _p10;
     /// <summary>Gets or sets <c>type</c>.</summary>

@@ -34,18 +34,18 @@ public sealed partial class GraphicPolylineShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Percent { get => _p4; set => SetProperty(ref _p4, value, "percent"); }
     private double?[]?[]? _p5;
-    /// <summary>Gets or sets <c>points</c>.</summary>
+    /// <summary>Gets or sets <c>points</c>. A list of points, which defines the shape, like <c>[[22, 44], [44, 55], [11, 44], ...]</c>.</summary>
     public double?[]?[]? Points { get => _p5; set => SetProperty(ref _p5, value, "points"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>smooth</c>.</summary>
+    /// <summary>Gets or sets <c>smooth</c>. Whether smooth the line.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? Smooth { get => _p6; set => SetProperty(ref _p6, value, "smooth"); }
     private double?[]?[]? _p7;
-    /// <summary>Gets or sets <c>smoothConstraint</c>.</summary>
+    /// <summary>Gets or sets <c>smoothConstraint</c>. Whether prevent the smooth process cause the line out of the bounding box.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public double?[]?[]? SmoothConstraint { get => _p7; set => SetProperty(ref _p7, value, "smoothConstraint"); }
     private GraphicPolylineShapeTransition? _p8;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. Can be a single property name or an array of property names.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public GraphicPolylineShapeTransition? Transition { get => _p8; set => SetProperty(ref _p8, value, "transition"); }
     private AnimationOption? _p9;

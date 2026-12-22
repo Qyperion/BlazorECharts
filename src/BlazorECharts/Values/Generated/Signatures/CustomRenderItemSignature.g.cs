@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>params</c>, <c>api</c>.</summary>
+/// <summary>Draws a data item of a custom series. Marks a browser callback with the parameters <c>params</c>, <c>api</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>params</c>: <c>dataIndex</c>, <c>dataIndexInside</c>, <c>dataInsideLength</c>, <c>seriesIndex</c>, <c>coordSys</c>, <c>encode</c>, <c>itemPayload</c> and <c>context</c>, an object that lives through one rendering.</description></item>
+/// <item><description><c>api</c>: <c>value(dimension)</c>, <c>coord(data)</c>, <c>size(dataSize)</c> and other functions that read the data and convert it to pixels.</description></item>
+/// </list>
+/// <para>Returns: a graphic element, or <c>null</c> to draw nothing.</para>
+/// </remarks>
 public readonly struct CustomRenderItemSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

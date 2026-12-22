@@ -23,7 +23,7 @@ public sealed partial class InsideDataZoomOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? AngleAxisId { get => _p0; set => SetProperty(ref _p0, value, "angleAxisId"); }
     private ModelFinderIndexQuery? _p1;
-    /// <summary>Gets or sets <c>angleAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>angleAxisIndex</c>. Specify which angleAxis is/are controlled by the <c>dataZoom-inside</c> when polar coordinate system is used.</summary>
     public ModelFinderIndexQuery? AngleAxisIndex { get => _p1; set => SetProperty(ref _p1, value, "angleAxisIndex"); }
     private CoordinateSystemDataCoord? _p2;
     /// <summary>Gets or sets <c>coord</c>.</summary>
@@ -38,49 +38,49 @@ public sealed partial class InsideDataZoomOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p4; set => SetProperty(ref _p4, value, "coordinateSystemUsage"); }
     private string? _p5;
-    /// <summary>Gets or sets <c>cursorGrab</c>.</summary>
+    /// <summary>Gets or sets <c>cursorGrab</c>. The mouse style when mouse hovers over the grabbable area, the same as <c>cursor</c> property in <c>CSS</c>.</summary>
     /// <remarks>ECharts default: <c>grab</c>.</remarks>
     public string? CursorGrab { get => _p5; set => SetProperty(ref _p5, value, "cursorGrab"); }
     private string? _p6;
-    /// <summary>Gets or sets <c>cursorGrabbing</c>.</summary>
+    /// <summary>Gets or sets <c>cursorGrabbing</c>. The mouse style when grabbing, the same as <c>cursor</c> property in <c>CSS</c>.</summary>
     /// <remarks>ECharts default: <c>grabbing</c>.</remarks>
     public string? CursorGrabbing { get => _p6; set => SetProperty(ref _p6, value, "cursorGrabbing"); }
     private bool? _p7;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. Whether disable inside zoom.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p7; set => SetProperty(ref _p7, value, "disabled"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>end</c>.</summary>
+    /// <summary>Gets or sets <c>end</c>. The end percentage of the window out of the data extent, in the range of 0 ~ 100.</summary>
     /// <remarks>ECharts default: <c>100</c>.</remarks>
     public double? End { get => _p8; set => SetProperty(ref _p8, value, "end"); }
     private OptionDataValue? _p9;
-    /// <summary>Gets or sets <c>endValue</c>.</summary>
+    /// <summary>Gets or sets <c>endValue</c>. The end absolute value of the window, doesn't work when dataZoom-inside.end is set.</summary>
     public OptionDataValue? EndValue { get => _p9; set => SetProperty(ref _p9, value, "endValue"); }
     private FilterMode? _p10;
-    /// <summary>Gets or sets <c>filterMode</c>.</summary>
+    /// <summary>Gets or sets <c>filterMode</c>. Generally <c>dataZoom</c> component zoom or roam coordinate system through data filtering and set the windows of axes internally.</summary>
     /// <remarks>ECharts default: <c>'filter'</c>.</remarks>
     public FilterMode? FilterMode { get => _p10; set => SetProperty(ref _p10, value, "filterMode"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p11; set => SetProperty(ref _p11, value, "id"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>maxSpan</c>.</summary>
+    /// <summary>Gets or sets <c>maxSpan</c>. Used to restrict maximal window size, in percent, which value is in the range of [0, 100].</summary>
     public double? MaxSpan { get => _p12; set => SetProperty(ref _p12, value, "maxSpan"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>maxValueSpan</c>.</summary>
+    /// <summary>Gets or sets <c>maxValueSpan</c>. Used to restrict maximal window size.</summary>
     public double? MaxValueSpan { get => _p13; set => SetProperty(ref _p13, value, "maxValueSpan"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>minSpan</c>.</summary>
+    /// <summary>Gets or sets <c>minSpan</c>. Used to restrict minimal window size, in percent, which value is in the range of [0, 100].</summary>
     public double? MinSpan { get => _p14; set => SetProperty(ref _p14, value, "minSpan"); }
     private double? _p15;
-    /// <summary>Gets or sets <c>minValueSpan</c>.</summary>
+    /// <summary>Gets or sets <c>minValueSpan</c>. Used to restrict minimal window size.</summary>
     public double? MinValueSpan { get => _p15; set => SetProperty(ref _p15, value, "minValueSpan"); }
     private InsideDataZoomOptionMoveOnMouseMove? _p16;
-    /// <summary>Gets or sets <c>moveOnMouseMove</c>.</summary>
+    /// <summary>Gets or sets <c>moveOnMouseMove</c>. How to trigger data window move.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public InsideDataZoomOptionMoveOnMouseMove? MoveOnMouseMove { get => _p16; set => SetProperty(ref _p16, value, "moveOnMouseMove"); }
     private InsideDataZoomOptionMoveOnMouseMove? _p17;
-    /// <summary>Gets or sets <c>moveOnMouseWheel</c>.</summary>
+    /// <summary>Gets or sets <c>moveOnMouseWheel</c>. How to trigger data window move.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public InsideDataZoomOptionMoveOnMouseMove? MoveOnMouseWheel { get => _p17; set => SetProperty(ref _p17, value, "moveOnMouseWheel"); }
     private NumberOrString? _p18;
@@ -88,10 +88,10 @@ public sealed partial class InsideDataZoomOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p18; set => SetProperty(ref _p18, value, "name"); }
     private LayoutOrient? _p19;
-    /// <summary>Gets or sets <c>orient</c>.</summary>
+    /// <summary>Gets or sets <c>orient</c>. Specify whether the layout of <c>dataZoom</c> component is horizontal or vertical.</summary>
     public LayoutOrient? Orient { get => _p19; set => SetProperty(ref _p19, value, "orient"); }
     private bool? _p20;
-    /// <summary>Gets or sets <c>preventDefaultMouseMove</c>.</summary>
+    /// <summary>Gets or sets <c>preventDefaultMouseMove</c>. Whether to prevent default behavior of mouse move event.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? PreventDefaultMouseMove { get => _p20; set => SetProperty(ref _p20, value, "preventDefaultMouseMove"); }
     private NumberOrStringOneOrMany? _p21;
@@ -99,10 +99,10 @@ public sealed partial class InsideDataZoomOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? RadiusAxisId { get => _p21; set => SetProperty(ref _p21, value, "radiusAxisId"); }
     private ModelFinderIndexQuery? _p22;
-    /// <summary>Gets or sets <c>radiusAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>radiusAxisIndex</c>. Specify which radiusAxis is/are controlled by the <c>dataZoom-inside</c> when polar coordinate system is used.</summary>
     public ModelFinderIndexQuery? RadiusAxisIndex { get => _p22; set => SetProperty(ref _p22, value, "radiusAxisIndex"); }
     private DataZoomRangeMode? _p23;
-    /// <summary>Gets or sets <c>rangeMode</c>.</summary>
+    /// <summary>Gets or sets <c>rangeMode</c>. The format is <c>[rangeModeForStart, rangeModeForEnd]</c>.</summary>
     public DataZoomRangeMode? RangeMode { get => _p23; set => SetProperty(ref _p23, value, "rangeMode"); }
     private bool? _p24;
     /// <summary>Gets or sets <c>realtime</c>.</summary>
@@ -117,14 +117,14 @@ public sealed partial class InsideDataZoomOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ModelFinderIndexQuery? SingleAxisIndex { get => _p26; set => SetProperty(ref _p26, value, "singleAxisIndex"); }
     private double? _p27;
-    /// <summary>Gets or sets <c>start</c>.</summary>
+    /// <summary>Gets or sets <c>start</c>. The start percentage of the window out of the data extent, in the range of 0 ~ 100.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Start { get => _p27; set => SetProperty(ref _p27, value, "start"); }
     private OptionDataValue? _p28;
-    /// <summary>Gets or sets <c>startValue</c>.</summary>
+    /// <summary>Gets or sets <c>startValue</c>. The start absolute value of the window, not works when dataZoom-inside.start is set.</summary>
     public OptionDataValue? StartValue { get => _p28; set => SetProperty(ref _p28, value, "startValue"); }
     private double? _p29;
-    /// <summary>Gets or sets <c>throttle</c>.</summary>
+    /// <summary>Gets or sets <c>throttle</c>. Specify the frame rate of views refreshing, with unit millisecond (ms).</summary>
     /// <remarks>ECharts default: <c>100</c>.</remarks>
     public double? Throttle { get => _p29; set => SetProperty(ref _p29, value, "throttle"); }
     private string? _p30;
@@ -136,14 +136,14 @@ public sealed partial class InsideDataZoomOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? XAxisId { get => _p31; set => SetProperty(ref _p31, value, "xAxisId"); }
     private ModelFinderIndexQuery? _p32;
-    /// <summary>Gets or sets <c>xAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>xAxisIndex</c>. Specify which xAxis is/are controlled by the <c>dataZoom-inside</c> when catesian coordinate system is used.</summary>
     public ModelFinderIndexQuery? XAxisIndex { get => _p32; set => SetProperty(ref _p32, value, "xAxisIndex"); }
     private NumberOrStringOneOrMany? _p33;
     /// <summary>Gets or sets <c>yAxisId</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? YAxisId { get => _p33; set => SetProperty(ref _p33, value, "yAxisId"); }
     private ModelFinderIndexQuery? _p34;
-    /// <summary>Gets or sets <c>yAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>yAxisIndex</c>. Specify which yAxis is/are controlled by the <c>dataZoom-inside</c> when catesian coordinate system is used.</summary>
     public ModelFinderIndexQuery? YAxisIndex { get => _p34; set => SetProperty(ref _p34, value, "yAxisIndex"); }
     private double? _p35;
     /// <summary>Gets or sets <c>z</c>.</summary>
@@ -154,11 +154,11 @@ public sealed partial class InsideDataZoomOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Zlevel { get => _p36; set => SetProperty(ref _p36, value, "zlevel"); }
     private bool? _p37;
-    /// <summary>Gets or sets <c>zoomLock</c>.</summary>
+    /// <summary>Gets or sets <c>zoomLock</c>. Specify whether to lock the size of window (selected area).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? ZoomLock { get => _p37; set => SetProperty(ref _p37, value, "zoomLock"); }
     private InsideDataZoomOptionMoveOnMouseMove? _p38;
-    /// <summary>Gets or sets <c>zoomOnMouseWheel</c>.</summary>
+    /// <summary>Gets or sets <c>zoomOnMouseWheel</c>. How to trigger zoom.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public InsideDataZoomOptionMoveOnMouseMove? ZoomOnMouseWheel { get => _p38; set => SetProperty(ref _p38, value, "zoomOnMouseWheel"); }
 }

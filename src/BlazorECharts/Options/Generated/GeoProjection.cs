@@ -14,12 +14,12 @@ namespace BlazorECharts.Options;
 public sealed partial class GeoProjection : OptionObject
 {
     private JsFunction<GeoProjectionProjectSignature>? _p0;
-    /// <summary>Gets or sets <c>project</c>.</summary>
+    /// <summary>Gets or sets <c>project</c>. Projection of latitude and longitude coordinates to other coordinates.</summary>
     public JsFunction<GeoProjectionProjectSignature>? Project { get => _p0; set => SetProperty(ref _p0, value, "project"); }
     private JsFunction<GeoProjectionStreamSignature>? _p1;
-    /// <summary>Gets or sets <c>stream</c>.</summary>
+    /// <summary>Gets or sets <c>stream</c>. This property is mainly used to adapt the stream interface used in d3-geo.</summary>
     public JsFunction<GeoProjectionStreamSignature>? Stream { get => _p1; set => SetProperty(ref _p1, value, "stream"); }
     private JsFunction<GeoProjectionUnprojectSignature>? _p2;
-    /// <summary>Gets or sets <c>unproject</c>.</summary>
+    /// <summary>Gets or sets <c>unproject</c>. Calculate the raw latitude and longitude coordinates from the projected coordinates.</summary>
     public JsFunction<GeoProjectionUnprojectSignature>? Unproject { get => _p2; set => SetProperty(ref _p2, value, "unproject"); }
 }

@@ -14,39 +14,39 @@ namespace BlazorECharts.Options;
 public sealed partial class GraphCategoryItemOption : OptionObject
 {
     private GraphNodeStateOption? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state of nodes in this category.</summary>
     public GraphNodeStateOption? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private GraphItemEmphasisOption? _p1;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of nodes in this category.</summary>
     public GraphItemEmphasisOption? Emphasis { get => _p1; set => SetProperty(ref _p1, value, "emphasis"); }
     private StaticItemStyleOption? _p2;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of node in this category.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p2; set => SetProperty(ref _p2, value, "itemStyle"); }
     private SeriesLabelOption? _p3;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. The label style of node in this category.</summary>
     public SeriesLabelOption? Label { get => _p3; set => SetProperty(ref _p3, value, "label"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Name of category, which is used to correspond with legend and the content of tooltip.</summary>
     public string? Name { get => _p4; set => SetProperty(ref _p4, value, "name"); }
     private GraphItemSelectOption? _p5;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of nodes in this category.</summary>
     public GraphItemSelectOption? Select { get => _p5; set => SetProperty(ref _p5, value, "select"); }
     private string? _p6;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. Symbol of node of this category.</summary>
     public string? Symbol { get => _p6; set => SetProperty(ref _p6, value, "symbol"); }
     private bool? _p7;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether to keep aspect for symbols in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p7; set => SetProperty(ref _p7, value, "symbolKeepAspect"); }
     private NumberOrStringOneOrMany? _p8;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Offset of node of this category symbol relative to original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public NumberOrStringOneOrMany? SymbolOffset { get => _p8; set => SetProperty(ref _p8, value, "symbolOffset"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotate degree of node of this category symbol.</summary>
     public double? SymbolRotate { get => _p9; set => SetProperty(ref _p9, value, "symbolRotate"); }
     private OneOrMany<double?>? _p10;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Node of this category symbol size.</summary>
     public OneOrMany<double?>? SymbolSize { get => _p10; set => SetProperty(ref _p10, value, "symbolSize"); }
     private OptionDataValue? _p11;
     /// <summary>Gets or sets <c>value</c>.</summary>

@@ -14,20 +14,20 @@ namespace BlazorECharts.Options;
 public sealed partial class TreeSeriesNodeItemOption : OptionObject
 {
     private TreeSeriesNodeItemOptionBlur? _p0;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Blur state of a single node.</summary>
     public TreeSeriesNodeItemOptionBlur? Blur { get => _p0; set => SetProperty(ref _p0, value, "blur"); }
     private NumberOrString? _p1;
     /// <summary>Gets or sets <c>childGroupId</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? ChildGroupId { get => _p1; set => SetProperty(ref _p1, value, "childGroupId"); }
     private TreeSeriesNodeItemOption?[]? _p2;
-    /// <summary>Gets or sets <c>children</c>.</summary>
+    /// <summary>Gets or sets <c>children</c>. The children nodes defined recursively.</summary>
     public TreeSeriesNodeItemOption?[]? Children { get => _p2; set => SetProperty(ref _p2, value, "children"); }
     private bool? _p3;
-    /// <summary>Gets or sets <c>collapsed</c>.</summary>
+    /// <summary>Gets or sets <c>collapsed</c>. Whether to collapse node at initialization.</summary>
     public bool? Collapsed { get => _p3; set => SetProperty(ref _p3, value, "collapsed"); }
     private TreeSeriesNodeItemOptionEmphasis? _p4;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Emphasis state of a single node.</summary>
     public TreeSeriesNodeItemOptionEmphasis? Emphasis { get => _p4; set => SetProperty(ref _p4, value, "emphasis"); }
     private NumberOrString? _p5;
     /// <summary>Gets or sets <c>groupId</c>.</summary>
@@ -38,23 +38,23 @@ public sealed partial class TreeSeriesNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p6; set => SetProperty(ref _p6, value, "id"); }
     private ItemStyleOption? _p7;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of the node.</summary>
     public ItemStyleOption? ItemStyle { get => _p7; set => SetProperty(ref _p7, value, "itemStyle"); }
     private SeriesLabelOption? _p8;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. The label of the node.</summary>
     public SeriesLabelOption? Label { get => _p8; set => SetProperty(ref _p8, value, "label"); }
     private CurveLineStyleOption? _p9;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Defines the style of the tree edge.</summary>
     public CurveLineStyleOption? LineStyle { get => _p9; set => SetProperty(ref _p9, value, "lineStyle"); }
     private string? _p10;
     /// <summary>Gets or sets <c>link</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Link { get => _p10; set => SetProperty(ref _p10, value, "link"); }
     private NumberOrString? _p11;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. The name of the tree node, used to identify each node.</summary>
     public NumberOrString? Name { get => _p11; set => SetProperty(ref _p11, value, "name"); }
     private TreeSeriesNodeItemOptionSelect? _p12;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Select state of a single node.</summary>
     public TreeSeriesNodeItemOptionSelect? Select { get => _p12; set => SetProperty(ref _p12, value, "select"); }
     private bool? _p13;
     /// <summary>Gets or sets <c>selected</c>.</summary>
@@ -85,41 +85,41 @@ public sealed partial class TreeSeriesNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Target { get => _p19; set => SetProperty(ref _p19, value, "target"); }
     private OptionDataItemValue? _p20;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. The value of the node, displayed in the tooltip.</summary>
     public OptionDataItemValue? Value { get => _p20; set => SetProperty(ref _p20, value, "value"); }
     private TooltipOption? _p21;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p21; set => SetProperty(ref _p21, value, "tooltip"); }
     private bool? _p22;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Animation { get => _p22; set => SetProperty(ref _p22, value, "animation"); }
     private AnimationDelay? _p23;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p23; set => SetProperty(ref _p23, value, "animationDelay"); }
     private AnimationDelay? _p24;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p24; set => SetProperty(ref _p24, value, "animationDelayUpdate"); }
     private AnimationDuration? _p25;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p25; set => SetProperty(ref _p25, value, "animationDuration"); }
     private AnimationDuration? _p26;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p26; set => SetProperty(ref _p26, value, "animationDurationUpdate"); }
     private AnimationEasing? _p27;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'linear'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p27; set => SetProperty(ref _p27, value, "animationEasing"); }
     private AnimationEasing? _p28;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p28; set => SetProperty(ref _p28, value, "animationEasingUpdate"); }
     private double? _p29;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p29; set => SetProperty(ref _p29, value, "animationThreshold"); }
 }

@@ -14,19 +14,19 @@ namespace BlazorECharts.Options;
 public sealed partial class AriaLabelOption : OptionObject
 {
     private DataOption? _p0;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Data-related configuration items.</summary>
     public DataOption? Data { get => _p0; set => SetProperty(ref _p0, value, "data"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>description</c>.</summary>
+    /// <summary>Gets or sets <c>description</c>. By default, an algorithm is used to automatically generate a chart description, but if you want to fully customize it, you can set this value to a description.</summary>
     public string? Description { get => _p1; set => SetProperty(ref _p1, value, "description"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>enabled</c>.</summary>
+    /// <summary>Gets or sets <c>enabled</c>. Whether or not to enable label generation for accessibility.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Enabled { get => _p2; set => SetProperty(ref _p2, value, "enabled"); }
     private GeneralOption? _p3;
-    /// <summary>Gets or sets <c>general</c>.</summary>
+    /// <summary>Gets or sets <c>general</c>. For the overall description of the chart.</summary>
     public GeneralOption? General { get => _p3; set => SetProperty(ref _p3, value, "general"); }
     private AriaSeriesOption? _p4;
-    /// <summary>Gets or sets <c>series</c>.</summary>
+    /// <summary>Gets or sets <c>series</c>. series-related configuration items.</summary>
     public AriaSeriesOption? Series { get => _p4; set => SetProperty(ref _p4, value, "series"); }
 }

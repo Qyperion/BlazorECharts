@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>extent</c>.</summary>
+/// <summary>Computes a bound of an axis from its data. Marks a browser callback with the parameters <c>extent</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>extent</c>: <c>{ min, max }</c> of all the data on the axis, before a data zoom filters it.</description></item>
+/// </list>
+/// <para>Returns: the bound: a number, a date or a category. <c>null</c> or <c>undefined</c> leaves it to ECharts.</para>
+/// </remarks>
 public readonly struct MaxAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

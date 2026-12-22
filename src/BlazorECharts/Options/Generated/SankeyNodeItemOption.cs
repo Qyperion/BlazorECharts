@@ -21,7 +21,7 @@ public sealed partial class SankeyNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? ChildGroupId { get => _p1; set => SetProperty(ref _p1, value, "childGroupId"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>depth</c>.</summary>
+    /// <summary>Gets or sets <c>depth</c>. The layer of the node, value starts from 0.</summary>
     public double? Depth { get => _p2; set => SetProperty(ref _p2, value, "depth"); }
     private bool? _p3;
     /// <summary>Gets or sets <c>draggable</c>.</summary>
@@ -43,10 +43,10 @@ public sealed partial class SankeyNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Id { get => _p7; set => SetProperty(ref _p7, value, "id"); }
     private StaticItemStyleOption? _p8;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of this node.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p8; set => SetProperty(ref _p8, value, "itemStyle"); }
     private SeriesLabelOption? _p9;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. The lable style of this node.</summary>
     public SeriesLabelOption? Label { get => _p9; set => SetProperty(ref _p9, value, "label"); }
     private double? _p10;
     /// <summary>Gets or sets <c>localX</c>.</summary>
@@ -57,7 +57,7 @@ public sealed partial class SankeyNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? LocalY { get => _p11; set => SetProperty(ref _p11, value, "localY"); }
     private NumberOrString? _p12;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. The name of the node.</summary>
     public NumberOrString? Name { get => _p12; set => SetProperty(ref _p12, value, "name"); }
     private SankeyNodeItemOptionSelect? _p13;
     /// <summary>Gets or sets <c>select</c>.</summary>
@@ -67,9 +67,9 @@ public sealed partial class SankeyNodeItemOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Selected { get => _p14; set => SetProperty(ref _p14, value, "selected"); }
     private OptionDataItemValue? _p15;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. The value of the node, which can used to determine the height of the node in horizontal orient or width in the vertical orient.</summary>
     public OptionDataItemValue? Value { get => _p15; set => SetProperty(ref _p15, value, "value"); }
     private TooltipOption? _p16;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p16; set => SetProperty(ref _p16, value, "tooltip"); }
 }

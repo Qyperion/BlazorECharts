@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class TitleTextStyleOption : OptionObject
 {
     private TextAlign? _p0;
-    /// <summary>Gets or sets <c>align</c>.</summary>
+    /// <summary>Gets or sets <c>align</c>. Horizontal alignment of text, automatic by default.</summary>
     public TextAlign? Align { get => _p0; set => SetProperty(ref _p0, value, "align"); }
     private TextBackgroundColor? _p1;
     /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
@@ -45,7 +45,7 @@ public sealed partial class TitleTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? BorderWidth { get => _p7; set => SetProperty(ref _p7, value, "borderWidth"); }
     private string? _p8;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Subtitle text color.</summary>
     /// <remarks>ECharts default: <c>'#333'</c>.</remarks>
     public string? Color { get => _p8; set => SetProperty(ref _p8, value, "color"); }
     private double? _p9;
@@ -53,30 +53,30 @@ public sealed partial class TitleTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Distance { get => _p9; set => SetProperty(ref _p9, value, "distance"); }
     private string? _p10;
-    /// <summary>Gets or sets <c>ellipsis</c>.</summary>
+    /// <summary>Gets or sets <c>ellipsis</c>. Ellipsis to be displayed when <c>overflow</c> is set to <c>truncate</c>.</summary>
     /// <remarks>ECharts default: <c>'...'</c>.</remarks>
     public string? Ellipsis { get => _p10; set => SetProperty(ref _p10, value, "ellipsis"); }
     private string? _p11;
-    /// <summary>Gets or sets <c>fontFamily</c>.</summary>
+    /// <summary>Gets or sets <c>fontFamily</c>. Subtitle font family.</summary>
     /// <remarks>ECharts default: <c>'sans-serif'</c>.</remarks>
     public string? FontFamily { get => _p11; set => SetProperty(ref _p11, value, "fontFamily"); }
     private NumberOrString? _p12;
-    /// <summary>Gets or sets <c>fontSize</c>.</summary>
+    /// <summary>Gets or sets <c>fontSize</c>. Subtitle font size.</summary>
     /// <remarks>ECharts default: <c>18</c>.</remarks>
     public NumberOrString? FontSize { get => _p12; set => SetProperty(ref _p12, value, "fontSize"); }
     private ZRFontStyle? _p13;
-    /// <summary>Gets or sets <c>fontStyle</c>.</summary>
+    /// <summary>Gets or sets <c>fontStyle</c>. Subtitle font style.</summary>
     /// <remarks>ECharts default: <c>'normal'</c>.</remarks>
     public ZRFontStyle? FontStyle { get => _p13; set => SetProperty(ref _p13, value, "fontStyle"); }
     private ZRFontWeight? _p14;
-    /// <summary>Gets or sets <c>fontWeight</c>.</summary>
+    /// <summary>Gets or sets <c>fontWeight</c>. Subtitle font thick weight.</summary>
     /// <remarks>ECharts default: <c>'bolder'</c>.</remarks>
     public ZRFontWeight? FontWeight { get => _p14; set => SetProperty(ref _p14, value, "fontWeight"); }
     private double? _p15;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of text block.</summary>
     public double? Height { get => _p15; set => SetProperty(ref _p15, value, "height"); }
     private double? _p16;
-    /// <summary>Gets or sets <c>lineHeight</c>.</summary>
+    /// <summary>Gets or sets <c>lineHeight</c>. Line height of the text fragment.</summary>
     public double? LineHeight { get => _p16; set => SetProperty(ref _p16, value, "lineHeight"); }
     private LineOverflow? _p17;
     /// <summary>Gets or sets <c>lineOverflow</c>.</summary>
@@ -95,7 +95,7 @@ public sealed partial class TitleTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Opacity { get => _p20; set => SetProperty(ref _p20, value, "opacity"); }
     private TextOverflow? _p21;
-    /// <summary>Gets or sets <c>overflow</c>.</summary>
+    /// <summary>Gets or sets <c>overflow</c>. Determine how to display the text when it's overflow.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public TextOverflow? Overflow { get => _p21; set => SetProperty(ref _p21, value, "overflow"); }
     private OneOrMany<double?>? _p22;
@@ -111,7 +111,7 @@ public sealed partial class TitleTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrAuto? Precision { get => _p24; set => SetProperty(ref _p24, value, "precision"); }
     private OptionDictionary<TextCommonOption?>? _p25;
-    /// <summary>Gets or sets <c>rich</c>.</summary>
+    /// <summary>Gets or sets <c>rich</c>. "Rich text styles" can be defined in this <c>rich</c> property.</summary>
     public OptionDictionary<TextCommonOption?>? Rich { get => _p25; set => SetProperty(ref _p25, value, "rich"); }
     private double? _p26;
     /// <summary>Gets or sets <c>rotate</c>.</summary>
@@ -146,37 +146,37 @@ public sealed partial class TitleTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Tag { get => _p33; set => SetProperty(ref _p33, value, "tag"); }
     private string? _p34;
-    /// <summary>Gets or sets <c>textBorderColor</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderColor</c>. Stroke color of the text.</summary>
     public string? TextBorderColor { get => _p34; set => SetProperty(ref _p34, value, "textBorderColor"); }
     private double? _p35;
-    /// <summary>Gets or sets <c>textBorderDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderDashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextBorderDashOffset { get => _p35; set => SetProperty(ref _p35, value, "textBorderDashOffset"); }
     private ZRLineType? _p36;
-    /// <summary>Gets or sets <c>textBorderType</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderType</c>. Stroke line type of the text.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public ZRLineType? TextBorderType { get => _p36; set => SetProperty(ref _p36, value, "textBorderType"); }
     private double? _p37;
-    /// <summary>Gets or sets <c>textBorderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderWidth</c>. Stroke line width of the text.</summary>
     public double? TextBorderWidth { get => _p37; set => SetProperty(ref _p37, value, "textBorderWidth"); }
     private OneOrMany<double?>? _p38;
     /// <summary>Gets or sets <c>textMargin</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OneOrMany<double?>? TextMargin { get => _p38; set => SetProperty(ref _p38, value, "textMargin"); }
     private double? _p39;
-    /// <summary>Gets or sets <c>textShadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowBlur</c>. Shadow blue of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowBlur { get => _p39; set => SetProperty(ref _p39, value, "textShadowBlur"); }
     private string? _p40;
-    /// <summary>Gets or sets <c>textShadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowColor</c>. Shadow color of the text itself.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public string? TextShadowColor { get => _p40; set => SetProperty(ref _p40, value, "textShadowColor"); }
     private double? _p41;
-    /// <summary>Gets or sets <c>textShadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetX</c>. Shadow X offset of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowOffsetX { get => _p41; set => SetProperty(ref _p41, value, "textShadowOffsetX"); }
     private double? _p42;
-    /// <summary>Gets or sets <c>textShadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetY</c>. Shadow Y offset of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowOffsetY { get => _p42; set => SetProperty(ref _p42, value, "textShadowOffsetY"); }
     private bool? _p43;
@@ -184,13 +184,13 @@ public sealed partial class TitleTextStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? ValueAnimation { get => _p43; set => SetProperty(ref _p43, value, "valueAnimation"); }
     private TextVerticalAlign? _p44;
-    /// <summary>Gets or sets <c>verticalAlign</c>.</summary>
+    /// <summary>Gets or sets <c>verticalAlign</c>. Vertical alignment of text, automatic by default.</summary>
     public TextVerticalAlign? VerticalAlign { get => _p44; set => SetProperty(ref _p44, value, "verticalAlign"); }
     private double? _p45;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of text block.</summary>
     public double? Width { get => _p45; set => SetProperty(ref _p45, value, "width"); }
     private bool? _p46;
-    /// <summary>Gets or sets <c>richInheritPlainLabel</c>.</summary>
+    /// <summary>Gets or sets <c>richInheritPlainLabel</c>. Whether rich text inherits plain text style.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? RichInheritPlainLabel { get => _p46; set => SetProperty(ref _p46, value, "richInheritPlainLabel"); }
 }

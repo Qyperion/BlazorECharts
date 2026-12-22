@@ -23,6 +23,6 @@ public sealed partial class TreemapSeriesOptionBlur : OptionObject
     /// <summary>Gets or sets <c>upperLabel</c>.</summary>
     public TreemapSeriesLabelOption? UpperLabel { get => _p2; set => SetProperty(ref _p2, value, "upperLabel"); }
     private LabelLineOption? _p3;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p3; set => SetProperty(ref _p3, value, "labelLine"); }
 }

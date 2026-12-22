@@ -16,53 +16,53 @@ public sealed partial class RadarSeriesOption : SeriesOption
     /// <summary>Creates the radar series.</summary>
     public RadarSeriesOption() : base("radar") { }
     private bool? _p0;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Animation { get => _p0; set => SetProperty(ref _p0, value, "animation"); }
     private AnimationDelay? _p1;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p1; set => SetProperty(ref _p1, value, "animationDelay"); }
     private AnimationDelay? _p2;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Delay before updating animation, which supports callback function for different data to have different animation effects.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p2; set => SetProperty(ref _p2, value, "animationDelayUpdate"); }
     private AnimationDuration? _p3;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p3; set => SetProperty(ref _p3, value, "animationDuration"); }
     private AnimationDuration? _p4;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p4; set => SetProperty(ref _p4, value, "animationDurationUpdate"); }
     private AnimationEasing? _p5;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p5; set => SetProperty(ref _p5, value, "animationEasing"); }
     private AnimationEasing? _p6;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p6; set => SetProperty(ref _p6, value, "animationEasingUpdate"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p7; set => SetProperty(ref _p7, value, "animationThreshold"); }
     private AreaStyleOption? _p8;
-    /// <summary>Gets or sets <c>areaStyle</c>.</summary>
+    /// <summary>Gets or sets <c>areaStyle</c>. Area filling style.</summary>
     public AreaStyleOption? AreaStyle { get => _p8; set => SetProperty(ref _p8, value, "areaStyle"); }
     private string? _p9;
     /// <summary>Gets or sets <c>blendMode</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? BlendMode { get => _p9; set => SetProperty(ref _p9, value, "blendMode"); }
     private RadarSeriesOptionBlur? _p10;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public RadarSeriesOptionBlur? Blur { get => _p10; set => SetProperty(ref _p10, value, "blur"); }
     private ZRColorOneOrMany? _p11;
     /// <summary>Gets or sets <c>color</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColorOneOrMany? Color { get => _p11; set => SetProperty(ref _p11, value, "color"); }
     private ColorBy? _p12;
-    /// <summary>Gets or sets <c>colorBy</c>.</summary>
+    /// <summary>Gets or sets <c>colorBy</c>. The policy to take color from option.color.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public ColorBy? ColorBy { get => _p12; set => SetProperty(ref _p12, value, "colorBy"); }
     private ZRColor?[]?[]? _p13;
@@ -86,10 +86,10 @@ public sealed partial class RadarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p17; set => SetProperty(ref _p17, value, "cursor"); }
     private RadarSeriesOptionDataItem?[]? _p18;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. The data in radar chart is multi-variable (dimension).</summary>
     public RadarSeriesOptionDataItem?[]? Data { get => _p18; set => SetProperty(ref _p18, value, "data"); }
     private NumberOrString? _p19;
-    /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>dataGroupId</c>. A group ID assigned to all data items in the series.</summary>
     public NumberOrString? DataGroupId { get => _p19; set => SetProperty(ref _p19, value, "dataGroupId"); }
     private NumberOrString? _p20;
     /// <summary>Gets or sets <c>datasetId</c>.</summary>
@@ -104,7 +104,7 @@ public sealed partial class RadarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public DimensionDefinitionLoose?[]? Dimensions { get => _p22; set => SetProperty(ref _p22, value, "dimensions"); }
     private RadarSeriesOptionEmphasis? _p23;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public RadarSeriesOptionEmphasis? Emphasis { get => _p23; set => SetProperty(ref _p23, value, "emphasis"); }
     private OptionEncode? _p24;
     /// <summary>Gets or sets <c>encode</c>.</summary>
@@ -115,16 +115,16 @@ public sealed partial class RadarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p25; set => SetProperty(ref _p25, value, "hoverLayerThreshold"); }
     private NumberOrString? _p26;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p26; set => SetProperty(ref _p26, value, "id"); }
     private ItemStyleOption? _p27;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Item style of the inflection point of the lines.</summary>
     public ItemStyleOption? ItemStyle { get => _p27; set => SetProperty(ref _p27, value, "itemStyle"); }
     private SeriesLabelOption? _p28;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Text label of , to explain some data information about graphic item like value, name and so on.</summary>
     public SeriesLabelOption? Label { get => _p28; set => SetProperty(ref _p28, value, "label"); }
     private LabelLayout? _p29;
-    /// <summary>Gets or sets <c>labelLayout</c>.</summary>
+    /// <summary>Gets or sets <c>labelLayout</c>. Unified layout configuration of labels.</summary>
     public LabelLayout? LabelLayout { get => _p29; set => SetProperty(ref _p29, value, "labelLayout"); }
     private LabelLineOption? _p30;
     /// <summary>Gets or sets <c>labelLine</c>.</summary>
@@ -135,7 +135,7 @@ public sealed partial class RadarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? LegendHoverLink { get => _p31; set => SetProperty(ref _p31, value, "legendHoverLink"); }
     private LineStyleOption? _p32;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Line style.</summary>
     public LineStyleOption? LineStyle { get => _p32; set => SetProperty(ref _p32, value, "lineStyle"); }
     private MarkAreaOption? _p33;
     /// <summary>Gets or sets <c>markArea</c>.</summary>
@@ -150,7 +150,7 @@ public sealed partial class RadarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MarkPointOption? MarkPoint { get => _p35; set => SetProperty(ref _p35, value, "markPoint"); }
     private NumberOrString? _p36;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p36; set => SetProperty(ref _p36, value, "name"); }
     private Progressive? _p37;
     /// <summary>Gets or sets <c>progressive</c>.</summary>
@@ -169,17 +169,17 @@ public sealed partial class RadarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? RadarId { get => _p40; set => SetProperty(ref _p40, value, "radarId"); }
     private double? _p41;
-    /// <summary>Gets or sets <c>radarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>radarIndex</c>. Index of radar (coordinate system) component that radar chart uses.</summary>
     public double? RadarIndex { get => _p41; set => SetProperty(ref _p41, value, "radarIndex"); }
     private RadarSeriesOptionSelect? _p42;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Configurations of select state.</summary>
     public RadarSeriesOptionSelect? Select { get => _p42; set => SetProperty(ref _p42, value, "select"); }
     private SelectedMap? _p43;
     /// <summary>Gets or sets <c>selectedMap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SelectedMap? SelectedMap { get => _p43; set => SetProperty(ref _p43, value, "selectedMap"); }
     private SeriesSelectedMode? _p44;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected mode.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public SeriesSelectedMode? SelectedMode { get => _p44; set => SetProperty(ref _p44, value, "selectedMode"); }
     private SeriesLayoutBy? _p45;
@@ -187,7 +187,7 @@ public sealed partial class RadarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLayoutBy? SeriesLayoutBy { get => _p45; set => SetProperty(ref _p45, value, "seriesLayoutBy"); }
     private bool? _p46;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p46; set => SetProperty(ref _p46, value, "silent"); }
     private OptionSourceHeader? _p47;
@@ -203,32 +203,32 @@ public sealed partial class RadarSeriesOption : SeriesOption
     /// <remarks>ECharts default: <c>'circle'</c>.</remarks>
     public Symbol? Symbol { get => _p49; set => SetProperty(ref _p49, value, "symbol"); }
     private bool? _p50;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether to keep aspect for symbols in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p50; set => SetProperty(ref _p50, value, "symbolKeepAspect"); }
     private SymbolOffset? _p51;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Offset of symbol relative to original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public SymbolOffset? SymbolOffset { get => _p51; set => SetProperty(ref _p51, value, "symbolOffset"); }
     private SymbolRotate? _p52;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotate degree of symbol.</summary>
     public SymbolRotate? SymbolRotate { get => _p52; set => SetProperty(ref _p52, value, "symbolRotate"); }
     private SymbolSize? _p53;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Symbol size.</summary>
     /// <remarks>ECharts default: <c>4</c>.</remarks>
     public SymbolSize? SymbolSize { get => _p53; set => SetProperty(ref _p53, value, "symbolSize"); }
     private SeriesTooltipOption? _p54;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series.</summary>
     public SeriesTooltipOption? Tooltip { get => _p54; set => SetProperty(ref _p54, value, "tooltip"); }
     private UniversalTransition? _p55;
-    /// <summary>Gets or sets <c>universalTransition</c>.</summary>
+    /// <summary>Gets or sets <c>universalTransition</c>. Configuration related to universal transition animation.</summary>
     public UniversalTransition? UniversalTransition { get => _p55; set => SetProperty(ref _p55, value, "universalTransition"); }
     private double? _p56;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in Radar, which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p56; set => SetProperty(ref _p56, value, "z"); }
     private double? _p57;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in Radar.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p57; set => SetProperty(ref _p57, value, "zlevel"); }
 }

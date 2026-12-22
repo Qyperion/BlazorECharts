@@ -14,15 +14,15 @@ namespace BlazorECharts.Options;
 public sealed partial class AriaSeriesOptionSingle : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>prefix</c>.</summary>
+    /// <summary>Gets or sets <c>prefix</c>. Holistic descriptions for all series are shown before each series description.</summary>
     /// <remarks>ECharts default: <c>''</c>.</remarks>
     public string? Prefix { get => _p0; set => SetProperty(ref _p0, value, "prefix"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>withName</c>.</summary>
+    /// <summary>Gets or sets <c>withName</c>. This description is used if the series has the <c>name</c> attribute.</summary>
     /// <remarks>ECharts default: <c>' with type {seriesType} named {seriesName}.'</c>.</remarks>
     public string? WithName { get => _p1; set => SetProperty(ref _p1, value, "withName"); }
     private string? _p2;
-    /// <summary>Gets or sets <c>withoutName</c>.</summary>
+    /// <summary>Gets or sets <c>withoutName</c>. This description is used if the series has no <c>name</c> attribute.</summary>
     /// <remarks>ECharts default: <c>' with type {seriesType}.'</c>.</remarks>
     public string? WithoutName { get => _p2; set => SetProperty(ref _p2, value, "withoutName"); }
 }

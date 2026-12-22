@@ -30,11 +30,11 @@ public sealed partial class GraphicLineShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public GraphicLineShapeEnterFrom? LeaveTo { get => _p3; set => SetProperty(ref _p3, value, "leaveTo"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>percent</c>.</summary>
+    /// <summary>Gets or sets <c>percent</c>. Specify the percentage of drawing, useful in animation.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Percent { get => _p4; set => SetProperty(ref _p4, value, "percent"); }
     private GraphicLineShapeTransition? _p5;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. Can be a single property name or an array of property names.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public GraphicLineShapeTransition? Transition { get => _p5; set => SetProperty(ref _p5, value, "transition"); }
     private AnimationOption? _p6;
@@ -42,19 +42,19 @@ public sealed partial class GraphicLineShape : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? UpdateAnimation { get => _p6; set => SetProperty(ref _p6, value, "updateAnimation"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>x1</c>.</summary>
+    /// <summary>Gets or sets <c>x1</c>. X value of the start point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? X1 { get => _p7; set => SetProperty(ref _p7, value, "x1"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>x2</c>.</summary>
+    /// <summary>Gets or sets <c>x2</c>. X value of the end point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? X2 { get => _p8; set => SetProperty(ref _p8, value, "x2"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>y1</c>.</summary>
+    /// <summary>Gets or sets <c>y1</c>. Y value of the start point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Y1 { get => _p9; set => SetProperty(ref _p9, value, "y1"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>y2</c>.</summary>
+    /// <summary>Gets or sets <c>y2</c>. Y value of the end point.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Y2 { get => _p10; set => SetProperty(ref _p10, value, "y2"); }
 }

@@ -14,66 +14,66 @@ namespace BlazorECharts.Options;
 public sealed partial class RadarSeriesDataItemOption : OptionObject
 {
     private AreaStyleOption? _p0;
-    /// <summary>Gets or sets <c>areaStyle</c>.</summary>
+    /// <summary>Gets or sets <c>areaStyle</c>. Area filling style of a single item.</summary>
     public AreaStyleOption? AreaStyle { get => _p0; set => SetProperty(ref _p0, value, "areaStyle"); }
     private RadarSeriesDataItemOptionBlur? _p1;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public RadarSeriesDataItemOptionBlur? Blur { get => _p1; set => SetProperty(ref _p1, value, "blur"); }
     private NumberOrString? _p2;
-    /// <summary>Gets or sets <c>childGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>childGroupId</c>. The group ID of the child data of a data item.</summary>
     public NumberOrString? ChildGroupId { get => _p2; set => SetProperty(ref _p2, value, "childGroupId"); }
     private RadarSeriesDataItemOptionEmphasis? _p3;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public RadarSeriesDataItemOptionEmphasis? Emphasis { get => _p3; set => SetProperty(ref _p3, value, "emphasis"); }
     private NumberOrString? _p4;
-    /// <summary>Gets or sets <c>groupId</c>.</summary>
+    /// <summary>Gets or sets <c>groupId</c>. The group ID of a data item.</summary>
     public NumberOrString? GroupId { get => _p4; set => SetProperty(ref _p4, value, "groupId"); }
     private NumberOrString? _p5;
     /// <summary>Gets or sets <c>id</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Id { get => _p5; set => SetProperty(ref _p5, value, "id"); }
     private ItemStyleOption? _p6;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Style setting of the symbol on single inflection point.</summary>
     public ItemStyleOption? ItemStyle { get => _p6; set => SetProperty(ref _p6, value, "itemStyle"); }
     private SeriesLabelOption? _p7;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Style setting of the text on single inflection point.</summary>
     public SeriesLabelOption? Label { get => _p7; set => SetProperty(ref _p7, value, "label"); }
     private LineStyleOption? _p8;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Line style of a single item.</summary>
     public LineStyleOption? LineStyle { get => _p8; set => SetProperty(ref _p8, value, "lineStyle"); }
     private NumberOrString? _p9;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Data item name.</summary>
     public NumberOrString? Name { get => _p9; set => SetProperty(ref _p9, value, "name"); }
     private RadarSeriesDataItemOptionSelect? _p10;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Configurations of selected state.</summary>
     public RadarSeriesDataItemOptionSelect? Select { get => _p10; set => SetProperty(ref _p10, value, "select"); }
     private bool? _p11;
     /// <summary>Gets or sets <c>selected</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Selected { get => _p11; set => SetProperty(ref _p11, value, "selected"); }
     private string? _p12;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. Symbol of single data.</summary>
     /// <remarks>ECharts default: <c>'circle'</c>.</remarks>
     public string? Symbol { get => _p12; set => SetProperty(ref _p12, value, "symbol"); }
     private bool? _p13;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether to keep aspect for symbols in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p13; set => SetProperty(ref _p13, value, "symbolKeepAspect"); }
     private NumberOrStringOneOrMany? _p14;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Offset of single data symbol relative to original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public NumberOrStringOneOrMany? SymbolOffset { get => _p14; set => SetProperty(ref _p14, value, "symbolOffset"); }
     private double? _p15;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotate degree of single data symbol.</summary>
     public double? SymbolRotate { get => _p15; set => SetProperty(ref _p15, value, "symbolRotate"); }
     private OneOrMany<double?>? _p16;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Single data symbol size.</summary>
     /// <remarks>ECharts default: <c>4</c>.</remarks>
     public OneOrMany<double?>? SymbolSize { get => _p16; set => SetProperty(ref _p16, value, "symbolSize"); }
     private OptionDataValue?[]? _p17;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Numerical value of a single data item.</summary>
     public OptionDataValue?[]? Value { get => _p17; set => SetProperty(ref _p17, value, "value"); }
     private TooltipOption? _p18;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series data.</summary>
     public TooltipOption? Tooltip { get => _p18; set => SetProperty(ref _p18, value, "tooltip"); }
 }

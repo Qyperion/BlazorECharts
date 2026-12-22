@@ -46,43 +46,43 @@ public sealed partial class GeoOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? AnimationThreshold { get => _p7; set => SetProperty(ref _p7, value, "animationThreshold"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>aspectScale</c>.</summary>
+    /// <summary>Gets or sets <c>aspectScale</c>. Used to scale aspect of geo.</summary>
     /// <remarks>ECharts default: <c>0.75</c>.</remarks>
     public double? AspectScale { get => _p8; set => SetProperty(ref _p8, value, "aspectScale"); }
     private GeoStateOption? _p9;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Map area style in blurred state.</summary>
     public GeoStateOption? Blur { get => _p9; set => SetProperty(ref _p9, value, "blur"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between geo component and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Bottom { get => _p10; set => SetProperty(ref _p10, value, "bottom"); }
     private double?[]?[]? _p11;
-    /// <summary>Gets or sets <c>boundingCoords</c>.</summary>
+    /// <summary>Gets or sets <c>boundingCoords</c>. Two dimension array.</summary>
     public double?[]?[]? BoundingCoords { get => _p11; set => SetProperty(ref _p11, value, "boundingCoords"); }
     private NumberOrString? _p12;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p12; set => SetProperty(ref _p12, value, "calendarId"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p13; set => SetProperty(ref _p13, value, "calendarIndex"); }
     private NumberOrString?[]? _p14;
-    /// <summary>Gets or sets <c>center</c>.</summary>
+    /// <summary>Gets or sets <c>center</c>. <c>center</c> specifies which point on the source map should be placed at the center of the viewport (i.e., typically, the center of the canvas).</summary>
     public NumberOrString?[]? Center { get => _p14; set => SetProperty(ref _p14, value, "center"); }
     private bool? _p15;
-    /// <summary>Gets or sets <c>clip</c>.</summary>
+    /// <summary>Gets or sets <c>clip</c>. A <c>rectangular area</c> allocated to <c>geo component</c> is determined by geo.left / .right / .top / .bottom / .width / .height / .aspectScale.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Clip { get => _p15; set => SetProperty(ref _p15, value, "clip"); }
     private CoordinateSystemDataCoord? _p16;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p16; set => SetProperty(ref _p16, value, "coord"); }
     private string? _p17;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>geo</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p17; set => SetProperty(ref _p17, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p18;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>geo</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p18; set => SetProperty(ref _p18, value, "coordinateSystemUsage"); }
     private ZRColor? _p19;
@@ -90,41 +90,41 @@ public sealed partial class GeoOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor? DefaultItemStyleColor { get => _p19; set => SetProperty(ref _p19, value, "defaultItemStyleColor"); }
     private GeoOptionEmphasis? _p20;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Map area style in highlighted state.</summary>
     public GeoOptionEmphasis? Emphasis { get => _p20; set => SetProperty(ref _p20, value, "emphasis"); }
     private NumberOrString? _p21;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of geo component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Height { get => _p21; set => SetProperty(ref _p21, value, "height"); }
     private NumberOrString? _p22;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p22; set => SetProperty(ref _p22, value, "id"); }
     private StaticGeoItemStyleOption? _p23;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of Map Area Border, <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public StaticGeoItemStyleOption? ItemStyle { get => _p23; set => SetProperty(ref _p23, value, "itemStyle"); }
     private GeoLabelOption? _p24;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Text label of , to explain some data information about graphic item like value, name and so on.</summary>
     public GeoLabelOption? Label { get => _p24; set => SetProperty(ref _p24, value, "label"); }
     private NumberOrString?[]? _p25;
-    /// <summary>Gets or sets <c>layoutCenter</c>.</summary>
+    /// <summary>Gets or sets <c>layoutCenter</c>. <c>layoutCenter</c> and <c>layoutSize</c> can specify the rectangular area allocated to geo component, where <c>layoutCenter</c> defines the center position of the area, and <c>layoutSize</c> defines the size of the area.</summary>
     public NumberOrString?[]? LayoutCenter { get => _p25; set => SetProperty(ref _p25, value, "layoutCenter"); }
     private NumberOrString? _p26;
-    /// <summary>Gets or sets <c>layoutSize</c>.</summary>
+    /// <summary>Gets or sets <c>layoutSize</c>. Size of map, see layoutCenter for more information.</summary>
     public NumberOrString? LayoutSize { get => _p26; set => SetProperty(ref _p26, value, "layoutSize"); }
     private NumberOrString? _p27;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between geo component and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Left { get => _p27; set => SetProperty(ref _p27, value, "left"); }
     private string? _p28;
-    /// <summary>Gets or sets <c>map</c>.</summary>
+    /// <summary>Gets or sets <c>map</c>. Map name registered in registerMap.</summary>
     /// <remarks>ECharts default: <c>''</c>.</remarks>
     public string? Map { get => _p28; set => SetProperty(ref _p28, value, "map"); }
     private NumberOrString? _p29;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p29; set => SetProperty(ref _p29, value, "matrixId"); }
     private double? _p30;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p30; set => SetProperty(ref _p30, value, "matrixIndex"); }
     private NumberOrString? _p31;
@@ -132,10 +132,10 @@ public sealed partial class GeoOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p31; set => SetProperty(ref _p31, value, "name"); }
     private OptionDictionary<string?>? _p32;
-    /// <summary>Gets or sets <c>nameMap</c>.</summary>
+    /// <summary>Gets or sets <c>nameMap</c>. Name mapping for customized areas.</summary>
     public OptionDictionary<string?>? NameMap { get => _p32; set => SetProperty(ref _p32, value, "nameMap"); }
     private string? _p33;
-    /// <summary>Gets or sets <c>nameProperty</c>.</summary>
+    /// <summary>Gets or sets <c>nameProperty</c>. Customized property key for GeoJSON feature.</summary>
     /// <remarks>ECharts default: <c>'name'</c>.</remarks>
     public string? NameProperty { get => _p33; set => SetProperty(ref _p33, value, "nameProperty"); }
     private double? _p34;
@@ -143,55 +143,55 @@ public sealed partial class GeoOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? NodeScaleRatio { get => _p34; set => SetProperty(ref _p34, value, "nodeScaleRatio"); }
     private PreserveAspect? _p35;
-    /// <summary>Gets or sets <c>preserveAspect</c>.</summary>
+    /// <summary>Gets or sets <c>preserveAspect</c>. <c>aspect ratio</c> here refers to <c>width / height</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public PreserveAspect? PreserveAspect { get => _p35; set => SetProperty(ref _p35, value, "preserveAspect"); }
     private TextAlign? _p36;
-    /// <summary>Gets or sets <c>preserveAspectAlign</c>.</summary>
+    /// <summary>Gets or sets <c>preserveAspectAlign</c>. Options: <c>'left'</c> | <c>'right'</c> | <c>'center'</c>.</summary>
     /// <remarks>ECharts default: <c>'center'</c>.</remarks>
     public TextAlign? PreserveAspectAlign { get => _p36; set => SetProperty(ref _p36, value, "preserveAspectAlign"); }
     private TextVerticalAlign? _p37;
-    /// <summary>Gets or sets <c>preserveAspectVerticalAlign</c>.</summary>
+    /// <summary>Gets or sets <c>preserveAspectVerticalAlign</c>. Options: <c>'top'</c> | <c>'bottom'</c> | <c>'middle'</c>.</summary>
     /// <remarks>ECharts default: <c>'middle'</c>.</remarks>
     public TextVerticalAlign? PreserveAspectVerticalAlign { get => _p37; set => SetProperty(ref _p37, value, "preserveAspectVerticalAlign"); }
     private GeoProjection? _p38;
-    /// <summary>Gets or sets <c>projection</c>.</summary>
+    /// <summary>Gets or sets <c>projection</c>. For custom map projection, at least two methods <c>project</c>, <c>unproject</c> should be provided to calculate the coordinates after projection and before projection respectively.</summary>
     public GeoProjection? Projection { get => _p38; set => SetProperty(ref _p38, value, "projection"); }
     private RegionOption?[]? _p39;
-    /// <summary>Gets or sets <c>regions</c>.</summary>
+    /// <summary>Gets or sets <c>regions</c>. Configure style for specified regions.</summary>
     public RegionOption?[]? Regions { get => _p39; set => SetProperty(ref _p39, value, "regions"); }
     private NumberOrString? _p40;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between geo component and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Right { get => _p40; set => SetProperty(ref _p40, value, "right"); }
     private Roam? _p41;
-    /// <summary>Gets or sets <c>roam</c>.</summary>
+    /// <summary>Gets or sets <c>roam</c>. Whether to enable mouse or touch roam (move and zoom).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public Roam? Roam { get => _p41; set => SetProperty(ref _p41, value, "roam"); }
     private RoamTrigger? _p42;
-    /// <summary>Gets or sets <c>roamTrigger</c>.</summary>
+    /// <summary>Gets or sets <c>roamTrigger</c>. Roaming can be triggered by mouse dragging or mouse wheel.</summary>
     /// <remarks>ECharts default: <c>'selfRect'</c>.</remarks>
     public RoamTrigger? RoamTrigger { get => _p42; set => SetProperty(ref _p42, value, "roamTrigger"); }
     private ScaleLimitOption? _p43;
-    /// <summary>Gets or sets <c>scaleLimit</c>.</summary>
+    /// <summary>Gets or sets <c>scaleLimit</c>. Limit of zooming, with <c>min</c> and <c>max</c>.</summary>
     public ScaleLimitOption? ScaleLimit { get => _p43; set => SetProperty(ref _p43, value, "scaleLimit"); }
     private RegionOptionSelect? _p44;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Map area style in selected state.</summary>
     public RegionOptionSelect? Select { get => _p44; set => SetProperty(ref _p44, value, "select"); }
     private OptionDictionary<bool?>? _p45;
     /// <summary>Gets or sets <c>selectedMap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDictionary<bool?>? SelectedMap { get => _p45; set => SetProperty(ref _p45, value, "selectedMap"); }
     private SelectedMode? _p46;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected mode decides whether multiple selecting is supported.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public SelectedMode? SelectedMode { get => _p46; set => SetProperty(ref _p46, value, "selectedMode"); }
     private bool? _p47;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the geo component.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p47; set => SetProperty(ref _p47, value, "show"); }
     private bool? _p48;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p48; set => SetProperty(ref _p48, value, "silent"); }
     private AnimationOptionMixin? _p49;
@@ -199,10 +199,10 @@ public sealed partial class GeoOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOptionMixin? StateAnimation { get => _p49; set => SetProperty(ref _p49, value, "stateAnimation"); }
     private GeoTooltipOption? _p50;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in the coordinate system component.</summary>
     public GeoTooltipOption? Tooltip { get => _p50; set => SetProperty(ref _p50, value, "tooltip"); }
     private NumberOrString? _p51;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between geo component and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Top { get => _p51; set => SetProperty(ref _p51, value, "top"); }
     private string? _p52;
@@ -210,19 +210,19 @@ public sealed partial class GeoOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p52; set => SetProperty(ref _p52, value, "type"); }
     private NumberOrString? _p53;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of geo component.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Width { get => _p53; set => SetProperty(ref _p53, value, "width"); }
     private double? _p54;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p54; set => SetProperty(ref _p54, value, "z"); }
     private double? _p55;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p55; set => SetProperty(ref _p55, value, "zlevel"); }
     private double? _p56;
-    /// <summary>Gets or sets <c>zoom</c>.</summary>
+    /// <summary>Gets or sets <c>zoom</c>. Zoom rate of current viewport.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Zoom { get => _p56; set => SetProperty(ref _p56, value, "zoom"); }
 }

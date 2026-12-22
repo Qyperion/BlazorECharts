@@ -14,14 +14,14 @@ namespace BlazorECharts.Options;
 public sealed partial class AnimationOption : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>delay</c>.</summary>
+    /// <summary>Gets or sets <c>delay</c>. Delay of animation, unit: ms.</summary>
     public double? Delay { get => _p0; set => SetProperty(ref _p0, value, "delay"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>duration</c>.</summary>
+    /// <summary>Gets or sets <c>duration</c>. Duration of animation, unit: ms.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public double? Duration { get => _p1; set => SetProperty(ref _p1, value, "duration"); }
     private AnimationEasing? _p2;
-    /// <summary>Gets or sets <c>easing</c>.</summary>
+    /// <summary>Gets or sets <c>easing</c>. Easing effect.</summary>
     /// <remarks>ECharts default: <c>cubicOut</c>.</remarks>
     public AnimationEasing? Easing { get => _p2; set => SetProperty(ref _p2, value, "easing"); }
 }

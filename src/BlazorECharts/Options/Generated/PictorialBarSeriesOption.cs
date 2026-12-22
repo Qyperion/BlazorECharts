@@ -16,70 +16,70 @@ public sealed partial class PictorialBarSeriesOption : SeriesOption
     /// <summary>Creates the pictorialBar series.</summary>
     public PictorialBarSeriesOption() : base("pictorialBar") { }
     private bool? _p0;
-    /// <summary>Gets or sets <c>animation</c>.</summary>
+    /// <summary>Gets or sets <c>animation</c>. Whether to enable animation.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Animation { get => _p0; set => SetProperty(ref _p0, value, "animation"); }
     private AnimationDelay? _p1;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Specify the delay time before animation start.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p1; set => SetProperty(ref _p1, value, "animationDelay"); }
     private AnimationDelay? _p2;
-    /// <summary>Gets or sets <c>animationDelayUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelayUpdate</c>. Specify the delay time before update animation.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p2; set => SetProperty(ref _p2, value, "animationDelayUpdate"); }
     private AnimationDuration? _p3;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>1000</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p3; set => SetProperty(ref _p3, value, "animationDuration"); }
     private AnimationDuration? _p4;
-    /// <summary>Gets or sets <c>animationDurationUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationDurationUpdate</c>. Time for animation to complete, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>300</c>.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p4; set => SetProperty(ref _p4, value, "animationDurationUpdate"); }
     private AnimationEasing? _p5;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p5; set => SetProperty(ref _p5, value, "animationEasing"); }
     private AnimationEasing? _p6;
-    /// <summary>Gets or sets <c>animationEasingUpdate</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasingUpdate</c>. Easing method used for animation.</summary>
     /// <remarks>ECharts default: <c>'cubicOut'</c>.</remarks>
     public AnimationEasing? AnimationEasingUpdate { get => _p6; set => SetProperty(ref _p6, value, "animationEasingUpdate"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>animationThreshold</c>.</summary>
+    /// <summary>Gets or sets <c>animationThreshold</c>. Whether to set graphic number threshold to animation.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? AnimationThreshold { get => _p7; set => SetProperty(ref _p7, value, "animationThreshold"); }
     private NumberOrString? _p8;
-    /// <summary>Gets or sets <c>barCategoryGap</c>.</summary>
+    /// <summary>Gets or sets <c>barCategoryGap</c>. The bar gap of a single series, by default, a suitable spacing is calculated based on the number of series in the bar chart.</summary>
     public NumberOrString? BarCategoryGap { get => _p8; set => SetProperty(ref _p8, value, "barCategoryGap"); }
     private NumberOrString? _p9;
-    /// <summary>Gets or sets <c>barGap</c>.</summary>
+    /// <summary>Gets or sets <c>barGap</c>. The gap between bars between different series, is a percent value like <c>'20%'</c>, which means <c>20%</c> of the bar width.</summary>
     /// <remarks>ECharts default: <c>-100%</c>.</remarks>
     public NumberOrString? BarGap { get => _p9; set => SetProperty(ref _p9, value, "barGap"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>barMaxWidth</c>.</summary>
+    /// <summary>Gets or sets <c>barMaxWidth</c>. The maximum width of the bar.</summary>
     public NumberOrString? BarMaxWidth { get => _p10; set => SetProperty(ref _p10, value, "barMaxWidth"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>barMinAngle</c>.</summary>
+    /// <summary>Gets or sets <c>barMinAngle</c>. The minimum angle of bar.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BarMinAngle { get => _p11; set => SetProperty(ref _p11, value, "barMinAngle"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>barMinHeight</c>.</summary>
+    /// <summary>Gets or sets <c>barMinHeight</c>. The minimum width of bar.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BarMinHeight { get => _p12; set => SetProperty(ref _p12, value, "barMinHeight"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>barMinWidth</c>.</summary>
+    /// <summary>Gets or sets <c>barMinWidth</c>. The minimum width of the bar.</summary>
     public NumberOrString? BarMinWidth { get => _p13; set => SetProperty(ref _p13, value, "barMinWidth"); }
     private NumberOrString? _p14;
-    /// <summary>Gets or sets <c>barWidth</c>.</summary>
+    /// <summary>Gets or sets <c>barWidth</c>. The width of the bar.</summary>
     public NumberOrString? BarWidth { get => _p14; set => SetProperty(ref _p14, value, "barWidth"); }
     private string? _p15;
     /// <summary>Gets or sets <c>blendMode</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? BlendMode { get => _p15; set => SetProperty(ref _p15, value, "blendMode"); }
     private PictorialBarStateOption? _p16;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public PictorialBarStateOption? Blur { get => _p16; set => SetProperty(ref _p16, value, "blur"); }
     private bool? _p17;
-    /// <summary>Gets or sets <c>clip</c>.</summary>
+    /// <summary>Gets or sets <c>clip</c>. Whether to clip series shapes overflowing the coordinate system.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Clip { get => _p17; set => SetProperty(ref _p17, value, "clip"); }
     private ZRColorOneOrMany? _p18;
@@ -87,7 +87,7 @@ public sealed partial class PictorialBarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColorOneOrMany? Color { get => _p18; set => SetProperty(ref _p18, value, "color"); }
     private ColorBy? _p19;
-    /// <summary>Gets or sets <c>colorBy</c>.</summary>
+    /// <summary>Gets or sets <c>colorBy</c>. The policy to take color from option.color.</summary>
     /// <remarks>ECharts default: <c>'series'</c>.</remarks>
     public ColorBy? ColorBy { get => _p19; set => SetProperty(ref _p19, value, "colorBy"); }
     private ZRColor?[]?[]? _p20;
@@ -95,25 +95,25 @@ public sealed partial class PictorialBarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p20; set => SetProperty(ref _p20, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p21;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p21; set => SetProperty(ref _p21, value, "coord"); }
     private CartesianCoordinateSystem? _p22;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-pictorialBar</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'cartesian2d'</c>.</remarks>
     public CartesianCoordinateSystem? CoordinateSystem { get => _p22; set => SetProperty(ref _p22, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p23;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-pictorialBar</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p23; set => SetProperty(ref _p23, value, "coordinateSystemUsage"); }
     private string? _p24;
-    /// <summary>Gets or sets <c>cursor</c>.</summary>
+    /// <summary>Gets or sets <c>cursor</c>. The mouse style when mouse hovers over an element, the same as <c>cursor</c> property in <c>CSS</c>.</summary>
     /// <remarks>ECharts default: <c>pointer</c>.</remarks>
     public string? Cursor { get => _p24; set => SetProperty(ref _p24, value, "cursor"); }
     private PictorialBarSeriesOptionDataItem?[]? _p25;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Data array of series, which can be in the following forms.</summary>
     public PictorialBarSeriesOptionDataItem?[]? Data { get => _p25; set => SetProperty(ref _p25, value, "data"); }
     private NumberOrString? _p26;
-    /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>dataGroupId</c>. A group ID assigned to all data items in the series.</summary>
     public NumberOrString? DataGroupId { get => _p26; set => SetProperty(ref _p26, value, "dataGroupId"); }
     private NumberOrString? _p27;
     /// <summary>Gets or sets <c>datasetId</c>.</summary>
@@ -128,32 +128,32 @@ public sealed partial class PictorialBarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? DefaultBarGap { get => _p29; set => SetProperty(ref _p29, value, "defaultBarGap"); }
     private DimensionDefinitionLoose?[]? _p30;
-    /// <summary>Gets or sets <c>dimensions</c>.</summary>
+    /// <summary>Gets or sets <c>dimensions</c>. <c>dimensions</c> can be used to define dimension info for <c>series.data</c> or <c>dataset.source</c>.</summary>
     public DimensionDefinitionLoose?[]? Dimensions { get => _p30; set => SetProperty(ref _p30, value, "dimensions"); }
     private PictorialBarEmphasisOption? _p31;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public PictorialBarEmphasisOption? Emphasis { get => _p31; set => SetProperty(ref _p31, value, "emphasis"); }
     private OptionEncode? _p32;
-    /// <summary>Gets or sets <c>encode</c>.</summary>
+    /// <summary>Gets or sets <c>encode</c>. Define what is encoded to for each dimension of <c>data</c>.</summary>
     public OptionEncode? Encode { get => _p32; set => SetProperty(ref _p32, value, "encode"); }
     private double? _p33;
     /// <summary>Gets or sets <c>hoverLayerThreshold</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p33; set => SetProperty(ref _p33, value, "hoverLayerThreshold"); }
     private NumberOrString? _p34;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p34; set => SetProperty(ref _p34, value, "id"); }
     private StaticItemStyleOption? _p35;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of , <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p35; set => SetProperty(ref _p35, value, "itemStyle"); }
     private PictorialBarLabelOption? _p36;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Text label of , to explain some data information about graphic item like value, name and so on.</summary>
     public PictorialBarLabelOption? Label { get => _p36; set => SetProperty(ref _p36, value, "label"); }
     private LabelLayout? _p37;
-    /// <summary>Gets or sets <c>labelLayout</c>.</summary>
+    /// <summary>Gets or sets <c>labelLayout</c>. Unified layout configuration of labels.</summary>
     public LabelLayout? LabelLayout { get => _p37; set => SetProperty(ref _p37, value, "labelLayout"); }
     private LabelLineOption? _p38;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p38; set => SetProperty(ref _p38, value, "labelLine"); }
     private bool? _p39;
     /// <summary>Gets or sets <c>large</c>.</summary>
@@ -164,20 +164,20 @@ public sealed partial class PictorialBarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? LargeThreshold { get => _p40; set => SetProperty(ref _p40, value, "largeThreshold"); }
     private bool? _p41;
-    /// <summary>Gets or sets <c>legendHoverLink</c>.</summary>
+    /// <summary>Gets or sets <c>legendHoverLink</c>. Whether to enable highlighting chart when legend is being hovered.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? LegendHoverLink { get => _p41; set => SetProperty(ref _p41, value, "legendHoverLink"); }
     private MarkAreaOption? _p42;
-    /// <summary>Gets or sets <c>markArea</c>.</summary>
+    /// <summary>Gets or sets <c>markArea</c>. Used to mark an area in chart.</summary>
     public MarkAreaOption? MarkArea { get => _p42; set => SetProperty(ref _p42, value, "markArea"); }
     private MarkLineOption? _p43;
-    /// <summary>Gets or sets <c>markLine</c>.</summary>
+    /// <summary>Gets or sets <c>markLine</c>. Use a line in the chart to illustrate.</summary>
     public MarkLineOption? MarkLine { get => _p43; set => SetProperty(ref _p43, value, "markLine"); }
     private MarkPointOption? _p44;
-    /// <summary>Gets or sets <c>markPoint</c>.</summary>
+    /// <summary>Gets or sets <c>markPoint</c>. Mark point in a chart.</summary>
     public MarkPointOption? MarkPoint { get => _p44; set => SetProperty(ref _p44, value, "markPoint"); }
     private NumberOrString? _p45;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p45; set => SetProperty(ref _p45, value, "name"); }
     private NumberOrString? _p46;
     /// <summary>Gets or sets <c>polarId</c>.</summary>
@@ -200,14 +200,14 @@ public sealed partial class PictorialBarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ProgressiveThreshold { get => _p50; set => SetProperty(ref _p50, value, "progressiveThreshold"); }
     private PictorialBarSelectOption? _p51;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Configurations of select state.</summary>
     public PictorialBarSelectOption? Select { get => _p51; set => SetProperty(ref _p51, value, "select"); }
     private SelectedMap? _p52;
     /// <summary>Gets or sets <c>selectedMap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SelectedMap? SelectedMap { get => _p52; set => SetProperty(ref _p52, value, "selectedMap"); }
     private SeriesSelectedMode? _p53;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected mode.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public SeriesSelectedMode? SelectedMode { get => _p53; set => SetProperty(ref _p53, value, "selectedMode"); }
     private SeriesLayoutBy? _p54;
@@ -215,7 +215,7 @@ public sealed partial class PictorialBarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLayoutBy? SeriesLayoutBy { get => _p54; set => SetProperty(ref _p54, value, "seriesLayoutBy"); }
     private bool? _p55;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p55; set => SetProperty(ref _p55, value, "silent"); }
     private OptionSourceHeader? _p56;
@@ -239,73 +239,73 @@ public sealed partial class PictorialBarSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? StateAnimation { get => _p60; set => SetProperty(ref _p60, value, "stateAnimation"); }
     private string? _p61;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. Specify the type of graphic elements.</summary>
     /// <remarks>ECharts default: <c>'circle'</c>.</remarks>
     public string? Symbol { get => _p61; set => SetProperty(ref _p61, value, "symbol"); }
     private OneOrMany<double?>? _p62;
-    /// <summary>Gets or sets <c>symbolBoundingData</c>.</summary>
+    /// <summary>Gets or sets <c>symbolBoundingData</c>. Defines a bounding area available for the graphic elements.</summary>
     public OneOrMany<double?>? SymbolBoundingData { get => _p62; set => SetProperty(ref _p62, value, "symbolBoundingData"); }
     private bool? _p63;
-    /// <summary>Gets or sets <c>symbolClip</c>.</summary>
+    /// <summary>Gets or sets <c>symbolClip</c>. Whether to clip graphic elements.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolClip { get => _p63; set => SetProperty(ref _p63, value, "symbolClip"); }
     private NumberOrStringOneOrMany? _p64;
-    /// <summary>Gets or sets <c>symbolMargin</c>.</summary>
+    /// <summary>Gets or sets <c>symbolMargin</c>. Specify margin of both sides of a graphic element.</summary>
     public NumberOrStringOneOrMany? SymbolMargin { get => _p64; set => SetProperty(ref _p64, value, "symbolMargin"); }
     private NumberOrStringOneOrMany? _p65;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Specify the offset of graphic element according to its original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public NumberOrStringOneOrMany? SymbolOffset { get => _p65; set => SetProperty(ref _p65, value, "symbolOffset"); }
     private double? _p66;
-    /// <summary>Gets or sets <c>symbolPatternSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolPatternSize</c>. Image can be used as the pattern of graphic elements.</summary>
     /// <remarks>ECharts default: <c>400</c>.</remarks>
     public double? SymbolPatternSize { get => _p66; set => SetProperty(ref _p66, value, "symbolPatternSize"); }
     private SymbolPosition? _p67;
-    /// <summary>Gets or sets <c>symbolPosition</c>.</summary>
+    /// <summary>Gets or sets <c>symbolPosition</c>. Specify the location of the graphic elements.</summary>
     /// <remarks>ECharts default: <c>'start'</c>.</remarks>
     public SymbolPosition? SymbolPosition { get => _p67; set => SetProperty(ref _p67, value, "symbolPosition"); }
     private SymbolRepeat? _p68;
-    /// <summary>Gets or sets <c>symbolRepeat</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRepeat</c>. Whether to repeat a graphic element.</summary>
     public SymbolRepeat? SymbolRepeat { get => _p68; set => SetProperty(ref _p68, value, "symbolRepeat"); }
     private StartOrEndPosition? _p69;
-    /// <summary>Gets or sets <c>symbolRepeatDirection</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRepeatDirection</c>. When symbolRepeat is used, <c>symbolRepeatDirection</c> specifies the render order of the repeated graphic elements.</summary>
     /// <remarks>ECharts default: <c>'start'</c>.</remarks>
     public StartOrEndPosition? SymbolRepeatDirection { get => _p69; set => SetProperty(ref _p69, value, "symbolRepeatDirection"); }
     private double? _p70;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. The degree of the rotation of a graphic element.</summary>
     public double? SymbolRotate { get => _p70; set => SetProperty(ref _p70, value, "symbolRotate"); }
     private NumberOrStringOneOrMany? _p71;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Symbol size.</summary>
     /// <remarks>ECharts default: <c>['100%', '100%']</c>.</remarks>
     public NumberOrStringOneOrMany? SymbolSize { get => _p71; set => SetProperty(ref _p71, value, "symbolSize"); }
     private SeriesTooltipOption? _p72;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series.</summary>
     public SeriesTooltipOption? Tooltip { get => _p72; set => SetProperty(ref _p72, value, "tooltip"); }
     private UniversalTransition? _p73;
-    /// <summary>Gets or sets <c>universalTransition</c>.</summary>
+    /// <summary>Gets or sets <c>universalTransition</c>. Configuration related to universal transition animation.</summary>
     public UniversalTransition? UniversalTransition { get => _p73; set => SetProperty(ref _p73, value, "universalTransition"); }
     private NumberOrString? _p74;
-    /// <summary>Gets or sets <c>xAxisId</c>.</summary>
+    /// <summary>Gets or sets <c>xAxisId</c>. The id of the xAxis to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? XAxisId { get => _p74; set => SetProperty(ref _p74, value, "xAxisId"); }
     private double? _p75;
-    /// <summary>Gets or sets <c>xAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>xAxisIndex</c>. The index of the xAxis to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? XAxisIndex { get => _p75; set => SetProperty(ref _p75, value, "xAxisIndex"); }
     private NumberOrString? _p76;
-    /// <summary>Gets or sets <c>yAxisId</c>.</summary>
+    /// <summary>Gets or sets <c>yAxisId</c>. The index of the yAxis to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? YAxisId { get => _p76; set => SetProperty(ref _p76, value, "yAxisId"); }
     private double? _p77;
-    /// <summary>Gets or sets <c>yAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>yAxisIndex</c>. The index of the yAxis to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? YAxisIndex { get => _p77; set => SetProperty(ref _p77, value, "yAxisIndex"); }
     private double? _p78;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in Pictorial bar chart , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p78; set => SetProperty(ref _p78, value, "z"); }
     private double? _p79;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in Pictorial bar chart.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p79; set => SetProperty(ref _p79, value, "zlevel"); }
 }

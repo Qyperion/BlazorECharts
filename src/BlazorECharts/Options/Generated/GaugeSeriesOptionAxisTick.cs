@@ -14,22 +14,22 @@ namespace BlazorECharts.Options;
 public sealed partial class GaugeSeriesOptionAxisTick : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>distance</c>.</summary>
+    /// <summary>Gets or sets <c>distance</c>. The distance between the tick line and axis line.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? Distance { get => _p0; set => SetProperty(ref _p0, value, "distance"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>length</c>.</summary>
+    /// <summary>Gets or sets <c>length</c>. The length of tick line, can be a percentage value relative to radius.</summary>
     /// <remarks>ECharts default: <c>6</c>.</remarks>
     public NumberOrString? Length { get => _p1; set => SetProperty(ref _p1, value, "length"); }
     private LineStyleOption? _p2;
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineStyleOption? LineStyle { get => _p2; set => SetProperty(ref _p2, value, "lineStyle"); }
     private bool? _p3;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the scale.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p3; set => SetProperty(ref _p3, value, "show"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>splitNumber</c>.</summary>
+    /// <summary>Gets or sets <c>splitNumber</c>. The split scale number between split line.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public double? SplitNumber { get => _p4; set => SetProperty(ref _p4, value, "splitNumber"); }
 }

@@ -12,27 +12,27 @@ namespace BlazorECharts.WordCloud;
 public sealed class WordCloudDataItem : OptionObject
 {
     private string? _name;
-    /// <summary>Gets or sets the exact upstream name value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>name</c>. The word.</summary>
     public string? Name { get => _name; set { SetProperty(ref _name, value, "name"); } }
     private WordCloudNumberOrNumbers? _value;
-    /// <summary>Gets or sets the exact upstream value value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>value</c>. The value that sets the font size within <c>sizeRange</c>.</summary>
     public WordCloudNumberOrNumbers? Value { get => _value; set { SetProperty(ref _value, value, "value"); } }
     private WordCloudItemTextStyle? _textStyle;
-    /// <summary>Gets or sets the exact upstream textStyle value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textStyle</c>. The text style of this word.</summary>
     public WordCloudItemTextStyle? TextStyle { get => _textStyle; set { SetProperty(ref _textStyle, value, "textStyle"); } }
     private WordCloudState? _emphasis;
-    /// <summary>Gets or sets the exact upstream emphasis value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. The style of this word under the pointer.</summary>
     public WordCloudState? Emphasis { get => _emphasis; set { SetProperty(ref _emphasis, value, "emphasis"); } }
     private WordCloudState? _blur;
-    /// <summary>Gets or sets the exact upstream blur value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>blur</c>. The style of this word when another one is emphasized.</summary>
     public WordCloudState? Blur { get => _blur; set { SetProperty(ref _blur, value, "blur"); } }
     private NumberOrString? _id;
-    /// <summary>Gets or sets the exact upstream id value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>id</c>. The id of the data item.</summary>
     public NumberOrString? Id { get => _id; set { SetProperty(ref _id, value, "id"); } }
     private bool? _selected;
-    /// <summary>Gets or sets the exact upstream selected value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>selected</c>. Whether the word is selected.</summary>
     public bool? Selected { get => _selected; set { SetProperty(ref _selected, value, "selected"); } }
     private WordCloudDataTooltip? _tooltip;
-    /// <summary>Gets or sets the exact upstream tooltip value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. The tooltip of this word.</summary>
     public WordCloudDataTooltip? Tooltip { get => _tooltip; set { SetProperty(ref _tooltip, value, "tooltip"); } }
 }

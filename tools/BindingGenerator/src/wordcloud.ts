@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { callbackDoc, markup } from './emit-signatures.ts';
 import { removeStaleFiles } from './generated-files.ts';
 
 interface Model {
@@ -22,6 +23,12 @@ interface Mapping {
 
   /** Model.property → why a member kept for parity with the plugin's own d.ts has no runtime effect. */
   noEffect?: Record<string, string>;
+
+  /** What a member is, by `Model.member` or by a name that several models share; `code` spans become <c>. */
+  summaries: Record<string, string>;
+
+  /** What each callback of `callbacks` is for, what it gets and what it returns. */
+  callbackDocs: Record<string, { summary: string; parameters: Record<string, string>; returns: string }>;
 }
 
 interface Source {
@@ -388,6 +395,15 @@ export async function generateWordCloud(input?: Mapping) {
                     : s === 'WordCloudRichText' ? `WordCloudRichText.Read(${v}, context)`
                       : config.models[s] ? `Read${s}(${v}, context)` : `${s}.Read(${v})`;
   const files = new Map<string, string>();
+  const usedSummaries = new Set<string>();
+  const summaryOf = (model: string, member: string) => {
+    const key = `${model}.${member}` in config.summaries ? `${model}.${member}` : member;
+    if (!config.summaries[key]?.trim())
+      throw new Error(`WordCloud summaries must describe ${model}.${member}`);
+
+    usedSummaries.add(key);
+    return config.summaries[key];
+  };
   let registration = header + '/// <summary>Explicit serializers and readers for the optional WordCloud models.</summary>\npublic static class WordCloudTypeRegistration\n{\n    private static readonly Lazy<EChartsSerializationContext> s_readContext = new(() => { var context = OptionMetadata.CreateContext(); Register(context); return context; });\n    internal static EChartsSerializationContext ReadContext => s_readContext.Value;\n    /// <summary>Adds WordCloud metadata to an existing core context.</summary>\n    public static void Register(EChartsSerializationContext context)\n    {\n';
   for (const [name, model] of Object.entries(config.models)) {
     const series = name === 'WordCloudSeriesOption';
@@ -404,7 +420,7 @@ export async function generateWordCloud(input?: Mapping) {
       const remarks = noEffect.has(`${name}.${n}`)
         ? `    /// <remarks>No effect in @qyperion/echarts-wordcloud ${config.version}: ${noEffect.get(`${name}.${n}`)!.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</remarks>\n`
         : '';
-      code += `    private ${cs(s)}? _${n};\n    /// <summary>Gets or sets the exact upstream ${n} value, preserving explicit null.</summary>\n${remarks}    public ${cs(s)}? ${pascal(n)} { get => _${n}; set { ${validation}SetProperty(ref _${n}, value, "${n}"); } }\n`;
+      code += `    private ${cs(s)}? _${n};\n    /// <summary>Gets or sets <c>${n}</c>. ${markup(summaryOf(name, n))}</summary>\n${remarks}    public ${cs(s)}? ${pascal(n)} { get => _${n}; set { ${validation}SetProperty(ref _${n}, value, "${n}"); } }\n`;
     }
 
     files.set(root + `Options/Generated/${name}.g.cs`, code + '}\n');
@@ -482,10 +498,17 @@ export async function generateWordCloud(input?: Mapping) {
     files.set(root + `Options/Generated/${name}.g.cs`, code);
   }
 
-  for (const [name, signature] of Object.entries(config.callbacks))
+  const unusedSummaries = Object.keys(config.summaries).filter(key => !usedSummaries.has(key));
+  if (unusedSummaries.length)
+    throw new Error(`WordCloud summaries of missing members: ${unusedSummaries.join(', ')}`);
+
+  if (Object.keys(config.callbackDocs).sort().join() !== Object.keys(config.callbacks).sort().join())
+    throw new Error('WordCloud callbackDocs must describe exactly the callbacks');
+
+  for (const name of Object.keys(config.callbacks))
     files.set(
       root + `Options/Generated/${name}.g.cs`,
-      header + `/// <summary>Browser callback ${signature.replaceAll('=>', 'returns').replaceAll('<', '&lt;')}.</summary>\npublic readonly struct ${name} : IJsFunctionSignature\n{\n    /// <summary>Gets the source contract identity.</summary>\n    public static string Id => "wordcloud:${name}";\n}\n`
+      header + callbackDoc(config.callbackDocs[name]) + `public readonly struct ${name} : IJsFunctionSignature\n{\n    /// <summary>Gets the source contract identity.</summary>\n    public static string Id => "wordcloud:${name}";\n}\n`
     );
 
   const callbacks = Object.entries(config.callbacks).map(([name, signature]) => ({

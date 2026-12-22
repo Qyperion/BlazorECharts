@@ -18,11 +18,11 @@ public sealed partial class PieLabelOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TextAlign? Align { get => _p0; set => SetProperty(ref _p0, value, "align"); }
     private PieLabelOptionAlignTo? _p1;
-    /// <summary>Gets or sets <c>alignTo</c>.</summary>
+    /// <summary>Gets or sets <c>alignTo</c>. Label aligning policy.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public PieLabelOptionAlignTo? AlignTo { get => _p1; set => SetProperty(ref _p1, value, "alignTo"); }
     private TextBackgroundColor? _p2;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. Background color of the text fragment.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public TextBackgroundColor? BackgroundColor { get => _p2; set => SetProperty(ref _p2, value, "backgroundColor"); }
     private TextVerticalAlign? _p3;
@@ -30,30 +30,30 @@ public sealed partial class PieLabelOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TextVerticalAlign? Baseline { get => _p3; set => SetProperty(ref _p3, value, "baseline"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>bleedMargin</c>.</summary>
+    /// <summary>Gets or sets <c>bleedMargin</c>. The horizontal distance between text and viewport when label.position is <c>'outer'</c> and label.alignTo is <c>'none'</c> or <c>'labelLine'</c>.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? BleedMargin { get => _p4; set => SetProperty(ref _p4, value, "bleedMargin"); }
     private string? _p5;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color of the text fragment.</summary>
     public string? BorderColor { get => _p5; set => SetProperty(ref _p5, value, "borderColor"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>borderDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>borderDashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderDashOffset { get => _p6; set => SetProperty(ref _p6, value, "borderDashOffset"); }
     private OneOrMany<double?>? _p7;
-    /// <summary>Gets or sets <c>borderRadius</c>.</summary>
+    /// <summary>Gets or sets <c>borderRadius</c>. Border radius of the text fragment.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public OneOrMany<double?>? BorderRadius { get => _p7; set => SetProperty(ref _p7, value, "borderRadius"); }
     private ZRLineType? _p8;
-    /// <summary>Gets or sets <c>borderType</c>.</summary>
+    /// <summary>Gets or sets <c>borderType</c>. The text fragment border type.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public ZRLineType? BorderType { get => _p8; set => SetProperty(ref _p8, value, "borderType"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width of the text fragment.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderWidth { get => _p9; set => SetProperty(ref _p9, value, "borderWidth"); }
     private string? _p10;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Text color.</summary>
     /// <remarks>ECharts default: <c>'#fff'</c>.</remarks>
     public string? Color { get => _p10; set => SetProperty(ref _p10, value, "color"); }
     private double? _p11;
@@ -61,41 +61,41 @@ public sealed partial class PieLabelOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Distance { get => _p11; set => SetProperty(ref _p11, value, "distance"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>distanceToLabelLine</c>.</summary>
+    /// <summary>Gets or sets <c>distanceToLabelLine</c>. Distance between label line and text.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public double? DistanceToLabelLine { get => _p12; set => SetProperty(ref _p12, value, "distanceToLabelLine"); }
     private NumberOrString? _p13;
-    /// <summary>Gets or sets <c>edgeDistance</c>.</summary>
+    /// <summary>Gets or sets <c>edgeDistance</c>. The horizontal distance between text edges and viewport when label.position is <c>'outer'</c> and label.alignTo is <c>'edge'</c>.</summary>
     /// <remarks>ECharts default: <c>'25%'</c>.</remarks>
     public NumberOrString? EdgeDistance { get => _p13; set => SetProperty(ref _p13, value, "edgeDistance"); }
     private string? _p14;
-    /// <summary>Gets or sets <c>ellipsis</c>.</summary>
+    /// <summary>Gets or sets <c>ellipsis</c>. Ellipsis to be displayed when <c>overflow</c> is set to <c>truncate</c>.</summary>
     /// <remarks>ECharts default: <c>'...'</c>.</remarks>
     public string? Ellipsis { get => _p14; set => SetProperty(ref _p14, value, "ellipsis"); }
     private string? _p15;
-    /// <summary>Gets or sets <c>fontFamily</c>.</summary>
+    /// <summary>Gets or sets <c>fontFamily</c>. Font family.</summary>
     /// <remarks>ECharts default: <c>'sans-serif'</c>.</remarks>
     public string? FontFamily { get => _p15; set => SetProperty(ref _p15, value, "fontFamily"); }
     private NumberOrString? _p16;
-    /// <summary>Gets or sets <c>fontSize</c>.</summary>
+    /// <summary>Gets or sets <c>fontSize</c>. Font size.</summary>
     /// <remarks>ECharts default: <c>12</c>.</remarks>
     public NumberOrString? FontSize { get => _p16; set => SetProperty(ref _p16, value, "fontSize"); }
     private ZRFontStyle? _p17;
-    /// <summary>Gets or sets <c>fontStyle</c>.</summary>
+    /// <summary>Gets or sets <c>fontStyle</c>. Font style.</summary>
     /// <remarks>ECharts default: <c>'normal'</c>.</remarks>
     public ZRFontStyle? FontStyle { get => _p17; set => SetProperty(ref _p17, value, "fontStyle"); }
     private ZRFontWeight? _p18;
-    /// <summary>Gets or sets <c>fontWeight</c>.</summary>
+    /// <summary>Gets or sets <c>fontWeight</c>. Font thick weight.</summary>
     /// <remarks>ECharts default: <c>'normal'</c>.</remarks>
     public ZRFontWeight? FontWeight { get => _p18; set => SetProperty(ref _p18, value, "fontWeight"); }
     private SeriesLabelFormatter? _p19;
-    /// <summary>Gets or sets <c>formatter</c>.</summary>
+    /// <summary>Gets or sets <c>formatter</c>. Data label formatter, which supports string template and callback function.</summary>
     public SeriesLabelFormatter? Formatter { get => _p19; set => SetProperty(ref _p19, value, "formatter"); }
     private double? _p20;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of text block.</summary>
     public double? Height { get => _p20; set => SetProperty(ref _p20, value, "height"); }
     private double? _p21;
-    /// <summary>Gets or sets <c>lineHeight</c>.</summary>
+    /// <summary>Gets or sets <c>lineHeight</c>. Line height of the text fragment.</summary>
     public double? LineHeight { get => _p21; set => SetProperty(ref _p21, value, "lineHeight"); }
     private LineOverflow? _p22;
     /// <summary>Gets or sets <c>lineOverflow</c>.</summary>
@@ -107,7 +107,7 @@ public sealed partial class PieLabelOption : OptionObject
     [Obsolete("Deprecated in ECharts 6.1.0: Use `edgeDistance` instead.")]
     public NumberOrString? Margin { get => _p23; set => SetProperty(ref _p23, value, "margin"); }
     private double? _p24;
-    /// <summary>Gets or sets <c>minMargin</c>.</summary>
+    /// <summary>Gets or sets <c>minMargin</c>. Minimal margin between labels.</summary>
     public double? MinMargin { get => _p24; set => SetProperty(ref _p24, value, "minMargin"); }
     private double?[]? _p25;
     /// <summary>Gets or sets <c>offset</c>.</summary>
@@ -118,15 +118,15 @@ public sealed partial class PieLabelOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Opacity { get => _p26; set => SetProperty(ref _p26, value, "opacity"); }
     private TextOverflow? _p27;
-    /// <summary>Gets or sets <c>overflow</c>.</summary>
+    /// <summary>Gets or sets <c>overflow</c>. Determine how to display the text when it's overflow.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public TextOverflow? Overflow { get => _p27; set => SetProperty(ref _p27, value, "overflow"); }
     private OneOrMany<double?>? _p28;
-    /// <summary>Gets or sets <c>padding</c>.</summary>
+    /// <summary>Gets or sets <c>padding</c>. Padding of the text fragment.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public OneOrMany<double?>? Padding { get => _p28; set => SetProperty(ref _p28, value, "padding"); }
     private PieLabelOptionPosition? _p29;
-    /// <summary>Gets or sets <c>position</c>.</summary>
+    /// <summary>Gets or sets <c>position</c>. The position of label.</summary>
     /// <remarks>ECharts default: <c>'outside'</c>.</remarks>
     public PieLabelOptionPosition? Position { get => _p29; set => SetProperty(ref _p29, value, "position"); }
     private NumberOrAuto? _p30;
@@ -134,25 +134,25 @@ public sealed partial class PieLabelOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrAuto? Precision { get => _p30; set => SetProperty(ref _p30, value, "precision"); }
     private OptionDictionary<TextCommonOption?>? _p31;
-    /// <summary>Gets or sets <c>rich</c>.</summary>
+    /// <summary>Gets or sets <c>rich</c>. "Rich text styles" can be defined in this <c>rich</c> property.</summary>
     public OptionDictionary<TextCommonOption?>? Rich { get => _p31; set => SetProperty(ref _p31, value, "rich"); }
     private PieLabelOptionRotate? _p32;
-    /// <summary>Gets or sets <c>rotate</c>.</summary>
+    /// <summary>Gets or sets <c>rotate</c>. Label rotation.</summary>
     public PieLabelOptionRotate? Rotate { get => _p32; set => SetProperty(ref _p32, value, "rotate"); }
     private double? _p33;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Show blur of the text block.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowBlur { get => _p33; set => SetProperty(ref _p33, value, "shadowBlur"); }
     private string? _p34;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color of the text block.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public string? ShadowColor { get => _p34; set => SetProperty(ref _p34, value, "shadowColor"); }
     private double? _p35;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Shadow X offset of the text block.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p35; set => SetProperty(ref _p35, value, "shadowOffsetX"); }
     private double? _p36;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Shadow Y offset of the text block.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p36; set => SetProperty(ref _p36, value, "shadowOffsetY"); }
     private bool? _p37;
@@ -160,7 +160,7 @@ public sealed partial class PieLabelOption : OptionObject
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p37; set => SetProperty(ref _p37, value, "show"); }
     private bool? _p38;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore mouse events.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p38; set => SetProperty(ref _p38, value, "silent"); }
     private string? _p39;
@@ -168,36 +168,36 @@ public sealed partial class PieLabelOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Tag { get => _p39; set => SetProperty(ref _p39, value, "tag"); }
     private string? _p40;
-    /// <summary>Gets or sets <c>textBorderColor</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderColor</c>. Stroke color of the text.</summary>
     public string? TextBorderColor { get => _p40; set => SetProperty(ref _p40, value, "textBorderColor"); }
     private double? _p41;
-    /// <summary>Gets or sets <c>textBorderDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderDashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextBorderDashOffset { get => _p41; set => SetProperty(ref _p41, value, "textBorderDashOffset"); }
     private ZRLineType? _p42;
-    /// <summary>Gets or sets <c>textBorderType</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderType</c>. Stroke line type of the text.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public ZRLineType? TextBorderType { get => _p42; set => SetProperty(ref _p42, value, "textBorderType"); }
     private double? _p43;
-    /// <summary>Gets or sets <c>textBorderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderWidth</c>. Stroke line width of the text.</summary>
     public double? TextBorderWidth { get => _p43; set => SetProperty(ref _p43, value, "textBorderWidth"); }
     private OneOrMany<double?>? _p44;
-    /// <summary>Gets or sets <c>textMargin</c>.</summary>
+    /// <summary>Gets or sets <c>textMargin</c>. The space around the label to escape from overlapping.</summary>
     public OneOrMany<double?>? TextMargin { get => _p44; set => SetProperty(ref _p44, value, "textMargin"); }
     private double? _p45;
-    /// <summary>Gets or sets <c>textShadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowBlur</c>. Shadow blue of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowBlur { get => _p45; set => SetProperty(ref _p45, value, "textShadowBlur"); }
     private string? _p46;
-    /// <summary>Gets or sets <c>textShadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowColor</c>. Shadow color of the text itself.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public string? TextShadowColor { get => _p46; set => SetProperty(ref _p46, value, "textShadowColor"); }
     private double? _p47;
-    /// <summary>Gets or sets <c>textShadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetX</c>. Shadow X offset of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowOffsetX { get => _p47; set => SetProperty(ref _p47, value, "textShadowOffsetX"); }
     private double? _p48;
-    /// <summary>Gets or sets <c>textShadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetY</c>. Shadow Y offset of the text itself.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? TextShadowOffsetY { get => _p48; set => SetProperty(ref _p48, value, "textShadowOffsetY"); }
     private bool? _p49;
@@ -209,10 +209,10 @@ public sealed partial class PieLabelOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TextVerticalAlign? VerticalAlign { get => _p50; set => SetProperty(ref _p50, value, "verticalAlign"); }
     private NumberOrString? _p51;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of text block.</summary>
     public NumberOrString? Width { get => _p51; set => SetProperty(ref _p51, value, "width"); }
     private bool? _p52;
-    /// <summary>Gets or sets <c>richInheritPlainLabel</c>.</summary>
+    /// <summary>Gets or sets <c>richInheritPlainLabel</c>. Whether rich text inherits plain text style.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? RichInheritPlainLabel { get => _p52; set => SetProperty(ref _p52, value, "richInheritPlainLabel"); }
 }

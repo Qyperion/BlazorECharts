@@ -14,35 +14,35 @@ namespace BlazorECharts.Options;
 public sealed partial class ToolboxDataViewFeatureOption : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. Background color of the floating layer in data view.</summary>
     /// <remarks>ECharts default: <c>'#fff'</c>.</remarks>
     public string? BackgroundColor { get => _p0; set => SetProperty(ref _p0, value, "backgroundColor"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>buttonColor</c>.</summary>
+    /// <summary>Gets or sets <c>buttonColor</c>. Button color.</summary>
     /// <remarks>ECharts default: <c>'#c23531'</c>.</remarks>
     public string? ButtonColor { get => _p1; set => SetProperty(ref _p1, value, "buttonColor"); }
     private string? _p2;
-    /// <summary>Gets or sets <c>buttonTextColor</c>.</summary>
+    /// <summary>Gets or sets <c>buttonTextColor</c>. Color of button text.</summary>
     /// <remarks>ECharts default: <c>'#fff'</c>.</remarks>
     public string? ButtonTextColor { get => _p2; set => SetProperty(ref _p2, value, "buttonTextColor"); }
     private JsFunction<ToolboxDataViewFeatureOptionContentToOptionSignature>? _p3;
-    /// <summary>Gets or sets <c>contentToOption</c>.</summary>
+    /// <summary>Gets or sets <c>contentToOption</c>. When optionToContent is used, if you want to support refreshing chart after data changes, you need to implement the logic to merge options in this function.</summary>
     public JsFunction<ToolboxDataViewFeatureOptionContentToOptionSignature>? ContentToOption { get => _p3; set => SetProperty(ref _p3, value, "contentToOption"); }
     private ToolboxFeatureEmphasisOption? _p4;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
     public ToolboxFeatureEmphasisOption? Emphasis { get => _p4; set => SetProperty(ref _p4, value, "emphasis"); }
     private string? _p5;
-    /// <summary>Gets or sets <c>icon</c>.</summary>
+    /// <summary>Gets or sets <c>icon</c>. It can be set to an image with <c>'image://url'</c> , in which URL is the link to an image, or <c>dataURI</c> of an image.</summary>
     public string? Icon { get => _p5; set => SetProperty(ref _p5, value, "icon"); }
     private OptionDictionary<DisplayState?>? _p6;
     /// <summary>Gets or sets <c>iconStatus</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDictionary<DisplayState?>? IconStatus { get => _p6; set => SetProperty(ref _p6, value, "iconStatus"); }
     private IconStyle? _p7;
-    /// <summary>Gets or sets <c>iconStyle</c>.</summary>
+    /// <summary>Gets or sets <c>iconStyle</c>. The style setting of data view icon.</summary>
     public IconStyle? IconStyle { get => _p7; set => SetProperty(ref _p7, value, "iconStyle"); }
     private string?[]? _p8;
-    /// <summary>Gets or sets <c>lang</c>.</summary>
+    /// <summary>Gets or sets <c>lang</c>. There are 3 names in data view, which are <c>['data view', 'turn off' and 'refresh']</c>.</summary>
     /// <remarks>ECharts default: <c>['data view', 'turn off', 'refresh']</c>.</remarks>
     public string?[]? Lang { get => _p8; set => SetProperty(ref _p8, value, "lang"); }
     private JsFunction<OnClickSignature>? _p9;
@@ -50,26 +50,26 @@ public sealed partial class ToolboxDataViewFeatureOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public JsFunction<OnClickSignature>? OnClick { get => _p9; set => SetProperty(ref _p9, value, "onclick"); }
     private JsFunction<ToolboxDataViewFeatureOptionOptionToContentSignature>? _p10;
-    /// <summary>Gets or sets <c>optionToContent</c>.</summary>
+    /// <summary>Gets or sets <c>optionToContent</c>. Define a function to present dataView.</summary>
     public JsFunction<ToolboxDataViewFeatureOptionOptionToContentSignature>? OptionToContent { get => _p10; set => SetProperty(ref _p10, value, "optionToContent"); }
     private bool? _p11;
-    /// <summary>Gets or sets <c>readOnly</c>.</summary>
+    /// <summary>Gets or sets <c>readOnly</c>. Whether it is read-only.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? ReadOnly { get => _p11; set => SetProperty(ref _p11, value, "readOnly"); }
     private bool? _p12;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the tool.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p12; set => SetProperty(ref _p12, value, "show"); }
     private string? _p13;
-    /// <summary>Gets or sets <c>textColor</c>.</summary>
+    /// <summary>Gets or sets <c>textColor</c>. Text color.</summary>
     /// <remarks>ECharts default: <c>'#000'</c>.</remarks>
     public string? TextColor { get => _p13; set => SetProperty(ref _p13, value, "textColor"); }
     private string? _p14;
-    /// <summary>Gets or sets <c>textareaBorderColor</c>.</summary>
+    /// <summary>Gets or sets <c>textareaBorderColor</c>. Border color of input area of the floating layer in data view.</summary>
     /// <remarks>ECharts default: <c>'#333'</c>.</remarks>
     public string? TextareaBorderColor { get => _p14; set => SetProperty(ref _p14, value, "textareaBorderColor"); }
     private string? _p15;
-    /// <summary>Gets or sets <c>textareaColor</c>.</summary>
+    /// <summary>Gets or sets <c>textareaColor</c>. Background color of input area of the floating layer in data view.</summary>
     /// <remarks>ECharts default: <c>'#fff'</c>.</remarks>
     public string? TextareaColor { get => _p15; set => SetProperty(ref _p15, value, "textareaColor"); }
     private string? _p16;

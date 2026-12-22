@@ -14,16 +14,16 @@ namespace BlazorECharts.Options;
 public sealed partial class TreeSeriesNodeItemOptionSelect : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. If data can be selected.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p0; set => SetProperty(ref _p0, value, "disabled"); }
     private ItemStyleOption? _p1;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of this node.</summary>
     public ItemStyleOption? ItemStyle { get => _p1; set => SetProperty(ref _p1, value, "itemStyle"); }
     private SeriesLabelOption? _p2;
     /// <summary>Gets or sets <c>label</c>.</summary>
     public SeriesLabelOption? Label { get => _p2; set => SetProperty(ref _p2, value, "label"); }
     private CurveLineStyleOption? _p3;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Defines the style of the tree edge.</summary>
     public CurveLineStyleOption? LineStyle { get => _p3; set => SetProperty(ref _p3, value, "lineStyle"); }
 }

@@ -14,23 +14,23 @@ namespace BlazorECharts.Options;
 public sealed partial class IconStyle : OptionObject
 {
     private CanvasLineCap? _p0;
-    /// <summary>Gets or sets <c>borderCap</c>.</summary>
+    /// <summary>Gets or sets <c>borderCap</c>. To specify how to draw the end points of the line.</summary>
     /// <remarks>ECharts default: <c>'butt'</c>.</remarks>
     public CanvasLineCap? BorderCap { get => _p0; set => SetProperty(ref _p0, value, "borderCap"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color, whose format is similar to that of <c>color</c>.</summary>
     /// <remarks>ECharts default: <c>#6578ba</c>.</remarks>
     public ZRColor? BorderColor { get => _p1; set => SetProperty(ref _p1, value, "borderColor"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>borderDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>borderDashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderDashOffset { get => _p2; set => SetProperty(ref _p2, value, "borderDashOffset"); }
     private CanvasLineJoin? _p3;
-    /// <summary>Gets or sets <c>borderJoin</c>.</summary>
+    /// <summary>Gets or sets <c>borderJoin</c>. To determine the shape used to join two line segments where they meet.</summary>
     /// <remarks>ECharts default: <c>'bevel'</c>.</remarks>
     public CanvasLineJoin? BorderJoin { get => _p3; set => SetProperty(ref _p3, value, "borderJoin"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>borderMiterLimit</c>.</summary>
+    /// <summary>Gets or sets <c>borderMiterLimit</c>. To set the miter limit ratio.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? BorderMiterLimit { get => _p4; set => SetProperty(ref _p4, value, "borderMiterLimit"); }
     private NumberOrStringOneOrMany? _p5;
@@ -38,11 +38,11 @@ public sealed partial class IconStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? BorderRadius { get => _p5; set => SetProperty(ref _p5, value, "borderRadius"); }
     private ZRLineType? _p6;
-    /// <summary>Gets or sets <c>borderType</c>.</summary>
+    /// <summary>Gets or sets <c>borderType</c>. Border type.</summary>
     /// <remarks>ECharts default: <c>'solid'</c>.</remarks>
     public ZRLineType? BorderType { get => _p6; set => SetProperty(ref _p6, value, "borderType"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? BorderWidth { get => _p7; set => SetProperty(ref _p7, value, "borderWidth"); }
     private ZRColor? _p8;
@@ -54,34 +54,34 @@ public sealed partial class IconStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public StyleDecal? Decal { get => _p9; set => SetProperty(ref _p9, value, "decal"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of the component.</summary>
     public double? Opacity { get => _p10; set => SetProperty(ref _p10, value, "opacity"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     public double? ShadowBlur { get => _p11; set => SetProperty(ref _p11, value, "shadowBlur"); }
     private string? _p12;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p12; set => SetProperty(ref _p12, value, "shadowColor"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p13; set => SetProperty(ref _p13, value, "shadowOffsetX"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p14; set => SetProperty(ref _p14, value, "shadowOffsetY"); }
     private TextAlign? _p15;
-    /// <summary>Gets or sets <c>textAlign</c>.</summary>
+    /// <summary>Gets or sets <c>textAlign</c>. Text align: <c>'left'</c> / <c>'center'</c> / <c>'right'</c>.</summary>
     /// <remarks>ECharts default: <c>'center'</c>.</remarks>
     public TextAlign? TextAlign { get => _p15; set => SetProperty(ref _p15, value, "textAlign"); }
     private TextBackgroundColor? _p16;
-    /// <summary>Gets or sets <c>textBackgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>textBackgroundColor</c>. Text background color.</summary>
     public TextBackgroundColor? TextBackgroundColor { get => _p16; set => SetProperty(ref _p16, value, "textBackgroundColor"); }
     private OneOrMany<double?>? _p17;
-    /// <summary>Gets or sets <c>textBorderRadius</c>.</summary>
+    /// <summary>Gets or sets <c>textBorderRadius</c>. Border radius of text area.</summary>
     public OneOrMany<double?>? TextBorderRadius { get => _p17; set => SetProperty(ref _p17, value, "textBorderRadius"); }
     private string? _p18;
-    /// <summary>Gets or sets <c>textFill</c>.</summary>
+    /// <summary>Gets or sets <c>textFill</c>. Fill color of text.</summary>
     /// <remarks>ECharts default: <c>'#000'</c>.</remarks>
     public string? TextFill { get => _p18; set => SetProperty(ref _p18, value, "textFill"); }
     private string? _p19;
@@ -101,10 +101,10 @@ public sealed partial class IconStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRFontWeight? TextFontWeight { get => _p22; set => SetProperty(ref _p22, value, "textFontWeight"); }
     private OneOrMany<double?>? _p23;
-    /// <summary>Gets or sets <c>textPadding</c>.</summary>
+    /// <summary>Gets or sets <c>textPadding</c>. Padding of text area.</summary>
     public OneOrMany<double?>? TextPadding { get => _p23; set => SetProperty(ref _p23, value, "textPadding"); }
     private TextPosition? _p24;
-    /// <summary>Gets or sets <c>textPosition</c>.</summary>
+    /// <summary>Gets or sets <c>textPosition</c>. Text position: <c>'left'</c> / <c>'right'</c> / <c>'top'</c> / <c>'bottom'</c>.</summary>
     /// <remarks>ECharts default: <c>'bottom'</c>.</remarks>
     public TextPosition? TextPosition { get => _p24; set => SetProperty(ref _p24, value, "textPosition"); }
 }

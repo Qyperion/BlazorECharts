@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class SliderDataZoomOptionEmphasis : OptionObject
 {
     private SliderHandleLabelOption? _p0;
-    /// <summary>Gets or sets <c>handleLabel</c>.</summary>
+    /// <summary>Gets or sets <c>handleLabel</c>. Style settings for the text near the handle.</summary>
     public SliderHandleLabelOption? HandleLabel { get => _p0; set => SetProperty(ref _p0, value, "handleLabel"); }
     private StaticItemStyleOption? _p1;
     /// <summary>Gets or sets <c>handleStyle</c>.</summary>

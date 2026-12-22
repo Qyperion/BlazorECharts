@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>value</c>.</summary>
+/// <summary>Formats a number of a gauge: an axis label or the detail. Marks a browser callback with the parameters <c>value</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>value</c>: the number.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct LabelFormatter : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

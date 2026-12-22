@@ -2,7 +2,15 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>value</c>, <c>index</c>, <c>extra</c>.</summary>
+/// <summary>Formats a label of an axis tick. Marks a browser callback with the parameters <c>value</c>, <c>index</c>, <c>extra</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>value</c>: the category.</description></item>
+/// <item><description><c>index</c>: the index of the tick.</description></item>
+/// <item><description><c>extra</c>: not set on a category axis.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct TimeAxisLabelFormatterDictionaryOptionAxisLabelCategoryFormatterSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

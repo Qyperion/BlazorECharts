@@ -14,10 +14,10 @@ namespace BlazorECharts.Options;
 public sealed partial class AriaOptionDecal : OptionObject
 {
     private OneOrMany<DecalObject>? _p0;
-    /// <summary>Gets or sets <c>decals</c>.</summary>
+    /// <summary>Gets or sets <c>decals</c>. The style of the decal pattern.</summary>
     public OneOrMany<DecalObject>? Decals { get => _p0; set => SetProperty(ref _p0, value, "decals"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether or not to display the decal pattern is not shown by default.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Show { get => _p1; set => SetProperty(ref _p1, value, "show"); }
 }

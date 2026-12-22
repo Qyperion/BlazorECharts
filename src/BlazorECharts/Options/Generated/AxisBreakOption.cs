@@ -14,16 +14,16 @@ namespace BlazorECharts.Options;
 public sealed partial class AxisBreakOption : OptionObject
 {
     private OptionDataValue? _p0;
-    /// <summary>Gets or sets <c>end</c>.</summary>
+    /// <summary>Gets or sets <c>end</c>. The end value for the axis break area, specified in data domain defined by <c>series.data</c>, rather than in pixels.</summary>
     public OptionDataValue? End { get => _p0; set => SetProperty(ref _p0, value, "end"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>gap</c>.</summary>
+    /// <summary>Gets or sets <c>gap</c>. It determines the visual size of the axis break area.</summary>
     public NumberOrString? Gap { get => _p1; set => SetProperty(ref _p1, value, "gap"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>isExpanded</c>.</summary>
+    /// <summary>Gets or sets <c>isExpanded</c>. Whether this axis break area is expanded, default is <c>false</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? IsExpanded { get => _p2; set => SetProperty(ref _p2, value, "isExpanded"); }
     private OptionDataValue? _p3;
-    /// <summary>Gets or sets <c>start</c>.</summary>
+    /// <summary>Gets or sets <c>start</c>. The start value for the axis break area, specified in data domain defined by <c>series.data</c>, rather than in pixels.</summary>
     public OptionDataValue? Start { get => _p3; set => SetProperty(ref _p3, value, "start"); }
 }

@@ -14,37 +14,37 @@ namespace BlazorECharts.Options;
 public sealed partial class PolarOption : OptionObject
 {
     private NumberOrString? _p0;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p0; set => SetProperty(ref _p0, value, "calendarId"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p1; set => SetProperty(ref _p1, value, "calendarIndex"); }
     private NumberOrString?[]? _p2;
-    /// <summary>Gets or sets <c>center</c>.</summary>
+    /// <summary>Gets or sets <c>center</c>. Center position of Polar coordinate, the first of which is the horizontal position, and the second is the vertical position.</summary>
     /// <remarks>ECharts default: <c>['50%', '50%']</c>.</remarks>
     public NumberOrString?[]? Center { get => _p2; set => SetProperty(ref _p2, value, "center"); }
     private CoordinateSystemDataCoord? _p3;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p3; set => SetProperty(ref _p3, value, "coord"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>polar</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p4; set => SetProperty(ref _p4, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p5;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>polar</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p5; set => SetProperty(ref _p5, value, "coordinateSystemUsage"); }
     private NumberOrString? _p6;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p6; set => SetProperty(ref _p6, value, "id"); }
     private NumberOrString? _p7;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p7; set => SetProperty(ref _p7, value, "matrixId"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p8; set => SetProperty(ref _p8, value, "matrixIndex"); }
     private NumberOrString? _p9;
@@ -52,21 +52,21 @@ public sealed partial class PolarOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p9; set => SetProperty(ref _p9, value, "name"); }
     private NumberOrStringOneOrMany? _p10;
-    /// <summary>Gets or sets <c>radius</c>.</summary>
+    /// <summary>Gets or sets <c>radius</c>. Radius of Polar coordinate.</summary>
     public NumberOrStringOneOrMany? Radius { get => _p10; set => SetProperty(ref _p10, value, "radius"); }
     private string? _p11;
     /// <summary>Gets or sets <c>type</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Type { get => _p11; set => SetProperty(ref _p11, value, "type"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p12; set => SetProperty(ref _p12, value, "z"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p13; set => SetProperty(ref _p13, value, "zlevel"); }
     private TooltipOption? _p14;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in the coordinate system component.</summary>
     public TooltipOption? Tooltip { get => _p14; set => SetProperty(ref _p14, value, "tooltip"); }
 }

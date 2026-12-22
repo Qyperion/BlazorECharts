@@ -26,11 +26,11 @@ public sealed partial class GraphicImageOptionStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ImageStyleProps? EnterFrom { get => _p2; set => SetProperty(ref _p2, value, "enterFrom"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. The height of the shape of the element.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Height { get => _p3; set => SetProperty(ref _p3, value, "height"); }
     private Image? _p4;
-    /// <summary>Gets or sets <c>image</c>.</summary>
+    /// <summary>Gets or sets <c>image</c>. Specify content of the image, can be a URL, or dataURI.</summary>
     public Image? Image { get => _p4; set => SetProperty(ref _p4, value, "image"); }
     private AnimationOption? _p5;
     /// <summary>Gets or sets <c>leaveAnimation</c>.</summary>
@@ -41,7 +41,7 @@ public sealed partial class GraphicImageOptionStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ImageStyleProps? LeaveTo { get => _p6; set => SetProperty(ref _p6, value, "leaveTo"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of this element.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? Opacity { get => _p7; set => SetProperty(ref _p7, value, "opacity"); }
     private double? _p8;
@@ -53,19 +53,19 @@ public sealed partial class GraphicImageOptionStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? SWidth { get => _p9; set => SetProperty(ref _p9, value, "sWidth"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Width of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? ShadowBlur { get => _p10; set => SetProperty(ref _p10, value, "shadowBlur"); }
     private string? _p11;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Color of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public string? ShadowColor { get => _p11; set => SetProperty(ref _p11, value, "shadowColor"); }
     private double? _p12;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. X offset of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? ShadowOffsetX { get => _p12; set => SetProperty(ref _p12, value, "shadowOffsetX"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Y offset of shadow.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? ShadowOffsetY { get => _p13; set => SetProperty(ref _p13, value, "shadowOffsetY"); }
     private double? _p14;
@@ -77,7 +77,7 @@ public sealed partial class GraphicImageOptionStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? Sy { get => _p15; set => SetProperty(ref _p15, value, "sy"); }
     private GraphicImageOptionStyleTransition? _p16;
-    /// <summary>Gets or sets <c>transition</c>.</summary>
+    /// <summary>Gets or sets <c>transition</c>. Can be a single property name or an array of property names.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public GraphicImageOptionStyleTransition? Transition { get => _p16; set => SetProperty(ref _p16, value, "transition"); }
     private AnimationOption? _p17;
@@ -85,15 +85,15 @@ public sealed partial class GraphicImageOptionStyle : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? UpdateAnimation { get => _p17; set => SetProperty(ref _p17, value, "updateAnimation"); }
     private double? _p18;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. The width of the shape of the element.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Width { get => _p18; set => SetProperty(ref _p18, value, "width"); }
     private double? _p19;
-    /// <summary>Gets or sets <c>x</c>.</summary>
+    /// <summary>Gets or sets <c>x</c>. The x value of the left-top corner of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? X { get => _p19; set => SetProperty(ref _p19, value, "x"); }
     private double? _p20;
-    /// <summary>Gets or sets <c>y</c>.</summary>
+    /// <summary>Gets or sets <c>y</c>. The y value of the left-top corner of the element in the coordinate system of its parent.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Y { get => _p20; set => SetProperty(ref _p20, value, "y"); }
 }

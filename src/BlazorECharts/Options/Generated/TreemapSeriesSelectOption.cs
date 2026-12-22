@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class TreemapSeriesSelectOption : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. If data can be selected.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p0; set => SetProperty(ref _p0, value, "disabled"); }
     private StaticTreemapSeriesItemStyleOption? _p1;
@@ -27,6 +27,6 @@ public sealed partial class TreemapSeriesSelectOption : OptionObject
     /// <summary>Gets or sets <c>upperLabel</c>.</summary>
     public TreemapSeriesLabelOption? UpperLabel { get => _p3; set => SetProperty(ref _p3, value, "upperLabel"); }
     private LabelLineOption? _p4;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p4; set => SetProperty(ref _p4, value, "labelLine"); }
 }

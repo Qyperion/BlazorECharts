@@ -52,14 +52,14 @@ public sealed partial class ThemeRiverSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? BlendMode { get => _p8; set => SetProperty(ref _p8, value, "blendMode"); }
     private ThemeRiverSeriesOptionBlur? _p9;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public ThemeRiverSeriesOptionBlur? Blur { get => _p9; set => SetProperty(ref _p9, value, "blur"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between themeRiver series and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>5%</c>.</remarks>
     public NumberOrString? Bottom { get => _p10; set => SetProperty(ref _p10, value, "bottom"); }
     private NumberOrString?[]? _p11;
-    /// <summary>Gets or sets <c>boundaryGap</c>.</summary>
+    /// <summary>Gets or sets <c>boundaryGap</c>. The boundary gap of the direction orthogonal with coordinate axis in diagram, which is set to adjust the diagram position, keeping it on the screen center instead of the upside or downside of the screen.</summary>
     /// <remarks>ECharts default: <c>["10%", "10%"]</c>.</remarks>
     public NumberOrString?[]? BoundaryGap { get => _p11; set => SetProperty(ref _p11, value, "boundaryGap"); }
     private ZRColor?[]? _p12;
@@ -67,7 +67,7 @@ public sealed partial class ThemeRiverSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]? Color { get => _p12; set => SetProperty(ref _p12, value, "color"); }
     private ColorBy? _p13;
-    /// <summary>Gets or sets <c>colorBy</c>.</summary>
+    /// <summary>Gets or sets <c>colorBy</c>. The policy to take color from option.color.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public ColorBy? ColorBy { get => _p13; set => SetProperty(ref _p13, value, "colorBy"); }
     private ZRColor?[]?[]? _p14;
@@ -75,14 +75,14 @@ public sealed partial class ThemeRiverSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p14; set => SetProperty(ref _p14, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p15;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p15; set => SetProperty(ref _p15, value, "coord"); }
     private ThemeRiverSeriesOptionCoordinateSystem? _p16;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-themeRiver</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'singleAxis'</c>.</remarks>
     public ThemeRiverSeriesOptionCoordinateSystem? CoordinateSystem { get => _p16; set => SetProperty(ref _p16, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p17;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-themeRiver</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p17; set => SetProperty(ref _p17, value, "coordinateSystemUsage"); }
     private string? _p18;
@@ -90,39 +90,39 @@ public sealed partial class ThemeRiverSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p18; set => SetProperty(ref _p18, value, "cursor"); }
     private ThemeRiverSeriesOptionDataItem?[]? _p19;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Data specification.</summary>
     public ThemeRiverSeriesOptionDataItem?[]? Data { get => _p19; set => SetProperty(ref _p19, value, "data"); }
     private NumberOrString? _p20;
     /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? DataGroupId { get => _p20; set => SetProperty(ref _p20, value, "dataGroupId"); }
     private ThemeRiverSeriesOptionEmphasis? _p21;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public ThemeRiverSeriesOptionEmphasis? Emphasis { get => _p21; set => SetProperty(ref _p21, value, "emphasis"); }
     private NumberOrString? _p22;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. Height of themeRiver series.</summary>
     public NumberOrString? Height { get => _p22; set => SetProperty(ref _p22, value, "height"); }
     private double? _p23;
     /// <summary>Gets or sets <c>hoverLayerThreshold</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p23; set => SetProperty(ref _p23, value, "hoverLayerThreshold"); }
     private NumberOrString? _p24;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p24; set => SetProperty(ref _p24, value, "id"); }
     private ItemStyleOption? _p25;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Style of each ribbon-shape river branch in theme river.</summary>
     public ItemStyleOption? ItemStyle { get => _p25; set => SetProperty(ref _p25, value, "itemStyle"); }
     private ThemeRiverSeriesLabelOption? _p26;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. <c>label</c> describes style of text labels with which each ribbon-shape river branch corresponds in theme river.</summary>
     public ThemeRiverSeriesLabelOption? Label { get => _p26; set => SetProperty(ref _p26, value, "label"); }
     private LabelLayout? _p27;
-    /// <summary>Gets or sets <c>labelLayout</c>.</summary>
+    /// <summary>Gets or sets <c>labelLayout</c>. Unified layout configuration of labels.</summary>
     public LabelLayout? LabelLayout { get => _p27; set => SetProperty(ref _p27, value, "labelLayout"); }
     private LabelLineOption? _p28;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p28; set => SetProperty(ref _p28, value, "labelLine"); }
     private NumberOrString? _p29;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between themeRiver series and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>5%</c>.</remarks>
     public NumberOrString? Left { get => _p29; set => SetProperty(ref _p29, value, "left"); }
     private bool? _p30;
@@ -142,7 +142,7 @@ public sealed partial class ThemeRiverSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public MarkPointOption? MarkPoint { get => _p33; set => SetProperty(ref _p33, value, "markPoint"); }
     private NumberOrString? _p34;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p34; set => SetProperty(ref _p34, value, "name"); }
     private Progressive? _p35;
     /// <summary>Gets or sets <c>progressive</c>.</summary>
@@ -157,18 +157,18 @@ public sealed partial class ThemeRiverSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ProgressiveThreshold { get => _p37; set => SetProperty(ref _p37, value, "progressiveThreshold"); }
     private NumberOrString? _p38;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between themeRiver series and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>5%</c>.</remarks>
     public NumberOrString? Right { get => _p38; set => SetProperty(ref _p38, value, "right"); }
     private ThemeRiverSeriesOptionSelect? _p39;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Configurations of select state.</summary>
     public ThemeRiverSeriesOptionSelect? Select { get => _p39; set => SetProperty(ref _p39, value, "select"); }
     private SelectedMap? _p40;
     /// <summary>Gets or sets <c>selectedMap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SelectedMap? SelectedMap { get => _p40; set => SetProperty(ref _p40, value, "selectedMap"); }
     private SeriesSelectedMode? _p41;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected mode.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public SeriesSelectedMode? SelectedMode { get => _p41; set => SetProperty(ref _p41, value, "selectedMode"); }
     private SeriesLayoutBy? _p42;
@@ -180,11 +180,11 @@ public sealed partial class ThemeRiverSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Silent { get => _p43; set => SetProperty(ref _p43, value, "silent"); }
     private NumberOrString? _p44;
-    /// <summary>Gets or sets <c>singleAxisId</c>.</summary>
+    /// <summary>Gets or sets <c>singleAxisId</c>. The id of the singleAxis coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? SingleAxisId { get => _p44; set => SetProperty(ref _p44, value, "singleAxisId"); }
     private double? _p45;
-    /// <summary>Gets or sets <c>singleAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>singleAxisIndex</c>. The index of single time axis, which defaults to be 0 because it contains only one axis.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? SingleAxisIndex { get => _p45; set => SetProperty(ref _p45, value, "singleAxisIndex"); }
     private AnimationOption? _p46;
@@ -192,10 +192,10 @@ public sealed partial class ThemeRiverSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? StateAnimation { get => _p46; set => SetProperty(ref _p46, value, "stateAnimation"); }
     private SeriesTooltipOption? _p47;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series.</summary>
     public SeriesTooltipOption? Tooltip { get => _p47; set => SetProperty(ref _p47, value, "tooltip"); }
     private NumberOrString? _p48;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between themeRiver series and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>5%</c>.</remarks>
     public NumberOrString? Top { get => _p48; set => SetProperty(ref _p48, value, "top"); }
     private UniversalTransition? _p49;
@@ -203,14 +203,14 @@ public sealed partial class ThemeRiverSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public UniversalTransition? UniversalTransition { get => _p49; set => SetProperty(ref _p49, value, "universalTransition"); }
     private NumberOrString? _p50;
-    /// <summary>Gets or sets <c>width</c>.</summary>
+    /// <summary>Gets or sets <c>width</c>. Width of themeRiver series.</summary>
     public NumberOrString? Width { get => _p50; set => SetProperty(ref _p50, value, "width"); }
     private double? _p51;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p51; set => SetProperty(ref _p51, value, "z"); }
     private double? _p52;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p52; set => SetProperty(ref _p52, value, "zlevel"); }
 }

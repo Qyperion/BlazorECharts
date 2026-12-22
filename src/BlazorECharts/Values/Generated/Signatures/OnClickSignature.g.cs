@@ -2,7 +2,7 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback without parameters.</summary>
+/// <summary>Runs when a custom button of the toolbox is clicked. Marks a browser callback without parameters.</summary>
 public readonly struct OnClickSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

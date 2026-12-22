@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class TitleOption : OptionObject
 {
     private ZRColor? _p0;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. Background color of title, which is transparent by default.</summary>
     /// <remarks>ECharts default: <c>'transparent'</c>.</remarks>
     public ZRColor? BackgroundColor { get => _p0; set => SetProperty(ref _p0, value, "backgroundColor"); }
     private CanvasLineCap? _p1;
@@ -22,7 +22,7 @@ public sealed partial class TitleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CanvasLineCap? BorderCap { get => _p1; set => SetProperty(ref _p1, value, "borderCap"); }
     private ZRColor? _p2;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color of title.</summary>
     /// <remarks>ECharts default: <c>'#ccc'</c>.</remarks>
     public ZRColor? BorderColor { get => _p2; set => SetProperty(ref _p2, value, "borderColor"); }
     private double? _p3;
@@ -38,7 +38,7 @@ public sealed partial class TitleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? BorderMiterLimit { get => _p5; set => SetProperty(ref _p5, value, "borderMiterLimit"); }
     private OneOrMany<double?>? _p6;
-    /// <summary>Gets or sets <c>borderRadius</c>.</summary>
+    /// <summary>Gets or sets <c>borderRadius</c>. The radius of the rounded corners, specified in pixels (px).</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public OneOrMany<double?>? BorderRadius { get => _p6; set => SetProperty(ref _p6, value, "borderRadius"); }
     private ZRLineType? _p7;
@@ -46,30 +46,30 @@ public sealed partial class TitleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRLineType? BorderType { get => _p7; set => SetProperty(ref _p7, value, "borderType"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width of title.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? BorderWidth { get => _p8; set => SetProperty(ref _p8, value, "borderWidth"); }
     private NumberOrString? _p9;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between title component and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Bottom { get => _p9; set => SetProperty(ref _p9, value, "bottom"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p10; set => SetProperty(ref _p10, value, "calendarId"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p11; set => SetProperty(ref _p11, value, "calendarIndex"); }
     private CoordinateSystemDataCoord? _p12;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p12; set => SetProperty(ref _p12, value, "coord"); }
     private string? _p13;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>title</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p13; set => SetProperty(ref _p13, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p14;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>title</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p14; set => SetProperty(ref _p14, value, "coordinateSystemUsage"); }
     private NumberOrString? _p15;
@@ -77,26 +77,26 @@ public sealed partial class TitleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Height { get => _p15; set => SetProperty(ref _p15, value, "height"); }
     private NumberOrString? _p16;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p16; set => SetProperty(ref _p16, value, "id"); }
     private double? _p17;
-    /// <summary>Gets or sets <c>itemGap</c>.</summary>
+    /// <summary>Gets or sets <c>itemGap</c>. The gap between the main title and subtitle.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? ItemGap { get => _p17; set => SetProperty(ref _p17, value, "itemGap"); }
     private NumberOrString? _p18;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between title component and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Left { get => _p18; set => SetProperty(ref _p18, value, "left"); }
     private string? _p19;
-    /// <summary>Gets or sets <c>link</c>.</summary>
+    /// <summary>Gets or sets <c>link</c>. The hyper link of main title text.</summary>
     /// <remarks>ECharts default: <c>''</c>.</remarks>
     public string? Link { get => _p19; set => SetProperty(ref _p19, value, "link"); }
     private NumberOrString? _p20;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p20; set => SetProperty(ref _p20, value, "matrixId"); }
     private double? _p21;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p21; set => SetProperty(ref _p21, value, "matrixIndex"); }
     private NumberOrString? _p22;
@@ -104,42 +104,42 @@ public sealed partial class TitleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p22; set => SetProperty(ref _p22, value, "name"); }
     private OneOrMany<double?>? _p23;
-    /// <summary>Gets or sets <c>padding</c>.</summary>
+    /// <summary>Gets or sets <c>padding</c>. The spacing around the title content, specified in pixels (<c>px</c>).</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public OneOrMany<double?>? Padding { get => _p23; set => SetProperty(ref _p23, value, "padding"); }
     private NumberOrString? _p24;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between title component and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Right { get => _p24; set => SetProperty(ref _p24, value, "right"); }
     private bool? _p25;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Set this to <c>false</c> to prevent the title from showing.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p25; set => SetProperty(ref _p25, value, "show"); }
     private string? _p26;
-    /// <summary>Gets or sets <c>sublink</c>.</summary>
+    /// <summary>Gets or sets <c>sublink</c>. The hyper link of subtitle text.</summary>
     /// <remarks>ECharts default: <c>''</c>.</remarks>
     public string? Sublink { get => _p26; set => SetProperty(ref _p26, value, "sublink"); }
     private TitleOptionSubtarget? _p27;
-    /// <summary>Gets or sets <c>subtarget</c>.</summary>
+    /// <summary>Gets or sets <c>subtarget</c>. Open the hyper link of subtitle in specified tab, options.</summary>
     /// <remarks>ECharts default: <c>'blank'</c>.</remarks>
     public TitleOptionSubtarget? Subtarget { get => _p27; set => SetProperty(ref _p27, value, "subtarget"); }
     private string? _p28;
-    /// <summary>Gets or sets <c>subtext</c>.</summary>
+    /// <summary>Gets or sets <c>subtext</c>. Subtitle text, supporting for <c>\n</c> for newlines.</summary>
     /// <remarks>ECharts default: <c>''</c>.</remarks>
     public string? Subtext { get => _p28; set => SetProperty(ref _p28, value, "subtext"); }
     private TitleTextStyleOption? _p29;
     /// <summary>Gets or sets <c>subtextStyle</c>.</summary>
     public TitleTextStyleOption? SubtextStyle { get => _p29; set => SetProperty(ref _p29, value, "subtextStyle"); }
     private TitleOptionSubtarget? _p30;
-    /// <summary>Gets or sets <c>target</c>.</summary>
+    /// <summary>Gets or sets <c>target</c>. Open the hyper link of main title in specified tab.</summary>
     /// <remarks>ECharts default: <c>'blank'</c>.</remarks>
     public TitleOptionSubtarget? Target { get => _p30; set => SetProperty(ref _p30, value, "target"); }
     private string? _p31;
-    /// <summary>Gets or sets <c>text</c>.</summary>
+    /// <summary>Gets or sets <c>text</c>. The main title text, supporting for <c>\n</c> for newlines.</summary>
     /// <remarks>ECharts default: <c>''</c>.</remarks>
     public string? Text { get => _p31; set => SetProperty(ref _p31, value, "text"); }
     private TextAlign? _p32;
-    /// <summary>Gets or sets <c>textAlign</c>.</summary>
+    /// <summary>Gets or sets <c>textAlign</c>. The horizontal align of the component (including "text" and "subtext").</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public TextAlign? TextAlign { get => _p32; set => SetProperty(ref _p32, value, "textAlign"); }
     private TextVerticalAlign? _p33;
@@ -151,15 +151,15 @@ public sealed partial class TitleOption : OptionObject
     /// <summary>Gets or sets <c>textStyle</c>.</summary>
     public TitleTextStyleOption? TextStyle { get => _p34; set => SetProperty(ref _p34, value, "textStyle"); }
     private TextVerticalAlign? _p35;
-    /// <summary>Gets or sets <c>textVerticalAlign</c>.</summary>
+    /// <summary>Gets or sets <c>textVerticalAlign</c>. The vertical align of the component (including "text" and "subtext").</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public TextVerticalAlign? TextVerticalAlign { get => _p35; set => SetProperty(ref _p35, value, "textVerticalAlign"); }
     private NumberOrString? _p36;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between title component and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Top { get => _p36; set => SetProperty(ref _p36, value, "top"); }
     private bool? _p37;
-    /// <summary>Gets or sets <c>triggerEvent</c>.</summary>
+    /// <summary>Gets or sets <c>triggerEvent</c>. Whether to enable to dispatch mouse/touch events to user-registered listeners (i.e., <c>chart.on('xxx', function (event) {})</c>).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? TriggerEvent { get => _p37; set => SetProperty(ref _p37, value, "triggerEvent"); }
     private string? _p38;
@@ -171,25 +171,25 @@ public sealed partial class TitleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Width { get => _p39; set => SetProperty(ref _p39, value, "width"); }
     private double? _p40;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p40; set => SetProperty(ref _p40, value, "z"); }
     private double? _p41;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p41; set => SetProperty(ref _p41, value, "zlevel"); }
     private double? _p42;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     public double? ShadowBlur { get => _p42; set => SetProperty(ref _p42, value, "shadowBlur"); }
     private string? _p43;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p43; set => SetProperty(ref _p43, value, "shadowColor"); }
     private double? _p44;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p44; set => SetProperty(ref _p44, value, "shadowOffsetX"); }
     private double? _p45;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p45; set => SetProperty(ref _p45, value, "shadowOffsetY"); }
 }

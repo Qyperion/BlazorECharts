@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>chartContainer</c>.</summary>
+/// <summary>Chooses the parent of the tooltip element. Marks a browser callback with the parameters <c>chartContainer</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>chartContainer</c>: the DOM element of the chart.</description></item>
+/// </list>
+/// <para>Returns: the DOM element, or <c>null</c> for the chart container.</para>
+/// </remarks>
 public readonly struct TooltipOptionAppendToAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

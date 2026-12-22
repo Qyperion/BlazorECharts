@@ -14,25 +14,25 @@ namespace BlazorECharts.Options;
 public sealed partial class TreeSeriesEmphasisOption : OptionObject
 {
     private BlurScope? _p0;
-    /// <summary>Gets or sets <c>blurScope</c>.</summary>
+    /// <summary>Gets or sets <c>blurScope</c>. The range of fade out when <c>focus</c> is enabled.</summary>
     /// <remarks>ECharts default: <c>'coordinateSystem'</c>.</remarks>
     public BlurScope? BlurScope { get => _p0; set => SetProperty(ref _p0, value, "blurScope"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. Whether to disable the emphasis state.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p1; set => SetProperty(ref _p1, value, "disabled"); }
     private SeriesEmphasisFocus? _p2;
-    /// <summary>Gets or sets <c>focus</c>.</summary>
+    /// <summary>Gets or sets <c>focus</c>. When the data is highlighted, whether to fade out of other data to focus the highlighted.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public SeriesEmphasisFocus? Focus { get => _p2; set => SetProperty(ref _p2, value, "focus"); }
     private StaticItemStyleOption? _p3;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of this node.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p3; set => SetProperty(ref _p3, value, "itemStyle"); }
     private SeriesLabelOption? _p4;
     /// <summary>Gets or sets <c>label</c>.</summary>
     public SeriesLabelOption? Label { get => _p4; set => SetProperty(ref _p4, value, "label"); }
     private CurveLineStyleOption? _p5;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Defines the style of the tree edge.</summary>
     public CurveLineStyleOption? LineStyle { get => _p5; set => SetProperty(ref _p5, value, "lineStyle"); }
     private bool? _p6;
     /// <summary>Gets or sets <c>scale</c>.</summary>

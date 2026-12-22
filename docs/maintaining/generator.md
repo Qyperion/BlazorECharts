@@ -74,12 +74,25 @@ fails generation.
 
 XML documentation comes from the schema, never from content hashes: a model names the echarts-doc
 path most of its members are documented under and links its section of
-`https://echarts.apache.org/en/option.html` (`<seealso href>`), a documented member states its
-echarts-doc default (`ECharts default: …`), a union lists its alternatives and literal values, and a
-signature marker lists the callback parameters. Events and actions take the first sentence of their
-echarts-doc API description and link its section of `api.html`; the text comes from
-`artifacts/generator/docs/api.json` (`npm run docs:acquire`) and must hash to the schema's
-`descriptionHash`, so a snapshot of another echarts-doc commit fails generation. Closed literal unions validate their accepted
+`https://echarts.apache.org/en/option.html` (`<seealso href>`), a documented member takes the first
+sentence of its echarts-doc description and states its echarts-doc default (`ECharts default: …`),
+and a union lists its alternatives and literal values. One type may serve options of many components:
+the member takes the sentence that at least half of the described options share, otherwise none.
+Events and actions take the first sentence of their echarts-doc API description and link its section
+of `api.html`. The texts come from `option.json` and `api.json` in `artifacts/generator/docs/`
+(`npm run docs:acquire`) and must hash to the schema's `descriptionHash`, so a snapshot of another
+echarts-doc commit fails generation.
+
+`csharp.signatureDocs` (`symbols`, `summary`, `parameters`, `returns`) describes the browser callbacks:
+what a callback is for, each parameter and the result, checked against the pinned runtime code that
+calls it. Every signature has one entry; an entry whose parameters differ from the declaration fails
+generation, and a signature without one is the warning `UNDOCUMENTED_CSHARP_SIGNATURE`. The WordCloud
+mapping has the same in `summaries`, by `Model.member` or a member name that models share, and
+`callbackDocs`.
+
+`csharp.collectionArrays` (`typeId`, `arrayTypeId`, `reason`) names the array that a collection
+expression builds for a union with several array alternatives; a union with one array builds it
+without an entry. Closed literal unions validate their accepted
 values; the error names the union, the value, the accepted literals and the other alternatives. Arrays and
 `OneOrMany<T>` preserve scalar, empty array and one-element array shapes. `X | X[]` of a union `X`
 with a scalar alternative is the struct `XOneOrMany`: `OneOrMany<X?>` would need two user-defined

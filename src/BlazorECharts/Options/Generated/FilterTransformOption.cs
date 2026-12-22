@@ -19,10 +19,10 @@ public sealed partial class FilterTransformOption : OptionObject
     /// <summary>Converts the variant to a single component, as <c>OneOrMany&lt;ComponentTransform?>.One</c> does; null converts to a null component.</summary>
     public static implicit operator OneOrMany<ComponentTransform?>(FilterTransformOption? value) => OneOrMany<ComponentTransform?>.One(value);
     private LogicalExpressionSubOption? _p0;
-    /// <summary>Gets or sets <c>config</c>.</summary>
+    /// <summary>Gets or sets <c>config</c>. The condition of transform "filter".</summary>
     public LogicalExpressionSubOption? Config { get => _p0; set => SetProperty(ref _p0, value, "config"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>print</c>.</summary>
+    /// <summary>Gets or sets <c>print</c>. When using data transform, we might run into the trouble that the final chart do not display correctly but we do not know where the config is wrong.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Print { get => _p1; set => SetProperty(ref _p1, value, "print"); }
     private FilterTransformOptionType? _p2;

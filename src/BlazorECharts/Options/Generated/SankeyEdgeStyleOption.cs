@@ -18,11 +18,11 @@ public sealed partial class SankeyEdgeStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CanvasLineCap? Cap { get => _p0; set => SetProperty(ref _p0, value, "cap"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. The color of the edge in Sankey diagram.</summary>
     /// <remarks>ECharts default: <c>'#314656'</c>.</remarks>
     public ZRColor? Color { get => _p1; set => SetProperty(ref _p1, value, "color"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>curveness</c>.</summary>
+    /// <summary>Gets or sets <c>curveness</c>. The curveness of the edge in Sankey diagram.</summary>
     /// <remarks>ECharts default: <c>0.5</c>.</remarks>
     public double? Curveness { get => _p2; set => SetProperty(ref _p2, value, "curveness"); }
     private double? _p3;
@@ -38,21 +38,21 @@ public sealed partial class SankeyEdgeStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? MiterLimit { get => _p5; set => SetProperty(ref _p5, value, "miterLimit"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. The opacity of the edge in Sankey diagram.</summary>
     /// <remarks>ECharts default: <c>0.2</c>.</remarks>
     public double? Opacity { get => _p6; set => SetProperty(ref _p6, value, "opacity"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     public double? ShadowBlur { get => _p7; set => SetProperty(ref _p7, value, "shadowBlur"); }
     private string? _p8;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p8; set => SetProperty(ref _p8, value, "shadowColor"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p9; set => SetProperty(ref _p9, value, "shadowOffsetX"); }
     private double? _p10;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p10; set => SetProperty(ref _p10, value, "shadowOffsetY"); }
     private ZRLineType? _p11;

@@ -14,9 +14,9 @@ namespace BlazorECharts.Options;
 public sealed partial class CategoryAxisDataItemOptionAlternative : OptionObject
 {
     private TextCommonOption? _p0;
-    /// <summary>Gets or sets <c>textStyle</c>.</summary>
+    /// <summary>Gets or sets <c>textStyle</c>. Text style of the category.</summary>
     public TextCommonOption? TextStyle { get => _p0; set => SetProperty(ref _p0, value, "textStyle"); }
     private NumberOrString? _p1;
-    /// <summary>Gets or sets <c>value</c>.</summary>
+    /// <summary>Gets or sets <c>value</c>. Name of a category.</summary>
     public NumberOrString? Value { get => _p1; set => SetProperty(ref _p1, value, "value"); }
 }

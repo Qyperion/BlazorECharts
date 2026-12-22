@@ -20,7 +20,7 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Animation { get => _p0; set => SetProperty(ref _p0, value, "animation"); }
     private AnimationDelay? _p1;
-    /// <summary>Gets or sets <c>animationDelay</c>.</summary>
+    /// <summary>Gets or sets <c>animationDelay</c>. Delay before updating the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public AnimationDelay? AnimationDelay { get => _p1; set => SetProperty(ref _p1, value, "animationDelay"); }
     private AnimationDelay? _p2;
@@ -28,7 +28,7 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationDelay? AnimationDelayUpdate { get => _p2; set => SetProperty(ref _p2, value, "animationDelayUpdate"); }
     private AnimationDuration? _p3;
-    /// <summary>Gets or sets <c>animationDuration</c>.</summary>
+    /// <summary>Gets or sets <c>animationDuration</c>. Duration of the first animation, which supports callback function for different data to have different animation effect.</summary>
     /// <remarks>ECharts default: <c>800</c>.</remarks>
     public AnimationDuration? AnimationDuration { get => _p3; set => SetProperty(ref _p3, value, "animationDuration"); }
     private AnimationDuration? _p4;
@@ -36,7 +36,7 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationDuration? AnimationDurationUpdate { get => _p4; set => SetProperty(ref _p4, value, "animationDurationUpdate"); }
     private AnimationEasing? _p5;
-    /// <summary>Gets or sets <c>animationEasing</c>.</summary>
+    /// <summary>Gets or sets <c>animationEasing</c>. Easing method used for the first animation.</summary>
     /// <remarks>ECharts default: <c>elasticOut</c>.</remarks>
     public AnimationEasing? AnimationEasing { get => _p5; set => SetProperty(ref _p5, value, "animationEasing"); }
     private AnimationEasing? _p6;
@@ -52,14 +52,14 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? BlendMode { get => _p8; set => SetProperty(ref _p8, value, "blendMode"); }
     private BoxplotSeriesOptionBlur? _p9;
-    /// <summary>Gets or sets <c>blur</c>.</summary>
+    /// <summary>Gets or sets <c>blur</c>. Configurations of blur state.</summary>
     public BoxplotSeriesOptionBlur? Blur { get => _p9; set => SetProperty(ref _p9, value, "blur"); }
     private NumberOrString?[]? _p10;
-    /// <summary>Gets or sets <c>boxWidth</c>.</summary>
+    /// <summary>Gets or sets <c>boxWidth</c>. Up and bottom boundary of box width.</summary>
     /// <remarks>ECharts default: <c>[7, 50]</c>.</remarks>
     public NumberOrString?[]? BoxWidth { get => _p10; set => SetProperty(ref _p10, value, "boxWidth"); }
     private bool? _p11;
-    /// <summary>Gets or sets <c>clip</c>.</summary>
+    /// <summary>Gets or sets <c>clip</c>. Whether to clip series shapes overflowing the coordinate system.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Clip { get => _p11; set => SetProperty(ref _p11, value, "clip"); }
     private ZRColorOneOrMany? _p12;
@@ -67,7 +67,7 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColorOneOrMany? Color { get => _p12; set => SetProperty(ref _p12, value, "color"); }
     private ColorBy? _p13;
-    /// <summary>Gets or sets <c>colorBy</c>.</summary>
+    /// <summary>Gets or sets <c>colorBy</c>. The policy to take color from option.color.</summary>
     /// <remarks>ECharts default: <c>'series'</c>.</remarks>
     public ColorBy? ColorBy { get => _p13; set => SetProperty(ref _p13, value, "colorBy"); }
     private ZRColor?[]?[]? _p14;
@@ -75,14 +75,14 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor?[]?[]? ColorLayer { get => _p14; set => SetProperty(ref _p14, value, "colorLayer"); }
     private CoordinateSystemDataCoord? _p15;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p15; set => SetProperty(ref _p15, value, "coord"); }
     private CartesianCoordinateSystem? _p16;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>series-boxplot</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'cartesian2d'</c>.</remarks>
     public CartesianCoordinateSystem? CoordinateSystem { get => _p16; set => SetProperty(ref _p16, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p17;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>series-boxplot</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'data'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p17; set => SetProperty(ref _p17, value, "coordinateSystemUsage"); }
     private string? _p18;
@@ -90,10 +90,10 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public string? Cursor { get => _p18; set => SetProperty(ref _p18, value, "cursor"); }
     private BoxplotSeriesOptionDataItem?[]? _p19;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. Data should be the two-dimensional array shown as follow.</summary>
     public BoxplotSeriesOptionDataItem?[]? Data { get => _p19; set => SetProperty(ref _p19, value, "data"); }
     private NumberOrString? _p20;
-    /// <summary>Gets or sets <c>dataGroupId</c>.</summary>
+    /// <summary>Gets or sets <c>dataGroupId</c>. A group ID assigned to all data items in the series.</summary>
     public NumberOrString? DataGroupId { get => _p20; set => SetProperty(ref _p20, value, "dataGroupId"); }
     private NumberOrString? _p21;
     /// <summary>Gets or sets <c>datasetId</c>.</summary>
@@ -104,23 +104,23 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? DatasetIndex { get => _p22; set => SetProperty(ref _p22, value, "datasetIndex"); }
     private DimensionDefinitionLoose?[]? _p23;
-    /// <summary>Gets or sets <c>dimensions</c>.</summary>
+    /// <summary>Gets or sets <c>dimensions</c>. <c>dimensions</c> can be used to define dimension info for <c>series.data</c> or <c>dataset.source</c>.</summary>
     public DimensionDefinitionLoose?[]? Dimensions { get => _p23; set => SetProperty(ref _p23, value, "dimensions"); }
     private BoxplotSeriesOptionEmphasis? _p24;
-    /// <summary>Gets or sets <c>emphasis</c>.</summary>
+    /// <summary>Gets or sets <c>emphasis</c>. Configurations of emphasis state.</summary>
     public BoxplotSeriesOptionEmphasis? Emphasis { get => _p24; set => SetProperty(ref _p24, value, "emphasis"); }
     private OptionEncode? _p25;
-    /// <summary>Gets or sets <c>encode</c>.</summary>
+    /// <summary>Gets or sets <c>encode</c>. Define what is encoded to for each dimension of <c>data</c>.</summary>
     public OptionEncode? Encode { get => _p25; set => SetProperty(ref _p25, value, "encode"); }
     private double? _p26;
     /// <summary>Gets or sets <c>hoverLayerThreshold</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? HoverLayerThreshold { get => _p26; set => SetProperty(ref _p26, value, "hoverLayerThreshold"); }
     private NumberOrString? _p27;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p27; set => SetProperty(ref _p27, value, "id"); }
     private ItemStyleOption? _p28;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Style of boxplot.</summary>
     public ItemStyleOption? ItemStyle { get => _p28; set => SetProperty(ref _p28, value, "itemStyle"); }
     private SeriesLabelOption? _p29;
     /// <summary>Gets or sets <c>label</c>.</summary>
@@ -135,23 +135,23 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public LabelLineOption? LabelLine { get => _p31; set => SetProperty(ref _p31, value, "labelLine"); }
     private LayoutOrient? _p32;
-    /// <summary>Gets or sets <c>layout</c>.</summary>
+    /// <summary>Gets or sets <c>layout</c>. Layout methods, whose optional values are.</summary>
     public LayoutOrient? Layout { get => _p32; set => SetProperty(ref _p32, value, "layout"); }
     private bool? _p33;
-    /// <summary>Gets or sets <c>legendHoverLink</c>.</summary>
+    /// <summary>Gets or sets <c>legendHoverLink</c>. Whether to enable highlighting chart when legend is being hovered.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? LegendHoverLink { get => _p33; set => SetProperty(ref _p33, value, "legendHoverLink"); }
     private MarkAreaOption? _p34;
-    /// <summary>Gets or sets <c>markArea</c>.</summary>
+    /// <summary>Gets or sets <c>markArea</c>. Used to mark an area in chart.</summary>
     public MarkAreaOption? MarkArea { get => _p34; set => SetProperty(ref _p34, value, "markArea"); }
     private MarkLineOption? _p35;
-    /// <summary>Gets or sets <c>markLine</c>.</summary>
+    /// <summary>Gets or sets <c>markLine</c>. Use a line in the chart to illustrate.</summary>
     public MarkLineOption? MarkLine { get => _p35; set => SetProperty(ref _p35, value, "markLine"); }
     private MarkPointOption? _p36;
-    /// <summary>Gets or sets <c>markPoint</c>.</summary>
+    /// <summary>Gets or sets <c>markPoint</c>. Mark point in a chart.</summary>
     public MarkPointOption? MarkPoint { get => _p36; set => SetProperty(ref _p36, value, "markPoint"); }
     private NumberOrString? _p37;
-    /// <summary>Gets or sets <c>name</c>.</summary>
+    /// <summary>Gets or sets <c>name</c>. Series name used for displaying in tooltip and filtering with legend, or updating data and configuration with <c>setOption</c>.</summary>
     public NumberOrString? Name { get => _p37; set => SetProperty(ref _p37, value, "name"); }
     private Progressive? _p38;
     /// <summary>Gets or sets <c>progressive</c>.</summary>
@@ -166,14 +166,14 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? ProgressiveThreshold { get => _p40; set => SetProperty(ref _p40, value, "progressiveThreshold"); }
     private BoxplotSeriesOptionSelect? _p41;
-    /// <summary>Gets or sets <c>select</c>.</summary>
+    /// <summary>Gets or sets <c>select</c>. Configurations of select state.</summary>
     public BoxplotSeriesOptionSelect? Select { get => _p41; set => SetProperty(ref _p41, value, "select"); }
     private SelectedMap? _p42;
     /// <summary>Gets or sets <c>selectedMap</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SelectedMap? SelectedMap { get => _p42; set => SetProperty(ref _p42, value, "selectedMap"); }
     private SeriesSelectedMode? _p43;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected mode.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public SeriesSelectedMode? SelectedMode { get => _p43; set => SetProperty(ref _p43, value, "selectedMode"); }
     private SeriesLayoutBy? _p44;
@@ -181,7 +181,7 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public SeriesLayoutBy? SeriesLayoutBy { get => _p44; set => SetProperty(ref _p44, value, "seriesLayoutBy"); }
     private bool? _p45;
-    /// <summary>Gets or sets <c>silent</c>.</summary>
+    /// <summary>Gets or sets <c>silent</c>. Whether to ignore user interactions (typically, mouse or touch events).</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Silent { get => _p45; set => SetProperty(ref _p45, value, "silent"); }
     private OptionSourceHeader? _p46;
@@ -193,33 +193,33 @@ public sealed partial class BoxplotSeriesOption : SeriesOption
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public AnimationOption? StateAnimation { get => _p47; set => SetProperty(ref _p47, value, "stateAnimation"); }
     private SeriesTooltipOption? _p48;
-    /// <summary>Gets or sets <c>tooltip</c>.</summary>
+    /// <summary>Gets or sets <c>tooltip</c>. Tooltip settings in this series.</summary>
     public SeriesTooltipOption? Tooltip { get => _p48; set => SetProperty(ref _p48, value, "tooltip"); }
     private UniversalTransition? _p49;
-    /// <summary>Gets or sets <c>universalTransition</c>.</summary>
+    /// <summary>Gets or sets <c>universalTransition</c>. Configuration related to universal transition animation.</summary>
     public UniversalTransition? UniversalTransition { get => _p49; set => SetProperty(ref _p49, value, "universalTransition"); }
     private NumberOrString? _p50;
-    /// <summary>Gets or sets <c>xAxisId</c>.</summary>
+    /// <summary>Gets or sets <c>xAxisId</c>. The id of the xAxis to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? XAxisId { get => _p50; set => SetProperty(ref _p50, value, "xAxisId"); }
     private double? _p51;
-    /// <summary>Gets or sets <c>xAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>xAxisIndex</c>. The index of the xAxis to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? XAxisIndex { get => _p51; set => SetProperty(ref _p51, value, "xAxisIndex"); }
     private NumberOrString? _p52;
-    /// <summary>Gets or sets <c>yAxisId</c>.</summary>
+    /// <summary>Gets or sets <c>yAxisId</c>. The index of the yAxis to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? YAxisId { get => _p52; set => SetProperty(ref _p52, value, "yAxisId"); }
     private double? _p53;
-    /// <summary>Gets or sets <c>yAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>yAxisIndex</c>. The index of the yAxis to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? YAxisIndex { get => _p53; set => SetProperty(ref _p53, value, "yAxisIndex"); }
     private double? _p54;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in Boxplot , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p54; set => SetProperty(ref _p54, value, "z"); }
     private double? _p55;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in Boxplot.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p55; set => SetProperty(ref _p55, value, "zlevel"); }
 }

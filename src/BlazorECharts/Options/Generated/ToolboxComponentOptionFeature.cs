@@ -16,21 +16,21 @@ public sealed partial class ToolboxComponentOptionFeature : OptionObject
     /// <summary>Gets typed entries allowed by the upstream string index signature.</summary>
     public OptionDictionary<ToolboxComponentOptionFeatureEntry?> Entries { get; } = new();
     private ToolboxBrushFeatureOption? _p0;
-    /// <summary>Gets or sets <c>brush</c>.</summary>
+    /// <summary>Gets or sets <c>brush</c>. Brush-selecting icon.</summary>
     public ToolboxBrushFeatureOption? Brush { get => _p0; set => SetProperty(ref _p0, value, "brush"); }
     private ToolboxDataViewFeatureOption? _p1;
-    /// <summary>Gets or sets <c>dataView</c>.</summary>
+    /// <summary>Gets or sets <c>dataView</c>. Data view tool, which could display data in current chart and updates chart after being edited.</summary>
     public ToolboxDataViewFeatureOption? DataView { get => _p1; set => SetProperty(ref _p1, value, "dataView"); }
     private ToolboxDataZoomFeatureOption? _p2;
-    /// <summary>Gets or sets <c>dataZoom</c>.</summary>
+    /// <summary>Gets or sets <c>dataZoom</c>. Data area zooming, which only supports rectangular coordinate by now.</summary>
     public ToolboxDataZoomFeatureOption? DataZoom { get => _p2; set => SetProperty(ref _p2, value, "dataZoom"); }
     private ToolboxMagicTypeFeatureOption? _p3;
-    /// <summary>Gets or sets <c>magicType</c>.</summary>
+    /// <summary>Gets or sets <c>magicType</c>. Magic type switching.</summary>
     public ToolboxMagicTypeFeatureOption? MagicType { get => _p3; set => SetProperty(ref _p3, value, "magicType"); }
     private ToolboxRestoreFeatureOption? _p4;
-    /// <summary>Gets or sets <c>restore</c>.</summary>
+    /// <summary>Gets or sets <c>restore</c>. Restore configuration item.</summary>
     public ToolboxRestoreFeatureOption? Restore { get => _p4; set => SetProperty(ref _p4, value, "restore"); }
     private ToolboxSaveAsImageFeatureOption? _p5;
-    /// <summary>Gets or sets <c>saveAsImage</c>.</summary>
+    /// <summary>Gets or sets <c>saveAsImage</c>. Save as image.</summary>
     public ToolboxSaveAsImageFeatureOption? SaveAsImage { get => _p5; set => SetProperty(ref _p5, value, "saveAsImage"); }
 }

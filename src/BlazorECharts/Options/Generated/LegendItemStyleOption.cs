@@ -14,23 +14,23 @@ namespace BlazorECharts.Options;
 public sealed partial class LegendItemStyleOption : OptionObject
 {
     private LegendBorderCap? _p0;
-    /// <summary>Gets or sets <c>borderCap</c>.</summary>
+    /// <summary>Gets or sets <c>borderCap</c>. To specify how to draw the end points of the line.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public LegendBorderCap? BorderCap { get => _p0; set => SetProperty(ref _p0, value, "borderCap"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color, whose format is similar to that of <c>color</c>.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public ZRColor? BorderColor { get => _p1; set => SetProperty(ref _p1, value, "borderColor"); }
     private NumberOrInherit? _p2;
-    /// <summary>Gets or sets <c>borderDashOffset</c>.</summary>
+    /// <summary>Gets or sets <c>borderDashOffset</c>. To set the line dash offset.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public NumberOrInherit? BorderDashOffset { get => _p2; set => SetProperty(ref _p2, value, "borderDashOffset"); }
     private LegendBorderJoin? _p3;
-    /// <summary>Gets or sets <c>borderJoin</c>.</summary>
+    /// <summary>Gets or sets <c>borderJoin</c>. To determine the shape used to join two line segments where they meet.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public LegendBorderJoin? BorderJoin { get => _p3; set => SetProperty(ref _p3, value, "borderJoin"); }
     private NumberOrInherit? _p4;
-    /// <summary>Gets or sets <c>borderMiterLimit</c>.</summary>
+    /// <summary>Gets or sets <c>borderMiterLimit</c>. To set the miter limit ratio.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public NumberOrInherit? BorderMiterLimit { get => _p4; set => SetProperty(ref _p4, value, "borderMiterLimit"); }
     private NumberOrStringOneOrMany? _p5;
@@ -38,11 +38,11 @@ public sealed partial class LegendItemStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrStringOneOrMany? BorderRadius { get => _p5; set => SetProperty(ref _p5, value, "borderRadius"); }
     private LegendBorderType? _p6;
-    /// <summary>Gets or sets <c>borderType</c>.</summary>
+    /// <summary>Gets or sets <c>borderType</c>. Border type.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public LegendBorderType? BorderType { get => _p6; set => SetProperty(ref _p6, value, "borderType"); }
     private LegendBorderWidth? _p7;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width.</summary>
     /// <remarks>ECharts default: <c>auto</c>.</remarks>
     public LegendBorderWidth? BorderWidth { get => _p7; set => SetProperty(ref _p7, value, "borderWidth"); }
     private ZRColor? _p8;
@@ -50,26 +50,26 @@ public sealed partial class LegendItemStyleOption : OptionObject
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public ZRColor? Color { get => _p8; set => SetProperty(ref _p8, value, "color"); }
     private LegendItemStyleOptionDecal? _p9;
-    /// <summary>Gets or sets <c>decal</c>.</summary>
+    /// <summary>Gets or sets <c>decal</c>. The style of the decal pattern.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public LegendItemStyleOptionDecal? Decal { get => _p9; set => SetProperty(ref _p9, value, "decal"); }
     private NumberOrInherit? _p10;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of the component.</summary>
     /// <remarks>ECharts default: <c>inherit</c>.</remarks>
     public NumberOrInherit? Opacity { get => _p10; set => SetProperty(ref _p10, value, "opacity"); }
     private NumberOrInherit? _p11;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrInherit? ShadowBlur { get => _p11; set => SetProperty(ref _p11, value, "shadowBlur"); }
     private string? _p12;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p12; set => SetProperty(ref _p12, value, "shadowColor"); }
     private NumberOrInherit? _p13;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrInherit? ShadowOffsetX { get => _p13; set => SetProperty(ref _p13, value, "shadowOffsetX"); }
     private NumberOrInherit? _p14;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrInherit? ShadowOffsetY { get => _p14; set => SetProperty(ref _p14, value, "shadowOffsetY"); }
 }

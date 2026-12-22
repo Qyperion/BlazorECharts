@@ -12,120 +12,120 @@ namespace BlazorECharts.WordCloud;
 public sealed class WordCloudItemTextStyle : OptionObject
 {
     private string? _color;
-    /// <summary>Gets or sets the exact upstream color value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>color</c>. The color of the word.</summary>
     public string? Color { get => _color; set { SetProperty(ref _color, value, "color"); } }
     private string? _fontStyle;
-    /// <summary>Gets or sets the exact upstream fontStyle value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>fontStyle</c>. The font style: <c>normal</c>, <c>italic</c> or <c>oblique</c>.</summary>
     public string? FontStyle { get => _fontStyle; set { SetProperty(ref _fontStyle, value, "fontStyle"); } }
     private NumberOrString? _fontWeight;
-    /// <summary>Gets or sets the exact upstream fontWeight value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>fontWeight</c>. The font weight, such as <c>bold</c> or <c>600</c>.</summary>
     public NumberOrString? FontWeight { get => _fontWeight; set { SetProperty(ref _fontWeight, value, "fontWeight"); } }
     private string? _fontFamily;
-    /// <summary>Gets or sets the exact upstream fontFamily value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>fontFamily</c>. The font family.</summary>
     public string? FontFamily { get => _fontFamily; set { SetProperty(ref _fontFamily, value, "fontFamily"); } }
     private NumberOrString? _fontSize;
-    /// <summary>Gets or sets the exact upstream fontSize value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>fontSize</c>. The font size in pixels. The layout sets it from the value of the word.</summary>
     public NumberOrString? FontSize { get => _fontSize; set { SetProperty(ref _fontSize, value, "fontSize"); } }
     private string? _align;
-    /// <summary>Gets or sets the exact upstream align value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>align</c>. The horizontal alignment of the text.</summary>
     public string? Align { get => _align; set { SetProperty(ref _align, value, "align"); } }
     private string? _verticalAlign;
-    /// <summary>Gets or sets the exact upstream verticalAlign value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>verticalAlign</c>. The vertical alignment of the text.</summary>
     public string? VerticalAlign { get => _verticalAlign; set { SetProperty(ref _verticalAlign, value, "verticalAlign"); } }
     private string? _baseline;
-    /// <summary>Gets or sets the exact upstream baseline value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>baseline</c>. The vertical alignment of the text, by its older name.</summary>
     public string? Baseline { get => _baseline; set { SetProperty(ref _baseline, value, "baseline"); } }
     private double? _opacity;
-    /// <summary>Gets or sets the exact upstream opacity value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. The opacity, from 0 to 1.</summary>
     public double? Opacity { get => _opacity; set { SetProperty(ref _opacity, value, "opacity"); } }
     private double? _lineHeight;
-    /// <summary>Gets or sets the exact upstream lineHeight value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>lineHeight</c>. The line height in pixels.</summary>
     public double? LineHeight { get => _lineHeight; set { SetProperty(ref _lineHeight, value, "lineHeight"); } }
     private WordCloudBackground? _backgroundColor;
-    /// <summary>Gets or sets the exact upstream backgroundColor value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. The background of the text block: a CSS color or an image.</summary>
     public WordCloudBackground? BackgroundColor { get => _backgroundColor; set { SetProperty(ref _backgroundColor, value, "backgroundColor"); } }
     private string? _borderColor;
-    /// <summary>Gets or sets the exact upstream borderColor value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. The color of the border of the text block.</summary>
     public string? BorderColor { get => _borderColor; set { SetProperty(ref _borderColor, value, "borderColor"); } }
     private double? _borderWidth;
-    /// <summary>Gets or sets the exact upstream borderWidth value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. The width of the border of the text block.</summary>
     public double? BorderWidth { get => _borderWidth; set { SetProperty(ref _borderWidth, value, "borderWidth"); } }
     private WordCloudLineType? _borderType;
-    /// <summary>Gets or sets the exact upstream borderType value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>borderType</c>. The line type of the border: <c>solid</c>, <c>dashed</c>, <c>dotted</c> or a dash pattern in pixels.</summary>
     public WordCloudLineType? BorderType { get => _borderType; set { SetProperty(ref _borderType, value, "borderType"); } }
     private double? _borderDashOffset;
-    /// <summary>Gets or sets the exact upstream borderDashOffset value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>borderDashOffset</c>. The offset of the dash pattern of the border.</summary>
     public double? BorderDashOffset { get => _borderDashOffset; set { SetProperty(ref _borderDashOffset, value, "borderDashOffset"); } }
     private WordCloudNumberOrNumbers? _borderRadius;
-    /// <summary>Gets or sets the exact upstream borderRadius value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>borderRadius</c>. The corner radius of the text block: one value, or <c>[top left, top right, bottom right, bottom left]</c>.</summary>
     public WordCloudNumberOrNumbers? BorderRadius { get => _borderRadius; set { SetProperty(ref _borderRadius, value, "borderRadius"); } }
     private WordCloudNumberOrNumbers? _padding;
-    /// <summary>Gets or sets the exact upstream padding value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>padding</c>. The padding of the text block: one value, or <c>[top, right, bottom, left]</c>.</summary>
     public WordCloudNumberOrNumbers? Padding { get => _padding; set { SetProperty(ref _padding, value, "padding"); } }
     private NumberOrString? _width;
-    /// <summary>Gets or sets the exact upstream width value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>width</c>. The width of the text block.</summary>
     public NumberOrString? Width { get => _width; set { SetProperty(ref _width, value, "width"); } }
     private double? _height;
-    /// <summary>Gets or sets the exact upstream height value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>height</c>. The height of the text block.</summary>
     public double? Height { get => _height; set { SetProperty(ref _height, value, "height"); } }
     private string? _textBorderColor;
-    /// <summary>Gets or sets the exact upstream textBorderColor value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textBorderColor</c>. The color of the outline of the text.</summary>
     public string? TextBorderColor { get => _textBorderColor; set { SetProperty(ref _textBorderColor, value, "textBorderColor"); } }
     private double? _textBorderWidth;
-    /// <summary>Gets or sets the exact upstream textBorderWidth value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textBorderWidth</c>. The width of the outline of the text.</summary>
     public double? TextBorderWidth { get => _textBorderWidth; set { SetProperty(ref _textBorderWidth, value, "textBorderWidth"); } }
     private WordCloudLineType? _textBorderType;
-    /// <summary>Gets or sets the exact upstream textBorderType value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textBorderType</c>. The line type of the outline: <c>solid</c>, <c>dashed</c>, <c>dotted</c> or a dash pattern in pixels.</summary>
     public WordCloudLineType? TextBorderType { get => _textBorderType; set { SetProperty(ref _textBorderType, value, "textBorderType"); } }
     private double? _textBorderDashOffset;
-    /// <summary>Gets or sets the exact upstream textBorderDashOffset value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textBorderDashOffset</c>. The offset of the dash pattern of the outline.</summary>
     public double? TextBorderDashOffset { get => _textBorderDashOffset; set { SetProperty(ref _textBorderDashOffset, value, "textBorderDashOffset"); } }
     private double? _textShadowBlur;
-    /// <summary>Gets or sets the exact upstream textShadowBlur value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textShadowBlur</c>. The blur of the shadow of the text.</summary>
     public double? TextShadowBlur { get => _textShadowBlur; set { SetProperty(ref _textShadowBlur, value, "textShadowBlur"); } }
     private string? _textShadowColor;
-    /// <summary>Gets or sets the exact upstream textShadowColor value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textShadowColor</c>. The color of the shadow of the text.</summary>
     public string? TextShadowColor { get => _textShadowColor; set { SetProperty(ref _textShadowColor, value, "textShadowColor"); } }
     private double? _textShadowOffsetX;
-    /// <summary>Gets or sets the exact upstream textShadowOffsetX value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetX</c>. The horizontal offset of the shadow of the text.</summary>
     public double? TextShadowOffsetX { get => _textShadowOffsetX; set { SetProperty(ref _textShadowOffsetX, value, "textShadowOffsetX"); } }
     private double? _textShadowOffsetY;
-    /// <summary>Gets or sets the exact upstream textShadowOffsetY value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textShadowOffsetY</c>. The vertical offset of the shadow of the text.</summary>
     public double? TextShadowOffsetY { get => _textShadowOffsetY; set { SetProperty(ref _textShadowOffsetY, value, "textShadowOffsetY"); } }
     private string? _tag;
-    /// <summary>Gets or sets the exact upstream tag value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>tag</c>. The HTML tag of the text.</summary>
     public string? Tag { get => _tag; set { SetProperty(ref _tag, value, "tag"); } }
     private double? _shadowBlur;
-    /// <summary>Gets or sets the exact upstream shadowBlur value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. The blur of the shadow of the text block.</summary>
     public double? ShadowBlur { get => _shadowBlur; set { SetProperty(ref _shadowBlur, value, "shadowBlur"); } }
     private string? _shadowColor;
-    /// <summary>Gets or sets the exact upstream shadowColor value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. The color of the shadow of the text block.</summary>
     public string? ShadowColor { get => _shadowColor; set { SetProperty(ref _shadowColor, value, "shadowColor"); } }
     private double? _shadowOffsetX;
-    /// <summary>Gets or sets the exact upstream shadowOffsetX value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. The horizontal offset of the shadow of the text block.</summary>
     public double? ShadowOffsetX { get => _shadowOffsetX; set { SetProperty(ref _shadowOffsetX, value, "shadowOffsetX"); } }
     private double? _shadowOffsetY;
-    /// <summary>Gets or sets the exact upstream shadowOffsetY value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. The vertical offset of the shadow of the text block.</summary>
     public double? ShadowOffsetY { get => _shadowOffsetY; set { SetProperty(ref _shadowOffsetY, value, "shadowOffsetY"); } }
     private WordCloudRichText? _rich;
-    /// <summary>Gets or sets the exact upstream rich value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>rich</c>. The styles of <c>{style|text}</c> fragments, by name.</summary>
     public WordCloudRichText? Rich { get => _rich; set { SetProperty(ref _rich, value, "rich"); } }
     private bool? _richInheritPlainLabel;
-    /// <summary>Gets or sets the exact upstream richInheritPlainLabel value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>richInheritPlainLabel</c>. Whether the fragments of <c>rich</c> inherit the style of the text.</summary>
     public bool? RichInheritPlainLabel { get => _richInheritPlainLabel; set { SetProperty(ref _richInheritPlainLabel, value, "richInheritPlainLabel"); } }
     private string? _overflow;
-    /// <summary>Gets or sets the exact upstream overflow value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>overflow</c>. What happens to text wider than <c>width</c>: <c>truncate</c>, <c>break</c>, <c>breakAll</c> or <c>none</c>.</summary>
     public string? Overflow { get => _overflow; set { if (value is not null && !(value == "break" || value == "breakAll" || value == "truncate" || value == "none")) throw new ArgumentException($"WordCloudItemTextStyle.Overflow: \"{value}\" is not one of \"break\", \"breakAll\", \"truncate\" or \"none\".", nameof(value)); SetProperty(ref _overflow, value, "overflow"); } }
     private string? _lineOverflow;
-    /// <summary>Gets or sets the exact upstream lineOverflow value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>lineOverflow</c>. What happens to lines beyond <c>height</c>: <c>truncate</c>.</summary>
     public string? LineOverflow { get => _lineOverflow; set { if (value is not null && !(value == "truncate")) throw new ArgumentException($"WordCloudItemTextStyle.LineOverflow: \"{value}\" is not \"truncate\".", nameof(value)); SetProperty(ref _lineOverflow, value, "lineOverflow"); } }
     private string? _ellipsis;
-    /// <summary>Gets or sets the exact upstream ellipsis value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>ellipsis</c>. The text that marks a truncation.</summary>
     public string? Ellipsis { get => _ellipsis; set { SetProperty(ref _ellipsis, value, "ellipsis"); } }
     private double? _minMargin;
-    /// <summary>Gets or sets the exact upstream minMargin value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>minMargin</c>. The smallest distance to other labels.</summary>
     public double? MinMargin { get => _minMargin; set { SetProperty(ref _minMargin, value, "minMargin"); } }
     private WordCloudNumberOrNumbers? _textMargin;
-    /// <summary>Gets or sets the exact upstream textMargin value, preserving explicit null.</summary>
+    /// <summary>Gets or sets <c>textMargin</c>. The margin that keeps labels apart.</summary>
     public WordCloudNumberOrNumbers? TextMargin { get => _textMargin; set { SetProperty(ref _textMargin, value, "textMargin"); } }
 }

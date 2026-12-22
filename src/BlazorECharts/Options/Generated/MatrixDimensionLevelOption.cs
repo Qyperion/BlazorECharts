@@ -14,6 +14,6 @@ namespace BlazorECharts.Options;
 public sealed partial class MatrixDimensionLevelOption : OptionObject
 {
     private NumberOrString? _p0;
-    /// <summary>Gets or sets <c>levelSize</c>.</summary>
+    /// <summary>Gets or sets <c>levelSize</c>. [[The rule of cell size]].</summary>
     public NumberOrString? LevelSize { get => _p0; set => SetProperty(ref _p0, value, "levelSize"); }
 }

@@ -14,18 +14,18 @@ namespace BlazorECharts.Options;
 public sealed partial class GraphicRingOptionKeyframeAnimationItem : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>delay</c>.</summary>
+    /// <summary>Gets or sets <c>delay</c>. Delay of animation, unit: ms.</summary>
     public double? Delay { get => _p0; set => SetProperty(ref _p0, value, "delay"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>duration</c>.</summary>
+    /// <summary>Gets or sets <c>duration</c>. Duration of animation, unit: ms.</summary>
     public double? Duration { get => _p1; set => SetProperty(ref _p1, value, "duration"); }
     private AnimationEasing? _p2;
-    /// <summary>Gets or sets <c>easing</c>.</summary>
+    /// <summary>Gets or sets <c>easing</c>. Easing effect.</summary>
     public AnimationEasing? Easing { get => _p2; set => SetProperty(ref _p2, value, "easing"); }
     private GraphicRingOptionKeyframeAnimationItemKeyframesItem?[]? _p3;
-    /// <summary>Gets or sets <c>keyframes</c>.</summary>
+    /// <summary>Gets or sets <c>keyframes</c>. The keyframes of the animation.</summary>
     public GraphicRingOptionKeyframeAnimationItemKeyframesItem?[]? Keyframes { get => _p3; set => SetProperty(ref _p3, value, "keyframes"); }
     private bool? _p4;
-    /// <summary>Gets or sets <c>loop</c>.</summary>
+    /// <summary>Gets or sets <c>loop</c>. If loop the keyframe animation.</summary>
     public bool? Loop { get => _p4; set => SetProperty(ref _p4, value, "loop"); }
 }

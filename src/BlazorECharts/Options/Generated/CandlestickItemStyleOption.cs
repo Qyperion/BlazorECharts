@@ -18,15 +18,15 @@ public sealed partial class CandlestickItemStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CanvasLineCap? BorderCap { get => _p0; set => SetProperty(ref _p0, value, "borderCap"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color of bullish candlestick.</summary>
     /// <remarks>ECharts default: <c>#eb5454</c>.</remarks>
     public ZRColor? BorderColor { get => _p1; set => SetProperty(ref _p1, value, "borderColor"); }
     private ZRColor? _p2;
-    /// <summary>Gets or sets <c>borderColor0</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor0</c>. Border color of bearish candlestick.</summary>
     /// <remarks>ECharts default: <c>#47b262</c>.</remarks>
     public ZRColor? BorderColor0 { get => _p2; set => SetProperty(ref _p2, value, "borderColor0"); }
     private ZRColor? _p3;
-    /// <summary>Gets or sets <c>borderColorDoji</c>.</summary>
+    /// <summary>Gets or sets <c>borderColorDoji</c>. Border color of doji (when the open price is the same as the close price).</summary>
     public ZRColor? BorderColorDoji { get => _p3; set => SetProperty(ref _p3, value, "borderColorDoji"); }
     private double? _p4;
     /// <summary>Gets or sets <c>borderDashOffset</c>.</summary>
@@ -49,15 +49,15 @@ public sealed partial class CandlestickItemStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRLineType? BorderType { get => _p8; set => SetProperty(ref _p8, value, "borderType"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width of candlestick.</summary>
     /// <remarks>ECharts default: <c>1</c>.</remarks>
     public double? BorderWidth { get => _p9; set => SetProperty(ref _p9, value, "borderWidth"); }
     private ZRColor? _p10;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. Fill color of bullish candlestick.</summary>
     /// <remarks>ECharts default: <c>#eb5454</c>.</remarks>
     public ZRColor? Color { get => _p10; set => SetProperty(ref _p10, value, "color"); }
     private ZRColor? _p11;
-    /// <summary>Gets or sets <c>color0</c>.</summary>
+    /// <summary>Gets or sets <c>color0</c>. Fill color of bearish candlestick.</summary>
     /// <remarks>ECharts default: <c>#47b262</c>.</remarks>
     public ZRColor? Color0 { get => _p11; set => SetProperty(ref _p11, value, "color0"); }
     private StyleDecal? _p12;
@@ -65,20 +65,20 @@ public sealed partial class CandlestickItemStyleOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public StyleDecal? Decal { get => _p12; set => SetProperty(ref _p12, value, "decal"); }
     private double? _p13;
-    /// <summary>Gets or sets <c>opacity</c>.</summary>
+    /// <summary>Gets or sets <c>opacity</c>. Opacity of the component.</summary>
     public double? Opacity { get => _p13; set => SetProperty(ref _p13, value, "opacity"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     public double? ShadowBlur { get => _p14; set => SetProperty(ref _p14, value, "shadowBlur"); }
     private string? _p15;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     public string? ShadowColor { get => _p15; set => SetProperty(ref _p15, value, "shadowColor"); }
     private double? _p16;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetX { get => _p16; set => SetProperty(ref _p16, value, "shadowOffsetX"); }
     private double? _p17;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p17; set => SetProperty(ref _p17, value, "shadowOffsetY"); }
 }

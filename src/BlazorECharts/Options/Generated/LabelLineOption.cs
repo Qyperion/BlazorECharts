@@ -14,25 +14,25 @@ namespace BlazorECharts.Options;
 public sealed partial class LabelLineOption : OptionObject
 {
     private double? _p0;
-    /// <summary>Gets or sets <c>length</c>.</summary>
+    /// <summary>Gets or sets <c>length</c>. The length of the first part from visual guide line.</summary>
     public double? Length { get => _p0; set => SetProperty(ref _p0, value, "length"); }
     private double? _p1;
-    /// <summary>Gets or sets <c>length2</c>.</summary>
+    /// <summary>Gets or sets <c>length2</c>. The length of the second segment of guide line.</summary>
     public double? Length2 { get => _p1; set => SetProperty(ref _p1, value, "length2"); }
     private LineStyleOption? _p2;
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineStyleOption? LineStyle { get => _p2; set => SetProperty(ref _p2, value, "lineStyle"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>minTurnAngle</c>.</summary>
+    /// <summary>Gets or sets <c>minTurnAngle</c>. Minimum turn angle between two segments of guide line to prevent unaesthetic display when angle is too small.</summary>
     public double? MinTurnAngle { get => _p3; set => SetProperty(ref _p3, value, "minTurnAngle"); }
     private bool? _p4;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the label guide line.</summary>
     public bool? Show { get => _p4; set => SetProperty(ref _p4, value, "show"); }
     private bool? _p5;
-    /// <summary>Gets or sets <c>showAbove</c>.</summary>
+    /// <summary>Gets or sets <c>showAbove</c>. Whether to show the label guide line above the corresponding element.</summary>
     public bool? ShowAbove { get => _p5; set => SetProperty(ref _p5, value, "showAbove"); }
     private BooleanOrNumber? _p6;
-    /// <summary>Gets or sets <c>smooth</c>.</summary>
+    /// <summary>Gets or sets <c>smooth</c>. Whether to smooth the guide line.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public BooleanOrNumber? Smooth { get => _p6; set => SetProperty(ref _p6, value, "smooth"); }
 }

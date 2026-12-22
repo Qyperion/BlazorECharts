@@ -16,11 +16,11 @@ public sealed partial class TimelineOption : OptionObject
     /// <summary>Converts the variant to a single component, as <c>OneOrMany&lt;TimelineComponentOption?>.One</c> does; null converts to a null component.</summary>
     public static implicit operator OneOrMany<TimelineComponentOption?>(TimelineOption? value) => OneOrMany<TimelineComponentOption?>.One(value);
     private bool? _p0;
-    /// <summary>Gets or sets <c>autoPlay</c>.</summary>
+    /// <summary>Gets or sets <c>autoPlay</c>. Whether to play automatically.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? AutoPlay { get => _p0; set => SetProperty(ref _p0, value, "autoPlay"); }
     private AxisType? _p1;
-    /// <summary>Gets or sets <c>axisType</c>.</summary>
+    /// <summary>Gets or sets <c>axisType</c>. Type of axis, whose values may be.</summary>
     /// <remarks>ECharts default: <c>'time'</c>.</remarks>
     public AxisType? AxisType { get => _p1; set => SetProperty(ref _p1, value, "axisType"); }
     private ZRColor? _p2;
@@ -36,44 +36,44 @@ public sealed partial class TimelineOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? BorderWidth { get => _p4; set => SetProperty(ref _p4, value, "borderWidth"); }
     private NumberOrString? _p5;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between timeline component and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Bottom { get => _p5; set => SetProperty(ref _p5, value, "bottom"); }
     private NumberOrString? _p6;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p6; set => SetProperty(ref _p6, value, "calendarId"); }
     private double? _p7;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p7; set => SetProperty(ref _p7, value, "calendarIndex"); }
     private TimelineCheckpointStyle? _p8;
-    /// <summary>Gets or sets <c>checkpointStyle</c>.</summary>
+    /// <summary>Gets or sets <c>checkpointStyle</c>. Style of the selected item (<c>checkpoint</c>).</summary>
     public TimelineCheckpointStyle? CheckpointStyle { get => _p8; set => SetProperty(ref _p8, value, "checkpointStyle"); }
     private EdgePosition? _p9;
-    /// <summary>Gets or sets <c>controlPosition</c>.</summary>
+    /// <summary>Gets or sets <c>controlPosition</c>. Position of the play button, whose valid values are <c>'left'</c> and <c>'right'</c>.</summary>
     /// <remarks>ECharts default: <c>'left'</c>.</remarks>
     public EdgePosition? ControlPosition { get => _p9; set => SetProperty(ref _p9, value, "controlPosition"); }
     private TimelineControlStyle? _p10;
-    /// <summary>Gets or sets <c>controlStyle</c>.</summary>
+    /// <summary>Gets or sets <c>controlStyle</c>. The style of control button, which includes: play button, previous button, and next button.</summary>
     public TimelineControlStyle? ControlStyle { get => _p10; set => SetProperty(ref _p10, value, "controlStyle"); }
     private CoordinateSystemDataCoord? _p11;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p11; set => SetProperty(ref _p11, value, "coord"); }
     private string? _p12;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>timeline</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p12; set => SetProperty(ref _p12, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p13;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>timeline</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p13; set => SetProperty(ref _p13, value, "coordinateSystemUsage"); }
     private double? _p14;
-    /// <summary>Gets or sets <c>currentIndex</c>.</summary>
+    /// <summary>Gets or sets <c>currentIndex</c>. Indicates which is the currently selected item.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CurrentIndex { get => _p14; set => SetProperty(ref _p14, value, "currentIndex"); }
     private TimelineDataItem?[]? _p15;
-    /// <summary>Gets or sets <c>data</c>.</summary>
+    /// <summary>Gets or sets <c>data</c>. <c>timeline</c> data.</summary>
     public TimelineDataItem?[]? Data { get => _p15; set => SetProperty(ref _p15, value, "data"); }
     private TimelineEmphasisOption? _p16;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
@@ -91,28 +91,28 @@ public sealed partial class TimelineOption : OptionObject
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Inverse { get => _p19; set => SetProperty(ref _p19, value, "inverse"); }
     private StaticItemStyleOption? _p20;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of timeline , <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p20; set => SetProperty(ref _p20, value, "itemStyle"); }
     private TimelineLabelOption? _p21;
-    /// <summary>Gets or sets <c>label</c>.</summary>
+    /// <summary>Gets or sets <c>label</c>. Label axis, <c>emphasis</c> is the highlighted style of text.</summary>
     public TimelineLabelOption? Label { get => _p21; set => SetProperty(ref _p21, value, "label"); }
     private NumberOrString? _p22;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between timeline component and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Left { get => _p22; set => SetProperty(ref _p22, value, "left"); }
     private TimelineLineStyleOption? _p23;
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public TimelineLineStyleOption? LineStyle { get => _p23; set => SetProperty(ref _p23, value, "lineStyle"); }
     private bool? _p24;
-    /// <summary>Gets or sets <c>loop</c>.</summary>
+    /// <summary>Gets or sets <c>loop</c>. Whether to loop playing.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Loop { get => _p24; set => SetProperty(ref _p24, value, "loop"); }
     private NumberOrString? _p25;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p25; set => SetProperty(ref _p25, value, "matrixId"); }
     private double? _p26;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p26; set => SetProperty(ref _p26, value, "matrixIndex"); }
     private NumberOrString? _p27;
@@ -120,57 +120,57 @@ public sealed partial class TimelineOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p27; set => SetProperty(ref _p27, value, "name"); }
     private LayoutOrient? _p28;
-    /// <summary>Gets or sets <c>orient</c>.</summary>
+    /// <summary>Gets or sets <c>orient</c>. Orientation of the component, whose valid values are.</summary>
     /// <remarks>ECharts default: <c>'horizontal'</c>.</remarks>
     public LayoutOrient? Orient { get => _p28; set => SetProperty(ref _p28, value, "orient"); }
     private OneOrMany<double?>? _p29;
-    /// <summary>Gets or sets <c>padding</c>.</summary>
+    /// <summary>Gets or sets <c>padding</c>. The spacing around the timeline content, specified in pixels (<c>px</c>).</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public OneOrMany<double?>? Padding { get => _p29; set => SetProperty(ref _p29, value, "padding"); }
     private double? _p30;
-    /// <summary>Gets or sets <c>playInterval</c>.</summary>
+    /// <summary>Gets or sets <c>playInterval</c>. Indicates play speed (gap time between two state), whose unit is millisecond.</summary>
     /// <remarks>ECharts default: <c>2000</c>.</remarks>
     public double? PlayInterval { get => _p30; set => SetProperty(ref _p30, value, "playInterval"); }
     private TimelineProgressOption? _p31;
-    /// <summary>Gets or sets <c>progress</c>.</summary>
+    /// <summary>Gets or sets <c>progress</c>. Styles of line, labels and symbols in progress.</summary>
     public TimelineProgressOption? Progress { get => _p31; set => SetProperty(ref _p31, value, "progress"); }
     private bool? _p32;
-    /// <summary>Gets or sets <c>realtime</c>.</summary>
+    /// <summary>Gets or sets <c>realtime</c>. Whether the view updates in real time during dragging the control dot.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Realtime { get => _p32; set => SetProperty(ref _p32, value, "realtime"); }
     private OneOrMany<string>? _p33;
-    /// <summary>Gets or sets <c>replaceMerge</c>.</summary>
+    /// <summary>Gets or sets <c>replaceMerge</c>. When initializing, a <c>switchableOption</c> corresponding to the current time tick are merged into <c>baseOption</c> to form the <c>finalOption</c>.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public OneOrMany<string>? ReplaceMerge { get => _p33; set => SetProperty(ref _p33, value, "replaceMerge"); }
     private bool? _p34;
-    /// <summary>Gets or sets <c>rewind</c>.</summary>
+    /// <summary>Gets or sets <c>rewind</c>. Whether supports playing reversely.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Rewind { get => _p34; set => SetProperty(ref _p34, value, "rewind"); }
     private NumberOrString? _p35;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between timeline component and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Right { get => _p35; set => SetProperty(ref _p35, value, "right"); }
     private bool? _p36;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the <c>timeline</c> component.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p36; set => SetProperty(ref _p36, value, "show"); }
     private string? _p37;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. Symbol of timeline.</summary>
     /// <remarks>ECharts default: <c>'emptyCircle'</c>.</remarks>
     public string? Symbol { get => _p37; set => SetProperty(ref _p37, value, "symbol"); }
     private bool? _p38;
-    /// <summary>Gets or sets <c>symbolKeepAspect</c>.</summary>
+    /// <summary>Gets or sets <c>symbolKeepAspect</c>. Whether to keep aspect for symbols in the form of <c>path://</c>.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? SymbolKeepAspect { get => _p38; set => SetProperty(ref _p38, value, "symbolKeepAspect"); }
     private NumberOrStringOneOrMany? _p39;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Offset of timeline symbol relative to original position.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public NumberOrStringOneOrMany? SymbolOffset { get => _p39; set => SetProperty(ref _p39, value, "symbolOffset"); }
     private double? _p40;
-    /// <summary>Gets or sets <c>symbolRotate</c>.</summary>
+    /// <summary>Gets or sets <c>symbolRotate</c>. Rotate degree of timeline symbol.</summary>
     public double? SymbolRotate { get => _p40; set => SetProperty(ref _p40, value, "symbolRotate"); }
     private OneOrMany<double?>? _p41;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Timeline symbol size.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public OneOrMany<double?>? SymbolSize { get => _p41; set => SetProperty(ref _p41, value, "symbolSize"); }
     private TimelineTooltipOption? _p42;
@@ -178,11 +178,11 @@ public sealed partial class TimelineOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TimelineTooltipOption? Tooltip { get => _p42; set => SetProperty(ref _p42, value, "tooltip"); }
     private NumberOrString? _p43;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between timeline component and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Top { get => _p43; set => SetProperty(ref _p43, value, "top"); }
     private string? _p44;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. This attribute has only one valid value as <c>slider</c> by now.</summary>
     /// <remarks>ECharts default: <c>'slider'</c>.</remarks>
     public string? Type { get => _p44; set => SetProperty(ref _p44, value, "type"); }
     private NumberOrString? _p45;
@@ -190,11 +190,11 @@ public sealed partial class TimelineOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Width { get => _p45; set => SetProperty(ref _p45, value, "width"); }
     private double? _p46;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? Z { get => _p46; set => SetProperty(ref _p46, value, "z"); }
     private double? _p47;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p47; set => SetProperty(ref _p47, value, "zlevel"); }
 }

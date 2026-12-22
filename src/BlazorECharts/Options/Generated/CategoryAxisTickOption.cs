@@ -14,29 +14,29 @@ namespace BlazorECharts.Options;
 public sealed partial class CategoryAxisTickOption : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>alignWithLabel</c>.</summary>
+    /// <summary>Gets or sets <c>alignWithLabel</c>. Align axis tick with label, which is available only when <c>boundaryGap</c> is set to be <c>true</c> in category axis.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? AlignWithLabel { get => _p0; set => SetProperty(ref _p0, value, "alignWithLabel"); }
     private OptionDataValue?[]? _p1;
-    /// <summary>Gets or sets <c>customValues</c>.</summary>
+    /// <summary>Gets or sets <c>customValues</c>. To customize tick positions.</summary>
     public OptionDataValue?[]? CustomValues { get => _p1; set => SetProperty(ref _p1, value, "customValues"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>inside</c>.</summary>
+    /// <summary>Gets or sets <c>inside</c>. Set this to <c>true</c> so the axis labels face the <c>inside</c> direction.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Inside { get => _p2; set => SetProperty(ref _p2, value, "inside"); }
     private CategoryTickLabelSplitIntervalOption? _p3;
-    /// <summary>Gets or sets <c>interval</c>.</summary>
+    /// <summary>Gets or sets <c>interval</c>. Interval of axisTick, which is available in category axis.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public CategoryTickLabelSplitIntervalOption? Interval { get => _p3; set => SetProperty(ref _p3, value, "interval"); }
     private double? _p4;
-    /// <summary>Gets or sets <c>length</c>.</summary>
+    /// <summary>Gets or sets <c>length</c>. The length of the axis tick.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public double? Length { get => _p4; set => SetProperty(ref _p4, value, "length"); }
     private LineStyleOption? _p5;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Line style of axis ticks.</summary>
     public LineStyleOption? LineStyle { get => _p5; set => SetProperty(ref _p5, value, "lineStyle"); }
     private BooleanOrAuto? _p6;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Set this to <c>false</c> to prevent the axis tick from showing.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public BooleanOrAuto? Show { get => _p6; set => SetProperty(ref _p6, value, "show"); }
 }

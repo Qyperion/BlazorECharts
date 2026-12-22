@@ -14,7 +14,7 @@ namespace BlazorECharts.Options;
 public sealed partial class GraphSeriesOptionCircular : OptionObject
 {
     private bool? _p0;
-    /// <summary>Gets or sets <c>rotateLabel</c>.</summary>
+    /// <summary>Gets or sets <c>rotateLabel</c>. Whether to rotate the label automatically.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? RotateLabel { get => _p0; set => SetProperty(ref _p0, value, "rotateLabel"); }
 }

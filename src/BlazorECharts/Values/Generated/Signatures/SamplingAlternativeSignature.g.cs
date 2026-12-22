@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>frame</c>.</summary>
+/// <summary>Reduces the values that fall on one pixel to one. Marks a browser callback with the parameters <c>frame</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>frame</c>: the values, an array or a typed array.</description></item>
+/// </list>
+/// <para>Returns: the value to draw.</para>
+/// </remarks>
 public readonly struct SamplingAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

@@ -21,26 +21,26 @@ public sealed partial class AxisLineOption : OptionObject
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineStyleOption? LineStyle { get => _p1; set => SetProperty(ref _p1, value, "lineStyle"); }
     private BooleanOrAuto? _p2;
-    /// <summary>Gets or sets <c>onZero</c>.</summary>
+    /// <summary>Gets or sets <c>onZero</c>. Specifies whether X or Y axis lies on the origin position (i.e., <c>0</c> point) of its orthogonal axis.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public BooleanOrAuto? OnZero { get => _p2; set => SetProperty(ref _p2, value, "onZero"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>onZeroAxisIndex</c>.</summary>
+    /// <summary>Gets or sets <c>onZeroAxisIndex</c>. When multiple axes exists, this option can be used to specify which axis can be "onZero" to.</summary>
     public double? OnZeroAxisIndex { get => _p3; set => SetProperty(ref _p3, value, "onZeroAxisIndex"); }
     private BooleanOrAuto? _p4;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Set this to <c>false</c> to prevent the axis line from showing.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public BooleanOrAuto? Show { get => _p4; set => SetProperty(ref _p4, value, "show"); }
     private AxisLineOptionSymbol? _p5;
-    /// <summary>Gets or sets <c>symbol</c>.</summary>
+    /// <summary>Gets or sets <c>symbol</c>. Symbol of the two ends of the axis.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public AxisLineOptionSymbol? Symbol { get => _p5; set => SetProperty(ref _p5, value, "symbol"); }
     private NumberOrStringOneOrMany? _p6;
-    /// <summary>Gets or sets <c>symbolOffset</c>.</summary>
+    /// <summary>Gets or sets <c>symbolOffset</c>. Arrow offset of axis.</summary>
     /// <remarks>ECharts default: <c>[0, 0]</c>.</remarks>
     public NumberOrStringOneOrMany? SymbolOffset { get => _p6; set => SetProperty(ref _p6, value, "symbolOffset"); }
     private double?[]? _p7;
-    /// <summary>Gets or sets <c>symbolSize</c>.</summary>
+    /// <summary>Gets or sets <c>symbolSize</c>. Size of the arrows at two ends.</summary>
     /// <remarks>ECharts default: <c>[10, 15]</c>.</remarks>
     public double?[]? SymbolSize { get => _p7; set => SetProperty(ref _p7, value, "symbolSize"); }
 }

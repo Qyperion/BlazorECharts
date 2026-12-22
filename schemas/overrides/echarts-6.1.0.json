@@ -35257,6 +35257,678 @@
         "reason": "The magicType bar option repeats the series coord union of another bundle declaration; its alternatives (OptionDataValue, OptionDataValue[], OptionDataValue | OptionDataValue[]) are copies too, so the same CoordinateSystemDataCoord."
       }
     ],
+    "signatureDocs": [
+      {
+        "symbols": [
+          "MinAlternativeSignature",
+          "MaxAlternativeSignature"
+        ],
+        "summary": "Computes a bound of an axis from its data.",
+        "parameters": {
+          "extent": "`{ min, max }` of all the data on the axis, before a data zoom filters it"
+        },
+        "returns": "The bound: a number, a date or a category. `null` or `undefined` leaves it to ECharts."
+      },
+      {
+        "symbols": [
+          "AxisLabelCategoryFormatterTimeAxisLabelFormatterDictionaryOptionSignature",
+          "CategoryAxisLabelOptionFormatterAlternativeSignature",
+          "TimeAxisLabelFormatterDictionaryOptionAxisLabelCategoryFormatterSignature"
+        ],
+        "summary": "Formats a label of an axis tick.",
+        "parameters": {
+          "value": "the category",
+          "index": "the index of the tick",
+          "extra": "not set on a category axis"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "AxisLabelFormatterAlternativeSignature",
+          "AxisLabelValueFormatterTimeAxisLabelFormatterDictionaryOptionSignature",
+          "TimeAxisLabelFormatterDictionaryOptionAxisLabelValueFormatterSignature"
+        ],
+        "summary": "Formats a label of an axis tick.",
+        "parameters": {
+          "value": "the value of the tick",
+          "index": "the index of the tick",
+          "extra": "with an axis break at the tick, `break`: `{ type, start, end }`"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "TimeAxisLabelFormatterOptionAlternativeSignature"
+        ],
+        "summary": "Formats a label of an axis tick.",
+        "parameters": {
+          "value": "the timestamp of the tick in milliseconds",
+          "index": "the index of the tick",
+          "extra": "`time`: `{ level, upperTimeUnit, lowerTimeUnit }` of the tick, and `break` with an axis break at it"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "AxisLabelCategoryTimeFormatterSignature",
+          "AxisLabelTimeCategoryFormatterSignature",
+          "AxisLabelTimeValueFormatterSignature",
+          "AxisLabelValueTimeFormatterSignature",
+          "CategoryNumericAxisLabelFormatterAlternativeSignature",
+          "NumericCategoryAxisLabelFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a label of an axis tick.",
+        "parameters": {
+          "value": "the value of the tick: the category, the number or the timestamp in milliseconds",
+          "index": "the index of the tick",
+          "extra": "on a time axis `time`: `{ level, upperTimeUnit, lowerTimeUnit }`, with an axis break at the tick `break`: `{ type, start, end }`, otherwise not set"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "AxisLabelColorAlternativeSignature"
+        ],
+        "summary": "Chooses the color of an axis label.",
+        "parameters": {
+          "value": "the category or value of the tick",
+          "index": "the index of the tick"
+        },
+        "returns": "A CSS color string."
+      },
+      {
+        "symbols": [
+          "CategoryTickLabelSplitIntervalOptionAlternativeSignature"
+        ],
+        "summary": "Chooses the ticks, labels or split lines that a category axis shows.",
+        "parameters": {
+          "linearTickValue": "the index of the category",
+          "rawLabel": "the text of the category"
+        },
+        "returns": "`true` to show the tick, `false` to leave it out."
+      },
+      {
+        "symbols": [
+          "AxisPointerLabelOptionFormatterAlternativeSignature",
+          "DataByAxisValueLabelOptFormatterAlternativeSignature"
+        ],
+        "summary": "Formats the label of the axis pointer.",
+        "parameters": {
+          "params": "`value` on the axis, `axisDimension`, `axisIndex` and `seriesData`, the data items at that value"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "AxisPointerLinkMapperSignature"
+        ],
+        "summary": "Maps the pointer value of one linked axis to another.",
+        "parameters": {
+          "sourceVal": "the value on the axis under the pointer",
+          "sourceAxisInfo": "`{ axisDim, axisId, axisName, axisIndex }` of that axis",
+          "targetAxisInfo": "the same of the axis to move"
+        },
+        "returns": "The value on the target axis."
+      },
+      {
+        "symbols": [
+          "SeriesLabelFormatterAlternativeSignature",
+          "TreemapSeriesLabelOptionFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a label of a series or of a marker.",
+        "parameters": {
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters"
+        },
+        "returns": "The text; `{style|text}` applies a style of `rich`."
+      },
+      {
+        "symbols": [
+          "SunburstLabelOptionFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a label of a sunburst sector.",
+        "parameters": {
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters, with `treePathInfo`, the nodes from the root to this one"
+        },
+        "returns": "The text; `{style|text}` applies a style of `rich`."
+      },
+      {
+        "symbols": [
+          "GeoLabelOptionFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a label of a map region.",
+        "parameters": {
+          "params": "`name` of the region and `status`: `normal`, `emphasis`, `select` or `blur`"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "MatrixLabelOptionFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a label of a matrix cell.",
+        "parameters": {
+          "params": "`name`, `value` and `coord` of the cell and `componentIndex` of the matrix"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "ItemColorCallbackSignature",
+          "LinesSeriesOptionLineStyleColorAlternativeSignature",
+          "ParallelSeriesLineStyleOptionColorAlternativeSignature"
+        ],
+        "summary": "Chooses the color of a data item.",
+        "parameters": {
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters"
+        },
+        "returns": "A CSS color string, a gradient or a pattern."
+      },
+      {
+        "symbols": [
+          "PieItemStyleOptionColorAlternativeSignature",
+          "FunnelSeriesItemStyleOptionColorAlternativeSignature"
+        ],
+        "summary": "Chooses the color of a data item.",
+        "parameters": {
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters, with `percent`"
+        },
+        "returns": "A CSS color string, a gradient or a pattern."
+      },
+      {
+        "symbols": [
+          "SunburstItemStyleOptionColorAlternativeSignature"
+        ],
+        "summary": "Chooses the color of a sunburst sector.",
+        "parameters": {
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters, with `treePathInfo`, the nodes from the root to this one"
+        },
+        "returns": "A CSS color string, a gradient or a pattern."
+      },
+      {
+        "symbols": [
+          "TreemapSeriesItemStyleOptionColorAlternativeSignature"
+        ],
+        "summary": "Chooses the color of a treemap node.",
+        "parameters": {
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters, with `treeAncestors`, the nodes from the root to this one"
+        },
+        "returns": "A CSS color string, a gradient or a pattern."
+      },
+      {
+        "symbols": [
+          "SymbolAlternativeSignature"
+        ],
+        "summary": "Chooses the symbol of a data item.",
+        "parameters": {
+          "rawValue": "the value of the data item, as in `data`",
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters"
+        },
+        "returns": "The name of a symbol, such as `circle`, or an `image://` or `path://` source."
+      },
+      {
+        "symbols": [
+          "SymbolSizeAlternativeSignature"
+        ],
+        "summary": "Computes the size of the symbol of a data item.",
+        "parameters": {
+          "rawValue": "the value of the data item, as in `data`",
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters"
+        },
+        "returns": "The size in pixels, or `[width, height]`."
+      },
+      {
+        "symbols": [
+          "SymbolRotateAlternativeSignature"
+        ],
+        "summary": "Computes the rotation of the symbol of a data item.",
+        "parameters": {
+          "rawValue": "the value of the data item, as in `data`",
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters"
+        },
+        "returns": "The angle in degrees, counterclockwise."
+      },
+      {
+        "symbols": [
+          "SymbolOffsetAlternativeSignature"
+        ],
+        "summary": "Computes the offset of the symbol of a data item.",
+        "parameters": {
+          "rawValue": "the value of the data item, as in `data`",
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters"
+        },
+        "returns": "The offset for both directions, or `[x, y]`; a number of pixels or a percentage of the symbol size."
+      },
+      {
+        "symbols": [
+          "LabelLayoutAlternativeSignature"
+        ],
+        "summary": "Adjusts the layout of a label after ECharts places it.",
+        "parameters": {
+          "params": "`dataIndex`, `seriesIndex`, `text`, `labelRect` and `rect` of the label and of its element, `align`, `verticalAlign` and `labelLinePoints`"
+        },
+        "returns": "A label layout with what to change, such as `x`, `dy`, `rotate`, `align` or `hideOverlap`."
+      },
+      {
+        "symbols": [
+          "SamplingAlternativeSignature"
+        ],
+        "summary": "Reduces the values that fall on one pixel to one.",
+        "parameters": {
+          "frame": "the values, an array or a typed array"
+        },
+        "returns": "The value to draw."
+      },
+      {
+        "symbols": [
+          "CustomRenderItemSignature"
+        ],
+        "summary": "Draws a data item of a custom series.",
+        "parameters": {
+          "params": "`dataIndex`, `dataIndexInside`, `dataInsideLength`, `seriesIndex`, `coordSys`, `encode`, `itemPayload` and `context`, an object that lives through one rendering",
+          "api": "`value(dimension)`, `coord(data)`, `size(dataSize)` and other functions that read the data and convert it to pixels"
+        },
+        "returns": "A graphic element, or `null` to draw nothing."
+      },
+      {
+        "symbols": [
+          "AnimationDurationAlternativeSignature"
+        ],
+        "summary": "Computes the duration of the animation of a data item.",
+        "parameters": {
+          "idx": "the index of the item"
+        },
+        "returns": "Milliseconds."
+      },
+      {
+        "symbols": [
+          "LinesDataItemOptionEffectDelayAlternativeSignature"
+        ],
+        "summary": "Computes the delay of the effect of a line.",
+        "parameters": {
+          "idx": "the index of the line"
+        },
+        "returns": "Milliseconds."
+      },
+      {
+        "symbols": [
+          "AnimationDelayAlternativeSignature"
+        ],
+        "summary": "Computes the delay of the animation of a data item.",
+        "parameters": {
+          "idx": "the index of the item",
+          "params": "only for a pictorial bar with a repeated symbol: `{ index, count }` of the symbol"
+        },
+        "returns": "Milliseconds."
+      },
+      {
+        "symbols": [
+          "AnimationEasingAlternativeSignature",
+          "HighlightPayloadEasingSignature"
+        ],
+        "summary": "An easing function of an animation.",
+        "parameters": {
+          "percent": "the elapsed part of the duration, from 0 to 1"
+        },
+        "returns": "The progress of the animation: 0 at the start, 1 at the end."
+      },
+      {
+        "symbols": [
+          "UniversalTransitionOptionDelaySignature"
+        ],
+        "summary": "Computes the delay of an element of a universal transition.",
+        "parameters": {
+          "index": "the index of the element",
+          "count": "the number of elements"
+        },
+        "returns": "Milliseconds."
+      },
+      {
+        "symbols": [
+          "TooltipFormatterSignature",
+          "TooltipShowPayloadTooltipOptionFormatterAlternativeSignature"
+        ],
+        "summary": "Builds the content of the tooltip.",
+        "parameters": {
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters; with `trigger: \"axis\"` an array of them, one per series",
+          "asyncTicket": "identifies this request for `callback`",
+          "callback": "`callback(asyncTicket, content)` sets content that is ready later"
+        },
+        "returns": "HTML, a DOM element or an array of them. With `renderMode: \"richText\"`, text."
+      },
+      {
+        "symbols": [
+          "SeriesTooltipFormatterAlternativeSignature"
+        ],
+        "summary": "Builds the content of the tooltip of a data item.",
+        "parameters": {
+          "params": "the data item: `name`, `value`, `data`, `dataIndex`, `seriesName`, `seriesIndex`, `color` and other fields of ECharts callback parameters",
+          "asyncTicket": "identifies this request for `callback`",
+          "callback": "`callback(asyncTicket, content)` sets content that is ready later"
+        },
+        "returns": "HTML, a DOM element or an array of them. With `renderMode: \"richText\"`, text."
+      },
+      {
+        "symbols": [
+          "ShowTipTooltipAlternativeFormatterAlternativeSignature",
+          "GraphicTooltipFormatterAlternativeSignature"
+        ],
+        "summary": "Builds the content of the tooltip of an element.",
+        "parameters": {
+          "params": "what the tooltip belongs to: `componentType`, `name` and fields of the component",
+          "asyncTicket": "identifies this request for `callback`",
+          "callback": "`callback(asyncTicket, content)` sets content that is ready later"
+        },
+        "returns": "HTML, a DOM element or an array of them. With `renderMode: \"richText\"`, text."
+      },
+      {
+        "symbols": [
+          "GeoTooltipOptionFormatterAlternativeSignature"
+        ],
+        "summary": "Builds the content of the tooltip of a map region.",
+        "parameters": {
+          "params": "`name` of the region and `geoIndex`",
+          "asyncTicket": "identifies this request for `callback`",
+          "callback": "`callback(asyncTicket, content)` sets content that is ready later"
+        },
+        "returns": "HTML, a DOM element or an array of them. With `renderMode: \"richText\"`, text."
+      },
+      {
+        "symbols": [
+          "LegendTooltipOptionFormatterAlternativeSignature"
+        ],
+        "summary": "Builds the content of the tooltip of a legend item.",
+        "parameters": {
+          "params": "`name` of the item and `legendIndex`",
+          "asyncTicket": "identifies this request for `callback`",
+          "callback": "`callback(asyncTicket, content)` sets content that is ready later"
+        },
+        "returns": "HTML, a DOM element or an array of them. With `renderMode: \"richText\"`, text."
+      },
+      {
+        "symbols": [
+          "MatrixOptionTooltipFormatterAlternativeSignature"
+        ],
+        "summary": "Builds the content of the tooltip of a matrix cell.",
+        "parameters": {
+          "params": "`name` of the cell and `matrixIndex`",
+          "asyncTicket": "identifies this request for `callback`",
+          "callback": "`callback(asyncTicket, content)` sets content that is ready later"
+        },
+        "returns": "HTML, a DOM element or an array of them. With `renderMode: \"richText\"`, text."
+      },
+      {
+        "symbols": [
+          "ToolboxComponentOptionTooltipFormatterAlternativeSignature"
+        ],
+        "summary": "Builds the content of the tooltip of a toolbox button.",
+        "parameters": {
+          "params": "`name` and `title` of the button",
+          "asyncTicket": "identifies this request for `callback`",
+          "callback": "`callback(asyncTicket, content)` sets content that is ready later"
+        },
+        "returns": "HTML, a DOM element or an array of them. With `renderMode: \"richText\"`, text."
+      },
+      {
+        "symbols": [
+          "TooltipValueFormatterSignature",
+          "ValueFormatterSignature"
+        ],
+        "summary": "Formats a value in the default content of the tooltip.",
+        "parameters": {
+          "value": "the value, or an array of the values that the tooltip shows for the item",
+          "dataIndex": "the index of the data item"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "TooltipPositionCallback",
+          "ShowTipPositionAlternativeSignature"
+        ],
+        "summary": "Places the tooltip.",
+        "parameters": {
+          "point": "`[x, y]` of the pointer in the chart",
+          "params": "the parameters of the tooltip formatter",
+          "el": "the DOM element of the tooltip",
+          "rect": "`{ x, y, width, height }` of the graphic element under the pointer, or `null`",
+          "size": "`{ contentSize: [width, height], viewSize: [width, height] }` of the tooltip and of the chart"
+        },
+        "returns": "`[x, y]` in pixels or percentages, an object with `left`, `top`, `right` or `bottom`, or a side of the element such as `top`."
+      },
+      {
+        "symbols": [
+          "TooltipOptionAppendToAlternativeSignature"
+        ],
+        "summary": "Chooses the parent of the tooltip element.",
+        "parameters": {
+          "chartContainer": "the DOM element of the chart"
+        },
+        "returns": "The DOM element, or `null` for the chart container."
+      },
+      {
+        "symbols": [
+          "LegendFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a legend item.",
+        "parameters": {
+          "name": "the name of the item"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "ScrollableLegendOptionPageFormatterAlternativeSignature"
+        ],
+        "summary": "Formats the page number of a scrollable legend.",
+        "parameters": {
+          "param": "`{ current, total }`, counted from 1"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "VisualMapFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a label of the visual map.",
+        "parameters": {
+          "min": "the value, or the lower bound of a range",
+          "max": "the upper bound of a range; not set for a single value"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "SliderDataZoomOptionLabelFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a label of the data zoom slider.",
+        "parameters": {
+          "value": "the value on the axis; on a category axis the index of the category",
+          "valueStr": "its default text"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "TimelineLabelOptionFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a label of the timeline.",
+        "parameters": {
+          "value": "the item of the timeline data",
+          "index": "the index of the item"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "RadarOptionAxisNameFormatterAlternativeSignature"
+        ],
+        "summary": "Formats the name of a radar indicator.",
+        "parameters": {
+          "name": "the name",
+          "indicatorOpt": "the option of the indicator, such as `min` and `max`"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "LabelFormatter"
+        ],
+        "summary": "Formats a number of a gauge: an axis label or the detail.",
+        "parameters": {
+          "value": "the number"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "CalendarOptionMonthLabelFormatterAlternativeSignature"
+        ],
+        "summary": "Formats a month label of the calendar.",
+        "parameters": {
+          "params": "`nameMap`, the name of the month, `yyyy`, `yy`, `MM` and `M`"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "CalendarOptionYearLabelFormatterAlternativeSignature"
+        ],
+        "summary": "Formats the year label of the calendar.",
+        "parameters": {
+          "params": "`nameMap`, the year or years, `start` and `end`"
+        },
+        "returns": "The text."
+      },
+      {
+        "symbols": [
+          "FunnelSortComparatorSignature"
+        ],
+        "summary": "Orders the items of a funnel, as the comparator of `Array.prototype.sort`.",
+        "parameters": {
+          "a": "the index of one data item, not its value",
+          "b": "the index of the other"
+        },
+        "returns": "A negative number to put `a` first, a positive one to put `b` first."
+      },
+      {
+        "symbols": [
+          "SunburstSeriesOptionSortAlternativeSignature"
+        ],
+        "summary": "Orders the children of a sunburst node, as the comparator of `Array.prototype.sort`.",
+        "parameters": {
+          "a": "one node: `getValue()`, `dataIndex`, `depth` and `height`",
+          "b": "the other"
+        },
+        "returns": "A negative number to put `a` first, a positive one to put `b` first."
+      },
+      {
+        "symbols": [
+          "GeoProjectionProjectSignature"
+        ],
+        "summary": "Projects a geographic coordinate to the plane.",
+        "parameters": {
+          "point": "`[longitude, latitude]`"
+        },
+        "returns": "`[x, y]`."
+      },
+      {
+        "symbols": [
+          "GeoProjectionUnprojectSignature"
+        ],
+        "summary": "Converts a point of the plane back to a geographic coordinate.",
+        "parameters": {
+          "point": "`[x, y]`"
+        },
+        "returns": "`[longitude, latitude]`."
+      },
+      {
+        "symbols": [
+          "GeoProjectionStreamSignature"
+        ],
+        "summary": "Projects geometry as a stream, as `projection.stream` of d3-geo does.",
+        "parameters": {
+          "outStream": "the stream that receives the projected geometry: `point`, `lineStart`, `lineEnd`, `polygonStart`, `polygonEnd` and `sphere`"
+        },
+        "returns": "A stream with the same functions."
+      },
+      {
+        "symbols": [
+          "ToolboxDataViewFeatureOptionOptionToContentSignature"
+        ],
+        "summary": "Builds the content of the data view of the toolbox. Set `contentToOption` too: ECharts ignores an edit with only one of the two.",
+        "parameters": {
+          "option": "the current option of the chart"
+        },
+        "returns": "HTML or a DOM element."
+      },
+      {
+        "symbols": [
+          "ToolboxDataViewFeatureOptionContentToOptionSignature"
+        ],
+        "summary": "Reads the option from the edited content of the data view.",
+        "parameters": {
+          "viewMain": "the DOM element with the content of `optionToContent`",
+          "oldOption": "the current option of the chart"
+        },
+        "returns": "The option to merge into the chart."
+      },
+      {
+        "symbols": [
+          "OnClickSignature"
+        ],
+        "summary": "Runs when a custom button of the toolbox is clicked.",
+        "parameters": {}
+      },
+      {
+        "symbols": [
+          "DispatchActionSignature"
+        ],
+        "summary": "Dispatches an action of the chart.",
+        "parameters": {
+          "payload": "the action, with its `type`",
+          "opt": "`silent` and `flush` settings"
+        }
+      },
+      {
+        "symbols": [
+          "GraphicOnClickSignature"
+        ],
+        "summary": "Handles a pointer event of a graphic element.",
+        "parameters": {
+          "e": "the event: `offsetX`, `offsetY`, `target` and `event`, the DOM event"
+        },
+        "returns": "`true` to stop the event from bubbling to the parent element."
+      },
+      {
+        "symbols": [
+          "GraphicGroupDuringSignature"
+        ],
+        "summary": "Runs in each frame of a transition of a group, and may change the group.",
+        "parameters": {
+          "params": "`getTransform`, `setTransform`, `getExtra` and `setExtra`, each by the name of a property"
+        }
+      },
+      {
+        "symbols": [
+          "GraphicElementDuringSignature",
+          "GraphicArcOptionDuringSignature",
+          "GraphicBezierCurveOptionDuringSignature",
+          "GraphicCircleOptionDuringSignature",
+          "GraphicEllipseOptionDuringSignature",
+          "GraphicLineOptionDuringSignature",
+          "GraphicPolygonOptionDuringSignature",
+          "GraphicPolylineOptionDuringSignature",
+          "GraphicRectOptionDuringSignature",
+          "GraphicRingOptionDuringSignature",
+          "GraphicSectorOptionDuringSignature"
+        ],
+        "summary": "Runs in each frame of a transition of a graphic element, and may change the element.",
+        "parameters": {
+          "params": "`getShape`, `setShape`, `getStyle`, `setStyle`, `getTransform`, `setTransform`, `getExtra` and `setExtra`, each by the name of a property"
+        }
+      }
+    ],
     "collectionArrays": [
       {
         "typeId": "type:b89b98161d53280865541ff6",

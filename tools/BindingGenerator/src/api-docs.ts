@@ -4,6 +4,7 @@ import { hash } from './resolve-types.ts';
 interface DocNode {
   description?: string;
   properties?: Record<string, DocNode>;
+  items?: DocNode;
 }
 
 export interface ApiDoc {
@@ -31,6 +32,66 @@ export function firstSentence(html: string): string | undefined {
   }
 
   return undefined;
+}
+
+/** Abbreviations and versions whose period does not end a sentence. */
+const inSentence = String.raw`\b(?:e\.g|i\.e|etc|vs|v?\d+(?:\.\d+)*)\.(?=\s)`;
+const sentenceEnd = new RegExp('^(?:`[^`]*`|' + inSentence + '|[^`])*?(?:[.!?](?=\\s|$)|\u3002)', 'i');
+
+/**
+ * What an option is, from its echarts-doc description: the first sentence of text, with code in backticks. A version
+ * note, an example and a list are not it, nor is a sentence that says nothing, such as "Options." or a link's remains "Radius of".
+ */
+export function optionSummary(html: string): string | undefined {
+  const prose = html.replace(/<(blockquote|pre|table|ul|ol)\b[\s\S]*?<\/\1>/g, '');
+  for (const [, paragraph] of prose.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+    const text = decode(paragraph.replace(/<code[^>]*>([\s\S]*?)<\/code>/g, (_, code) => '`' + code.replaceAll('`', '') + '`').replace(/<[^>]+>/g, ''))
+      .replaceAll('\uff0c', ', ')
+      .replaceAll('\uff1a', ': ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!text || /^since\b/i.test(text))
+      continue;
+
+    // What a list or an example would continue ends before it.
+    const sentence = (sentenceEnd.exec(text)?.[0] ?? text)
+      .replace(/[\s.:,;\u3002]+$/, '')
+      .replace(/[\s,;(]+(for example|for instance|e\.g|such as|as follows|like this|like)$/i, '');
+    if (!sentence.includes(' ') || /\b(of|see)$/i.test(sentence))
+      return undefined;
+
+    // A sentence of echarts-doc may start in lower case; an option name such as axisPointer or series-bar.data keeps its case.
+    return (/^[a-z]+ /.test(sentence) ? sentence[0].toUpperCase() + sentence.slice(1) : sentence) + (/[!?]$/.test(sentence) ? '' : '.');
+  }
+
+  return undefined;
+}
+
+/**
+ * The summaries of echarts-doc options by the `descriptionHash` of their schema records, from the pinned snapshot that
+ * `npm run docs:acquire` writes. A hash that the snapshot does not have is an error, not a missing text.
+ */
+export function optionDocs(path = 'artifacts/generator/docs/option.json') {
+  if (!existsSync(path))
+    throw new Error(`Missing echarts-doc option snapshot ${path}: run npm run docs:acquire.`);
+
+  const summaries = new Map<string, string | undefined>();
+  const walk = (node: DocNode) => {
+    const description = node.description ?? '';
+    const key = hash(description);
+    if (!summaries.has(key))
+      summaries.set(key, optionSummary(description));
+
+    for (const child of Object.values(node.properties ?? node.items?.properties ?? {}))
+      walk(child);
+  };
+  walk((JSON.parse(readFileSync(path, 'utf8')) as { option: DocNode }).option);
+  return (publicPath: string, descriptionHash?: string): string | undefined => {
+    if (descriptionHash && !summaries.has(descriptionHash))
+      throw new Error(`Stale echarts-doc option snapshot at ${publicPath}: run npm run docs:acquire.`);
+
+    return descriptionHash ? summaries.get(descriptionHash) : undefined;
+  };
 }
 
 /**

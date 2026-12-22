@@ -26,7 +26,7 @@ public sealed partial class MediaQuery : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public double? MaxWidth { get => _p2; set => SetProperty(ref _p2, value, "maxWidth"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>minAspectRatio</c>.</summary>
+    /// <summary>Gets or sets <c>minAspectRatio</c>. That is the radio of <c>width / height</c>.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public double? MinAspectRatio { get => _p3; set => SetProperty(ref _p3, value, "minAspectRatio"); }
     private double? _p4;

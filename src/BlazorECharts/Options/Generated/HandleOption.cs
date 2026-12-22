@@ -14,42 +14,42 @@ namespace BlazorECharts.Options;
 public sealed partial class HandleOption : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. The color of the handle.</summary>
     /// <remarks>ECharts default: <c>'#333'</c>.</remarks>
     public string? Color { get => _p0; set => SetProperty(ref _p0, value, "color"); }
     private string? _p1;
-    /// <summary>Gets or sets <c>icon</c>.</summary>
+    /// <summary>Gets or sets <c>icon</c>. The icon of the handle.</summary>
     public string? Icon { get => _p1; set => SetProperty(ref _p1, value, "icon"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>margin</c>.</summary>
+    /// <summary>Gets or sets <c>margin</c>. Distance from handle center to axis.</summary>
     /// <remarks>ECharts default: <c>50</c>.</remarks>
     public double? Margin { get => _p2; set => SetProperty(ref _p2, value, "margin"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>shadowBlur</c>.</summary>
+    /// <summary>Gets or sets <c>shadowBlur</c>. Size of shadow blur.</summary>
     /// <remarks>ECharts default: <c>3</c>.</remarks>
     public double? ShadowBlur { get => _p3; set => SetProperty(ref _p3, value, "shadowBlur"); }
     private string? _p4;
-    /// <summary>Gets or sets <c>shadowColor</c>.</summary>
+    /// <summary>Gets or sets <c>shadowColor</c>. Shadow color.</summary>
     /// <remarks>ECharts default: <c>#aaa</c>.</remarks>
     public string? ShadowColor { get => _p4; set => SetProperty(ref _p4, value, "shadowColor"); }
     private double? _p5;
-    /// <summary>Gets or sets <c>shadowOffsetX</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetX</c>. Offset distance on the horizontal direction of shadow.</summary>
     /// <remarks>ECharts default: <c>2</c>.</remarks>
     public double? ShadowOffsetX { get => _p5; set => SetProperty(ref _p5, value, "shadowOffsetX"); }
     private double? _p6;
-    /// <summary>Gets or sets <c>shadowOffsetY</c>.</summary>
+    /// <summary>Gets or sets <c>shadowOffsetY</c>. Offset distance on the vertical direction of shadow.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? ShadowOffsetY { get => _p6; set => SetProperty(ref _p6, value, "shadowOffsetY"); }
     private bool? _p7;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Set to <c>true</c> to use handle.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Show { get => _p7; set => SetProperty(ref _p7, value, "show"); }
     private OneOrMany<double?>? _p8;
-    /// <summary>Gets or sets <c>size</c>.</summary>
+    /// <summary>Gets or sets <c>size</c>. The size of the handle, which can be set as a single value or an array (<c>[width, height]</c>).</summary>
     /// <remarks>ECharts default: <c>45</c>.</remarks>
     public OneOrMany<double?>? Size { get => _p8; set => SetProperty(ref _p8, value, "size"); }
     private double? _p9;
-    /// <summary>Gets or sets <c>throttle</c>.</summary>
+    /// <summary>Gets or sets <c>throttle</c>. Throttle rate of trigger view update when dragging handle, in ms.</summary>
     /// <remarks>ECharts default: <c>40</c>.</remarks>
     public double? Throttle { get => _p9; set => SetProperty(ref _p9, value, "throttle"); }
 }

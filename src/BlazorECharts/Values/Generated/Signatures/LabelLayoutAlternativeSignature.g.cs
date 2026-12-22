@@ -2,7 +2,13 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <summary>Adjusts the layout of a label after ECharts places it. Marks a browser callback with the parameters <c>params</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>params</c>: <c>dataIndex</c>, <c>seriesIndex</c>, <c>text</c>, <c>labelRect</c> and <c>rect</c> of the label and of its element, <c>align</c>, <c>verticalAlign</c> and <c>labelLinePoints</c>.</description></item>
+/// </list>
+/// <para>Returns: a label layout with what to change, such as <c>x</c>, <c>dy</c>, <c>rotate</c>, <c>align</c> or <c>hideOverlap</c>.</para>
+/// </remarks>
 public readonly struct LabelLayoutAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

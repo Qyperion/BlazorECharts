@@ -16,14 +16,14 @@ public sealed partial class DataTransformOption : OptionObject
     /// <summary>Converts the variant to a single component, as <c>OneOrMany&lt;ComponentTransform?>.One</c> does; null converts to a null component.</summary>
     public static implicit operator OneOrMany<ComponentTransform?>(DataTransformOption? value) => OneOrMany<ComponentTransform?>.One(value);
     private EChartsValue? _p0;
-    /// <summary>Gets or sets <c>config</c>.</summary>
+    /// <summary>Gets or sets <c>config</c>. The needed parameters of this data transform.</summary>
     public EChartsValue? Config { get => _p0; set => SetProperty(ref _p0, value, "config"); }
     private bool? _p1;
-    /// <summary>Gets or sets <c>print</c>.</summary>
+    /// <summary>Gets or sets <c>print</c>. When using data transform, we might run into the trouble that the final chart do not display correctly but we do not know where the config is wrong.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Print { get => _p1; set => SetProperty(ref _p1, value, "print"); }
     private string? _p2;
-    /// <summary>Gets or sets <c>type</c>.</summary>
+    /// <summary>Gets or sets <c>type</c>. Built-in transform has no namespace (like <c>type: 'filter'</c>, <c>type: 'sort'</c>).</summary>
     /// <remarks>ECharts default: <c>'xxx:xxx'</c>.</remarks>
     public string? Type { get => _p2; set => SetProperty(ref _p2, value, "type"); }
 }

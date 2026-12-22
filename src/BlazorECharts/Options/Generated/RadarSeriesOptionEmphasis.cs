@@ -17,15 +17,15 @@ public sealed partial class RadarSeriesOptionEmphasis : OptionObject
     /// <summary>Gets or sets <c>areaStyle</c>.</summary>
     public AreaStyleOption? AreaStyle { get => _p0; set => SetProperty(ref _p0, value, "areaStyle"); }
     private BlurScope? _p1;
-    /// <summary>Gets or sets <c>blurScope</c>.</summary>
+    /// <summary>Gets or sets <c>blurScope</c>. The range of fade out when <c>focus</c> is enabled.</summary>
     /// <remarks>ECharts default: <c>'coordinateSystem'</c>.</remarks>
     public BlurScope? BlurScope { get => _p1; set => SetProperty(ref _p1, value, "blurScope"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. Whether to disable the emphasis state.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p2; set => SetProperty(ref _p2, value, "disabled"); }
     private EmphasisFocus? _p3;
-    /// <summary>Gets or sets <c>focus</c>.</summary>
+    /// <summary>Gets or sets <c>focus</c>. When the data is highlighted, whether to fade out of other data to focus the highlighted.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public EmphasisFocus? Focus { get => _p3; set => SetProperty(ref _p3, value, "focus"); }
     private StaticItemStyleOption? _p4;

@@ -19,11 +19,11 @@ public sealed partial class PiecewiseVisualMapOption : OptionObject
     /// <summary>Converts the variant to a single component, as <c>OneOrMany&lt;VisualMapOption?>.One</c> does; null converts to a null component.</summary>
     public static implicit operator OneOrMany<VisualMapOption?>(PiecewiseVisualMapOption? value) => OneOrMany<VisualMapOption?>.One(value);
     private Align? _p0;
-    /// <summary>Gets or sets <c>align</c>.</summary>
+    /// <summary>Gets or sets <c>align</c>. The layout relationship between the graphical elements for pieces and their labels.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public Align? Align { get => _p0; set => SetProperty(ref _p0, value, "align"); }
     private ZRColor? _p1;
-    /// <summary>Gets or sets <c>backgroundColor</c>.</summary>
+    /// <summary>Gets or sets <c>backgroundColor</c>. Background color of visualMap component.</summary>
     /// <remarks>ECharts default: <c>'rgba(0,0,0,0)'</c>.</remarks>
     public ZRColor? BackgroundColor { get => _p1; set => SetProperty(ref _p1, value, "backgroundColor"); }
     private CanvasLineCap? _p2;
@@ -31,7 +31,7 @@ public sealed partial class PiecewiseVisualMapOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public CanvasLineCap? BorderCap { get => _p2; set => SetProperty(ref _p2, value, "borderCap"); }
     private ZRColor? _p3;
-    /// <summary>Gets or sets <c>borderColor</c>.</summary>
+    /// <summary>Gets or sets <c>borderColor</c>. Border color of visualMap component.</summary>
     /// <remarks>ECharts default: <c>'#ccc'</c>.</remarks>
     public ZRColor? BorderColor { get => _p3; set => SetProperty(ref _p3, value, "borderColor"); }
     private double? _p4;
@@ -51,26 +51,26 @@ public sealed partial class PiecewiseVisualMapOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRLineType? BorderType { get => _p7; set => SetProperty(ref _p7, value, "borderType"); }
     private double? _p8;
-    /// <summary>Gets or sets <c>borderWidth</c>.</summary>
+    /// <summary>Gets or sets <c>borderWidth</c>. Border width of visualMap component, with unit: px.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? BorderWidth { get => _p8; set => SetProperty(ref _p8, value, "borderWidth"); }
     private NumberOrString? _p9;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between visualMap component and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Bottom { get => _p9; set => SetProperty(ref _p9, value, "bottom"); }
     private NumberOrString? _p10;
-    /// <summary>Gets or sets <c>calendarId</c>.</summary>
+    /// <summary>Gets or sets <c>calendarId</c>. The id of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? CalendarId { get => _p10; set => SetProperty(ref _p10, value, "calendarId"); }
     private double? _p11;
-    /// <summary>Gets or sets <c>calendarIndex</c>.</summary>
+    /// <summary>Gets or sets <c>calendarIndex</c>. The index of the calendar coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? CalendarIndex { get => _p11; set => SetProperty(ref _p11, value, "calendarIndex"); }
     private string?[]? _p12;
-    /// <summary>Gets or sets <c>categories</c>.</summary>
+    /// <summary>Gets or sets <c>categories</c>. When dataValues in series.data (specified by visualMap-piecewise.dimension) are discrete (or also known as category data or enumerable data), and we intend to perform Table Mapping from dataValue to visual channels, <c>categories</c> is used to describe the entire enumeration of data.</summary>
     public string?[]? Categories { get => _p12; set => SetProperty(ref _p12, value, "categories"); }
     private string?[]? _p13;
-    /// <summary>Gets or sets <c>color</c>.</summary>
+    /// <summary>Gets or sets <c>color</c>. This property remains only for compatibility with ECharts2, and is not recommended in ECharts3.</summary>
     /// <remarks>ECharts default: <c>['#bf444c', '#d88273', '#f6efa6']</c>.</remarks>
     [Obsolete("Deprecated in ECharts 6.1.0: Option from version 2.")]
     public string?[]? Color { get => _p13; set => SetProperty(ref _p13, value, "color"); }
@@ -79,114 +79,114 @@ public sealed partial class PiecewiseVisualMapOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor? ContentColor { get => _p14; set => SetProperty(ref _p14, value, "contentColor"); }
     private ControllerOption? _p15;
-    /// <summary>Gets or sets <c>controller</c>.</summary>
+    /// <summary>Gets or sets <c>controller</c>. Property <c>inRange</c> and <c>outOfRange</c> can be set within property <c>controller</c>, which means those <c>inRange</c> and <c>outOfRange</c> are only used on the controller (<c>visualMap</c> component itself), but are not used on chart (series).</summary>
     public ControllerOption? Controller { get => _p15; set => SetProperty(ref _p15, value, "controller"); }
     private CoordinateSystemDataCoord? _p16;
-    /// <summary>Gets or sets <c>coord</c>.</summary>
+    /// <summary>Gets or sets <c>coord</c>. When coordinateSystemUsage is <c>'box'</c>, <c>coord</c> is used as the input to the coordinate system and calculate the layout rectangle or anchor point.</summary>
     public CoordinateSystemDataCoord? Coord { get => _p16; set => SetProperty(ref _p16, value, "coord"); }
     private string? _p17;
-    /// <summary>Gets or sets <c>coordinateSystem</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystem</c>. Specifies another coordinate system component on which this <c>visualMap-piecewise</c> is laid out.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public string? CoordinateSystem { get => _p17; set => SetProperty(ref _p17, value, "coordinateSystem"); }
     private CoordinateSystemUsageOption? _p18;
-    /// <summary>Gets or sets <c>coordinateSystemUsage</c>.</summary>
+    /// <summary>Gets or sets <c>coordinateSystemUsage</c>. Specify how to lay out this <c>visualMap-piecewise</c> based on the specified coordinateSystem.</summary>
     /// <remarks>ECharts default: <c>'box'</c>.</remarks>
     public CoordinateSystemUsageOption? CoordinateSystemUsage { get => _p18; set => SetProperty(ref _p18, value, "coordinateSystemUsage"); }
     private NumberOrString? _p19;
-    /// <summary>Gets or sets <c>dimension</c>.</summary>
+    /// <summary>Gets or sets <c>dimension</c>. Specify which dimension should be used to fetch dataValue from series.data, and then map them to visual channel.</summary>
     public NumberOrString? Dimension { get => _p19; set => SetProperty(ref _p19, value, "dimension"); }
     private VisualMapFormatter? _p20;
-    /// <summary>Gets or sets <c>formatter</c>.</summary>
+    /// <summary>Gets or sets <c>formatter</c>. The formatter tool for label.</summary>
     public VisualMapFormatter? Formatter { get => _p20; set => SetProperty(ref _p20, value, "formatter"); }
     private NumberOrString? _p21;
     /// <summary>Gets or sets <c>height</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Height { get => _p21; set => SetProperty(ref _p21, value, "height"); }
     private bool? _p22;
-    /// <summary>Gets or sets <c>hoverLink</c>.</summary>
+    /// <summary>Gets or sets <c>hoverLink</c>. <c>hoverLink</c> enable highlight certain graphical elements of chart when mouse hovers on some place of <c>visualMap</c> component that is corresponding to those graphical elements by visual mapping.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? HoverLink { get => _p22; set => SetProperty(ref _p22, value, "hoverLink"); }
     private NumberOrString? _p23;
-    /// <summary>Gets or sets <c>id</c>.</summary>
+    /// <summary>Gets or sets <c>id</c>. Component ID, not specified by default.</summary>
     public NumberOrString? Id { get => _p23; set => SetProperty(ref _p23, value, "id"); }
     private VisualMapChannelsOption? _p24;
-    /// <summary>Gets or sets <c>inRange</c>.</summary>
+    /// <summary>Gets or sets <c>inRange</c>. Define visual channels that will mapped from dataValues that are in selected range.</summary>
     public VisualMapChannelsOption? InRange { get => _p24; set => SetProperty(ref _p24, value, "inRange"); }
     private ZRColor? _p25;
     /// <summary>Gets or sets <c>inactiveColor</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public ZRColor? InactiveColor { get => _p25; set => SetProperty(ref _p25, value, "inactiveColor"); }
     private bool? _p26;
-    /// <summary>Gets or sets <c>inverse</c>.</summary>
+    /// <summary>Gets or sets <c>inverse</c>. Whether to inverse the layout of visualMap component.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Inverse { get => _p26; set => SetProperty(ref _p26, value, "inverse"); }
     private double? _p27;
-    /// <summary>Gets or sets <c>itemGap</c>.</summary>
+    /// <summary>Gets or sets <c>itemGap</c>. Its the distance between each two graphical elements for pieces.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? ItemGap { get => _p27; set => SetProperty(ref _p27, value, "itemGap"); }
     private double? _p28;
-    /// <summary>Gets or sets <c>itemHeight</c>.</summary>
+    /// <summary>Gets or sets <c>itemHeight</c>. The height of each graphical element that represents a piece.</summary>
     /// <remarks>ECharts default: <c>14</c>.</remarks>
     public double? ItemHeight { get => _p28; set => SetProperty(ref _p28, value, "itemHeight"); }
     private string? _p29;
-    /// <summary>Gets or sets <c>itemSymbol</c>.</summary>
+    /// <summary>Gets or sets <c>itemSymbol</c>. Default symbol (the shape of graphical element).</summary>
     /// <remarks>ECharts default: <c>'roundRect'</c>.</remarks>
     public string? ItemSymbol { get => _p29; set => SetProperty(ref _p29, value, "itemSymbol"); }
     private double? _p30;
-    /// <summary>Gets or sets <c>itemWidth</c>.</summary>
+    /// <summary>Gets or sets <c>itemWidth</c>. The width of each graphical element that represents a piece.</summary>
     /// <remarks>ECharts default: <c>20</c>.</remarks>
     public double? ItemWidth { get => _p30; set => SetProperty(ref _p30, value, "itemWidth"); }
     private NumberOrString? _p31;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between visualMap component and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public NumberOrString? Left { get => _p31; set => SetProperty(ref _p31, value, "left"); }
     private NumberOrString? _p32;
-    /// <summary>Gets or sets <c>matrixId</c>.</summary>
+    /// <summary>Gets or sets <c>matrixId</c>. The id of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>undefined</c>.</remarks>
     public NumberOrString? MatrixId { get => _p32; set => SetProperty(ref _p32, value, "matrixId"); }
     private double? _p33;
-    /// <summary>Gets or sets <c>matrixIndex</c>.</summary>
+    /// <summary>Gets or sets <c>matrixIndex</c>. The index of the matrix coordinate system to base on.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? MatrixIndex { get => _p33; set => SetProperty(ref _p33, value, "matrixIndex"); }
     private double? _p34;
-    /// <summary>Gets or sets <c>max</c>.</summary>
+    /// <summary>Gets or sets <c>max</c>. Specify the max dataValue for the visualMap component.</summary>
     public double? Max { get => _p34; set => SetProperty(ref _p34, value, "max"); }
     private bool? _p35;
-    /// <summary>Gets or sets <c>maxOpen</c>.</summary>
+    /// <summary>Gets or sets <c>maxOpen</c>. This option works when <c>type</c> is <c>piecewise</c> and <c>min</c>/<c>max</c>/<c>splitNumber</c> are set.</summary>
     public bool? MaxOpen { get => _p35; set => SetProperty(ref _p35, value, "maxOpen"); }
     private double? _p36;
-    /// <summary>Gets or sets <c>min</c>.</summary>
+    /// <summary>Gets or sets <c>min</c>. Specify the min dataValue for the visualMap component.</summary>
     public double? Min { get => _p36; set => SetProperty(ref _p36, value, "min"); }
     private bool? _p37;
-    /// <summary>Gets or sets <c>minOpen</c>.</summary>
+    /// <summary>Gets or sets <c>minOpen</c>. This option works when <c>type</c> is <c>piecewise</c> and <c>min</c>/<c>max</c>/<c>splitNumber</c> are set.</summary>
     public bool? MinOpen { get => _p37; set => SetProperty(ref _p37, value, "minOpen"); }
     private NumberOrString? _p38;
     /// <summary>Gets or sets <c>name</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Name { get => _p38; set => SetProperty(ref _p38, value, "name"); }
     private LayoutOrient? _p39;
-    /// <summary>Gets or sets <c>orient</c>.</summary>
+    /// <summary>Gets or sets <c>orient</c>. How to layout the visualMap component, <c>'horizontal'</c> or <c>'vertical'</c>.</summary>
     /// <remarks>ECharts default: <c>'vertical'</c>.</remarks>
     public LayoutOrient? Orient { get => _p39; set => SetProperty(ref _p39, value, "orient"); }
     private VisualMapChannelsOption? _p40;
-    /// <summary>Gets or sets <c>outOfRange</c>.</summary>
+    /// <summary>Gets or sets <c>outOfRange</c>. Define visual channels that will mapped from dataValues that are out of selected range.</summary>
     public VisualMapChannelsOption? OutOfRange { get => _p40; set => SetProperty(ref _p40, value, "outOfRange"); }
     private OneOrMany<double?>? _p41;
-    /// <summary>Gets or sets <c>padding</c>.</summary>
+    /// <summary>Gets or sets <c>padding</c>. The spacing around the visualMap-piecewise content, specified in pixels (<c>px</c>).</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public OneOrMany<double?>? Padding { get => _p41; set => SetProperty(ref _p41, value, "padding"); }
     private VisualPiece?[]? _p42;
-    /// <summary>Gets or sets <c>pieces</c>.</summary>
+    /// <summary>Gets or sets <c>pieces</c>. Used to customize how to slice continuous data, and some specific view style for some pieces.</summary>
     public VisualPiece?[]? Pieces { get => _p42; set => SetProperty(ref _p42, value, "pieces"); }
     private double? _p43;
-    /// <summary>Gets or sets <c>precision</c>.</summary>
+    /// <summary>Gets or sets <c>precision</c>. The decimal precision of label, defaults to be 0 (no decimals).</summary>
     public double? Precision { get => _p43; set => SetProperty(ref _p43, value, "precision"); }
     private bool? _p44;
     /// <summary>Gets or sets <c>realtime</c>.</summary>
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public bool? Realtime { get => _p44; set => SetProperty(ref _p44, value, "realtime"); }
     private NumberOrString? _p45;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between visualMap component and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>auto</c>.</remarks>
     public NumberOrString? Right { get => _p45; set => SetProperty(ref _p45, value, "right"); }
     private OptionDictionary<bool?>? _p46;
@@ -194,27 +194,27 @@ public sealed partial class PiecewiseVisualMapOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public OptionDictionary<bool?>? Selected { get => _p46; set => SetProperty(ref _p46, value, "selected"); }
     private SelectedMode? _p47;
-    /// <summary>Gets or sets <c>selectedMode</c>.</summary>
+    /// <summary>Gets or sets <c>selectedMode</c>. Selected Mode could be.</summary>
     /// <remarks>ECharts default: <c>'multiple'</c>.</remarks>
     public SelectedMode? SelectedMode { get => _p47; set => SetProperty(ref _p47, value, "selectedMode"); }
     private NumberOrStringOneOrMany? _p48;
-    /// <summary>Gets or sets <c>seriesId</c>.</summary>
+    /// <summary>Gets or sets <c>seriesId</c>. Specify visual mapping should be performed on which series, from which series.data is fetched.</summary>
     public NumberOrStringOneOrMany? SeriesId { get => _p48; set => SetProperty(ref _p48, value, "seriesId"); }
     private ModelFinderIndexQuery? _p49;
-    /// <summary>Gets or sets <c>seriesIndex</c>.</summary>
+    /// <summary>Gets or sets <c>seriesIndex</c>. Specify visual mapping should be performed on which series, from which series.data is fetched.</summary>
     public ModelFinderIndexQuery? SeriesIndex { get => _p49; set => SetProperty(ref _p49, value, "seriesIndex"); }
     private ContinuousVisualMapOptionSeriesTargetsItem?[]? _p50;
-    /// <summary>Gets or sets <c>seriesTargets</c>.</summary>
+    /// <summary>Gets or sets <c>seriesTargets</c>. Specify multiple series with their corresponding dimension mappings.</summary>
     public ContinuousVisualMapOptionSeriesTargetsItem?[]? SeriesTargets { get => _p50; set => SetProperty(ref _p50, value, "seriesTargets"); }
     private bool? _p51;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show visualMap-piecewise component.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p51; set => SetProperty(ref _p51, value, "show"); }
     private bool? _p52;
-    /// <summary>Gets or sets <c>showLabel</c>.</summary>
+    /// <summary>Gets or sets <c>showLabel</c>. Whether to show label of each item.</summary>
     public bool? ShowLabel { get => _p52; set => SetProperty(ref _p52, value, "showLabel"); }
     private double? _p53;
-    /// <summary>Gets or sets <c>splitNumber</c>.</summary>
+    /// <summary>Gets or sets <c>splitNumber</c>. Continuous data can be divide into pieces averagely according to splitNumber, that is, if splitNumber is 5, data will be sliced into 5 pieces.</summary>
     /// <remarks>ECharts default: <c>5</c>.</remarks>
     public double? SplitNumber { get => _p53; set => SetProperty(ref _p53, value, "splitNumber"); }
     private TargetOption? _p54;
@@ -222,17 +222,17 @@ public sealed partial class PiecewiseVisualMapOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public TargetOption? Target { get => _p54; set => SetProperty(ref _p54, value, "target"); }
     private string?[]? _p55;
-    /// <summary>Gets or sets <c>text</c>.</summary>
+    /// <summary>Gets or sets <c>text</c>. The label text on both ends, such as <c>['High', 'Low']</c>.</summary>
     public string?[]? Text { get => _p55; set => SetProperty(ref _p55, value, "text"); }
     private double? _p56;
-    /// <summary>Gets or sets <c>textGap</c>.</summary>
+    /// <summary>Gets or sets <c>textGap</c>. The distance between the ends of the graphical elements for pieces and the labels, with unit px.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? TextGap { get => _p56; set => SetProperty(ref _p56, value, "textGap"); }
     private LabelOption? _p57;
     /// <summary>Gets or sets <c>textStyle</c>.</summary>
     public LabelOption? TextStyle { get => _p57; set => SetProperty(ref _p57, value, "textStyle"); }
     private NumberOrString? _p58;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between visualMap component and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>auto</c>.</remarks>
     public NumberOrString? Top { get => _p58; set => SetProperty(ref _p58, value, "top"); }
     private string? _p59;
@@ -244,11 +244,11 @@ public sealed partial class PiecewiseVisualMapOption : OptionObject
     /// <remarks>Not described by echarts-doc; the contract follows the pinned TypeScript declarations of the upstream release.</remarks>
     public NumberOrString? Width { get => _p60; set => SetProperty(ref _p60, value, "width"); }
     private double? _p61;
-    /// <summary>Gets or sets <c>z</c>.</summary>
+    /// <summary>Gets or sets <c>z</c>. <c>z</c> value of all graphical elements in , which controls order of drawing graphical components.</summary>
     /// <remarks>ECharts default: <c>4</c>.</remarks>
     public double? Z { get => _p61; set => SetProperty(ref _p61, value, "z"); }
     private double? _p62;
-    /// <summary>Gets or sets <c>zlevel</c>.</summary>
+    /// <summary>Gets or sets <c>zlevel</c>. <c>zlevel</c> value of all graphical elements in.</summary>
     /// <remarks>ECharts default: <c>0</c>.</remarks>
     public double? Zlevel { get => _p62; set => SetProperty(ref _p62, value, "zlevel"); }
 }

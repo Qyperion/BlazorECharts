@@ -14,9 +14,9 @@ namespace BlazorECharts.Options;
 public sealed partial class MediaOption : OptionObject
 {
     private ChartOptions? _p0;
-    /// <summary>Gets or sets <c>option</c>.</summary>
+    /// <summary>Gets or sets <c>option</c>. Each item of this array is an echarts option (<c>ECUnitOption</c>).</summary>
     public ChartOptions? Option { get => _p0; set => SetProperty(ref _p0, value, "option"); }
     private MediaQuery? _p1;
-    /// <summary>Gets or sets <c>query</c>.</summary>
+    /// <summary>Gets or sets <c>query</c>. If more than one properties used, it means "and".</summary>
     public MediaQuery? Query { get => _p1; set => SetProperty(ref _p1, value, "query"); }
 }

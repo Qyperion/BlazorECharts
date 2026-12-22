@@ -17,18 +17,18 @@ public sealed partial class LineSeriesOptionEmphasis : OptionObject
     /// <summary>Gets or sets <c>areaStyle</c>.</summary>
     public AreaStyleOption? AreaStyle { get => _p0; set => SetProperty(ref _p0, value, "areaStyle"); }
     private BlurScope? _p1;
-    /// <summary>Gets or sets <c>blurScope</c>.</summary>
+    /// <summary>Gets or sets <c>blurScope</c>. The range of fade out when <c>focus</c> is enabled.</summary>
     /// <remarks>ECharts default: <c>'coordinateSystem'</c>.</remarks>
     public BlurScope? BlurScope { get => _p1; set => SetProperty(ref _p1, value, "blurScope"); }
     private bool? _p2;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. Whether to disable the emphasis state.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p2; set => SetProperty(ref _p2, value, "disabled"); }
     private LineEndLabelOption? _p3;
     /// <summary>Gets or sets <c>endLabel</c>.</summary>
     public LineEndLabelOption? EndLabel { get => _p3; set => SetProperty(ref _p3, value, "endLabel"); }
     private EmphasisFocus? _p4;
-    /// <summary>Gets or sets <c>focus</c>.</summary>
+    /// <summary>Gets or sets <c>focus</c>. When the data is highlighted, whether to fade out of other data to focus the highlighted.</summary>
     /// <remarks>ECharts default: <c>'none'</c>.</remarks>
     public EmphasisFocus? Focus { get => _p4; set => SetProperty(ref _p4, value, "focus"); }
     private ItemStyleOption? _p5;
@@ -41,10 +41,10 @@ public sealed partial class LineSeriesOptionEmphasis : OptionObject
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineSeriesOptionEmphasisLineStyle? LineStyle { get => _p7; set => SetProperty(ref _p7, value, "lineStyle"); }
     private BooleanOrNumber? _p8;
-    /// <summary>Gets or sets <c>scale</c>.</summary>
+    /// <summary>Gets or sets <c>scale</c>. Whether to scale to highlight the data in emphasis state.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public BooleanOrNumber? Scale { get => _p8; set => SetProperty(ref _p8, value, "scale"); }
     private LabelLineOption? _p9;
-    /// <summary>Gets or sets <c>labelLine</c>.</summary>
+    /// <summary>Gets or sets <c>labelLine</c>. Configuration of label guide line.</summary>
     public LabelLineOption? LabelLine { get => _p9; set => SetProperty(ref _p9, value, "labelLine"); }
 }

@@ -14,12 +14,12 @@ namespace BlazorECharts.Options;
 public sealed partial class TreeSeriesStateOption : OptionObject
 {
     private StaticItemStyleOption? _p0;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. The style of this node.</summary>
     public StaticItemStyleOption? ItemStyle { get => _p0; set => SetProperty(ref _p0, value, "itemStyle"); }
     private SeriesLabelOption? _p1;
     /// <summary>Gets or sets <c>label</c>.</summary>
     public SeriesLabelOption? Label { get => _p1; set => SetProperty(ref _p1, value, "label"); }
     private CurveLineStyleOption? _p2;
-    /// <summary>Gets or sets <c>lineStyle</c>.</summary>
+    /// <summary>Gets or sets <c>lineStyle</c>. Defines the style of the tree edge.</summary>
     public CurveLineStyleOption? LineStyle { get => _p2; set => SetProperty(ref _p2, value, "lineStyle"); }
 }

@@ -14,29 +14,29 @@ namespace BlazorECharts.Options;
 public sealed partial class DataOption : OptionObject
 {
     private string? _p0;
-    /// <summary>Gets or sets <c>allData</c>.</summary>
+    /// <summary>Gets or sets <c>allData</c>. Description to be used when all data is displayed.</summary>
     /// <remarks>ECharts default: <c>'whose data is --'</c>.</remarks>
     public string? AllData { get => _p0; set => SetProperty(ref _p0, value, "allData"); }
     private double?[]? _p1;
-    /// <summary>Gets or sets <c>excludeDimensionId</c>.</summary>
+    /// <summary>Gets or sets <c>excludeDimensionId</c>. The specified column indexes are excluded in the data in aria.label.</summary>
     public double?[]? ExcludeDimensionId { get => _p1; set => SetProperty(ref _p1, value, "excludeDimensionId"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>maxCount</c>.</summary>
+    /// <summary>Gets or sets <c>maxCount</c>. The maximum number of data occurrences per series in the description.</summary>
     /// <remarks>ECharts default: <c>10</c>.</remarks>
     public double? MaxCount { get => _p2; set => SetProperty(ref _p2, value, "maxCount"); }
     private string? _p3;
-    /// <summary>Gets or sets <c>partialData</c>.</summary>
+    /// <summary>Gets or sets <c>partialData</c>. Descriptions used when only partial data is displayed.</summary>
     /// <remarks>ECharts default: <c>'where the first {displayCnt} term is --'</c>.</remarks>
     public string? PartialData { get => _p3; set => SetProperty(ref _p3, value, "partialData"); }
     private DataOptionSeparator? _p4;
-    /// <summary>Gets or sets <c>separator</c>.</summary>
+    /// <summary>Gets or sets <c>separator</c>. The separator between data and data description.</summary>
     public DataOptionSeparator? Separator { get => _p4; set => SetProperty(ref _p4, value, "separator"); }
     private string? _p5;
-    /// <summary>Gets or sets <c>withName</c>.</summary>
+    /// <summary>Gets or sets <c>withName</c>. This description is used if the data has the <c>name</c> attribute.</summary>
     /// <remarks>ECharts default: <c>'The data for {name} is {value}'</c>.</remarks>
     public string? WithName { get => _p5; set => SetProperty(ref _p5, value, "withName"); }
     private string? _p6;
-    /// <summary>Gets or sets <c>withoutName</c>.</summary>
+    /// <summary>Gets or sets <c>withoutName</c>. This description is used if the data does not have the <c>name</c> attribute.</summary>
     /// <remarks>ECharts default: <c>'{value}'</c>.</remarks>
     public string? WithoutName { get => _p6; set => SetProperty(ref _p6, value, "withoutName"); }
 }

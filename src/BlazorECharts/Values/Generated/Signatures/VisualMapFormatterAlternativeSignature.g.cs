@@ -2,7 +2,14 @@
 #nullable enable
 namespace BlazorECharts.Values.Signatures;
 
-/// <summary>Marks a browser callback with the parameters <c>min</c>, <c>max</c>.</summary>
+/// <summary>Formats a label of the visual map. Marks a browser callback with the parameters <c>min</c>, <c>max</c>.</summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><description><c>min</c>: the value, or the lower bound of a range.</description></item>
+/// <item><description><c>max</c>: the upper bound of a range; not set for a single value.</description></item>
+/// </list>
+/// <para>Returns: the text.</para>
+/// </remarks>
 public readonly struct VisualMapFormatterAlternativeSignature : IJsFunctionSignature
 {
     /// <summary>Gets the stable upstream schema type identifier.</summary>

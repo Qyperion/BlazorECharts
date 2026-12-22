@@ -26,7 +26,7 @@ public sealed partial class GraphSeriesOptionSelect : OptionObject
     /// <summary>Gets or sets <c>lineStyle</c>.</summary>
     public LineStyleOption? LineStyle { get => _p3; set => SetProperty(ref _p3, value, "lineStyle"); }
     private bool? _p4;
-    /// <summary>Gets or sets <c>disabled</c>.</summary>
+    /// <summary>Gets or sets <c>disabled</c>. If data can be selected.</summary>
     /// <remarks>ECharts default: <c>false</c>.</remarks>
     public bool? Disabled { get => _p4; set => SetProperty(ref _p4, value, "disabled"); }
 }

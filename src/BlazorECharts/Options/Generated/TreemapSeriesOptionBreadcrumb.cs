@@ -14,37 +14,37 @@ namespace BlazorECharts.Options;
 public sealed partial class TreemapSeriesOptionBreadcrumb : OptionObject
 {
     private NumberOrString? _p0;
-    /// <summary>Gets or sets <c>bottom</c>.</summary>
+    /// <summary>Gets or sets <c>bottom</c>. Distance between breadcrumb and the bottom side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Bottom { get => _p0; set => SetProperty(ref _p0, value, "bottom"); }
     private TreemapSeriesOptionBreadcrumbEmphasis? _p1;
     /// <summary>Gets or sets <c>emphasis</c>.</summary>
     public TreemapSeriesOptionBreadcrumbEmphasis? Emphasis { get => _p1; set => SetProperty(ref _p1, value, "emphasis"); }
     private double? _p2;
-    /// <summary>Gets or sets <c>emptyItemWidth</c>.</summary>
+    /// <summary>Gets or sets <c>emptyItemWidth</c>. When is no content in breadcrumb, this minimal width need to be set up.</summary>
     /// <remarks>ECharts default: <c>25</c>.</remarks>
     public double? EmptyItemWidth { get => _p2; set => SetProperty(ref _p2, value, "emptyItemWidth"); }
     private double? _p3;
-    /// <summary>Gets or sets <c>height</c>.</summary>
+    /// <summary>Gets or sets <c>height</c>. The height of breadcrumb.</summary>
     /// <remarks>ECharts default: <c>22</c>.</remarks>
     public double? Height { get => _p3; set => SetProperty(ref _p3, value, "height"); }
     private BreadcrumbItemStyleOption? _p4;
-    /// <summary>Gets or sets <c>itemStyle</c>.</summary>
+    /// <summary>Gets or sets <c>itemStyle</c>. Graphic style of , <c>emphasis</c> is the style when it is highlighted, like being hovered by mouse, or highlighted via legend connect.</summary>
     public BreadcrumbItemStyleOption? ItemStyle { get => _p4; set => SetProperty(ref _p4, value, "itemStyle"); }
     private NumberOrString? _p5;
-    /// <summary>Gets or sets <c>left</c>.</summary>
+    /// <summary>Gets or sets <c>left</c>. Distance between breadcrumb and the left side of the container.</summary>
     /// <remarks>ECharts default: <c>'center'</c>.</remarks>
     public NumberOrString? Left { get => _p5; set => SetProperty(ref _p5, value, "left"); }
     private NumberOrString? _p6;
-    /// <summary>Gets or sets <c>right</c>.</summary>
+    /// <summary>Gets or sets <c>right</c>. Distance between breadcrumb and the right side of the container.</summary>
     /// <remarks>ECharts default: <c>'auto'</c>.</remarks>
     public NumberOrString? Right { get => _p6; set => SetProperty(ref _p6, value, "right"); }
     private bool? _p7;
-    /// <summary>Gets or sets <c>show</c>.</summary>
+    /// <summary>Gets or sets <c>show</c>. Whether to show the breadcrumb.</summary>
     /// <remarks>ECharts default: <c>true</c>.</remarks>
     public bool? Show { get => _p7; set => SetProperty(ref _p7, value, "show"); }
     private NumberOrString? _p8;
-    /// <summary>Gets or sets <c>top</c>.</summary>
+    /// <summary>Gets or sets <c>top</c>. Distance between breadcrumb and the top side of the container.</summary>
     /// <remarks>ECharts default: <c>'bottom'</c>.</remarks>
     public NumberOrString? Top { get => _p8; set => SetProperty(ref _p8, value, "top"); }
     private NumberOrString? _p9;
