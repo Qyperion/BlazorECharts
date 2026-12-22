@@ -23,10 +23,10 @@ public static class EffectScatterExample
                 SymbolSize = 18,
                 ShowEffectOn = "render",
                 RippleEffect = new() { BrushType = "stroke", Scale = 3 },
-                Data = [new OptionDataValue?[] { 20, 92 }, new OptionDataValue?[] { 21, 88 }],
+                Data = [[20, 92], [21, 88]],
             },
         ],
     };
 
-    private static ScatterSeriesOptionDataItem Point(double hour, double messages) => new OptionDataValue?[] { hour, messages };
+    private static ScatterSeriesOptionDataItem Point(double hour, double messages) => [hour, messages];
 }

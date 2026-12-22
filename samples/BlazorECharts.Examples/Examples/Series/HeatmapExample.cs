@@ -9,7 +9,7 @@ public static class HeatmapExample
     {
         var random = SyntheticData.Random(11);
         HeatmapSeriesOptionDataItem?[] cells = [.. Enumerable.Range(0, 7 * 24).Select(index =>
-            (HeatmapSeriesOptionDataItem?)new OptionDataValue?[] { index % 24, index / 24, Math.Round(random.Between(0, 10)) })];
+            (HeatmapSeriesOptionDataItem?)[index % 24, index / 24, Math.Round(random.Between(0, 10))])];
         return new()
         {
             Title = new TitleOption { Text = "Activity by weekday and hour", Left = "center" },

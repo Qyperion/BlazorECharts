@@ -21,12 +21,12 @@ public static class DatasetExample
             {
                 Id = "months",
                 SourceHeader = true,
-                Source = new OptionDataValue?[][]
-                {
+                Source =
+                [
                     ["month", "sent", "received"],
                     ["Jan", 320, 410], ["Feb", 280, 350], ["Mar", 450, 470], ["Apr", 390, 420], ["May", 510, 530], ["Jun", 470, 440],
                     ["Jul", 260, 300], ["Aug", 240, 280], ["Sep", 430, 460], ["Oct", 560, 590], ["Nov", 480, 500], ["Dec", 350, 380],
-                },
+                ],
             },
             // A derived dataset: the transform keeps the busy months and sorts them, without copying the source rows.
             new DatasetOption

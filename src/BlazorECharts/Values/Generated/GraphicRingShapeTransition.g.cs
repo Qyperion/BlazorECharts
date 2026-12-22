@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>GraphicRingShapeTransitionAlternativeItem</c> or one of <c>"r0"</c>, <c>"cy"</c>, <c>"all"</c>, <c>"cx"</c> or <c>"r"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(GraphicRingShapeTransition), nameof(Create))]
 public readonly struct GraphicRingShapeTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<GraphicRingShapeTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct GraphicRingShapeTransition : IOptionValue, IJsonOnSeriali
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static GraphicRingShapeTransition Create(ReadOnlySpan<GraphicRingShapeTransitionAlternativeItem?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<GraphicRingShapeTransitionAlternativeItem?> GetEnumerator() => ((IEnumerable<GraphicRingShapeTransitionAlternativeItem?>)(TryGet(out GraphicRingShapeTransitionAlternativeItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(GraphicRingShapeTransition));
     internal static GraphicRingShapeTransition Read(JsonElement json)

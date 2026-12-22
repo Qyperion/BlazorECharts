@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of number or <c>"none"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(TreemapVisualRange), nameof(Create))]
 public readonly struct TreemapVisualRange : IOptionValue, IJsonOnSerializing, IReadableOptionValue<TreemapVisualRange>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct TreemapVisualRange : IOptionValue, IJsonOnSerializing, IR
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static TreemapVisualRange Create(ReadOnlySpan<double?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<double?> GetEnumerator() => ((IEnumerable<double?>)(TryGet(out double?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(TreemapVisualRange));
     internal static TreemapVisualRange Read(JsonElement json)

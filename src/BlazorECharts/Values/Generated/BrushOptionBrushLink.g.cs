@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of number or one of <c>"none"</c> or <c>"all"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(BrushOptionBrushLink), nameof(Create))]
 public readonly struct BrushOptionBrushLink : IOptionValue, IJsonOnSerializing, IReadableOptionValue<BrushOptionBrushLink>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct BrushOptionBrushLink : IOptionValue, IJsonOnSerializing, 
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static BrushOptionBrushLink Create(ReadOnlySpan<double?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<double?> GetEnumerator() => ((IEnumerable<double?>)(TryGet(out double?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(BrushOptionBrushLink));
     internal static BrushOptionBrushLink Read(JsonElement json)

@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>GraphicImageOptionStyleTransitionAlternativeItem</c> or one of <c>"opacity"</c>, <c>"image"</c>, <c>"height"</c>, <c>"sWidth"</c>, <c>"blend"</c>, <c>"x"</c>, <c>"y"</c>, <c>"all"</c>, <c>"shadowColor"</c>, <c>"sy"</c>, <c>"shadowBlur"</c>, <c>"sx"</c>, <c>"shadowOffsetX"</c>, <c>"shadowOffsetY"</c>, <c>"width"</c> or <c>"sHeight"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(GraphicImageOptionStyleTransition), nameof(Create))]
 public readonly struct GraphicImageOptionStyleTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<GraphicImageOptionStyleTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct GraphicImageOptionStyleTransition : IOptionValue, IJsonOn
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static GraphicImageOptionStyleTransition Create(ReadOnlySpan<GraphicImageOptionStyleTransitionAlternativeItem?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<GraphicImageOptionStyleTransitionAlternativeItem?> GetEnumerator() => ((IEnumerable<GraphicImageOptionStyleTransitionAlternativeItem?>)(TryGet(out GraphicImageOptionStyleTransitionAlternativeItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(GraphicImageOptionStyleTransition));
     internal static GraphicImageOptionStyleTransition Read(JsonElement json)

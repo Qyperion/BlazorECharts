@@ -19,7 +19,7 @@ public static class ScatterExample
                 Name = "Messages",
                 SymbolSize = 10,
                 Data = [.. Enumerable.Range(0, 60)
-                    .Select(_ => (ScatterSeriesOptionDataItem?)new OptionDataValue?[] { random.Between(0, 24), random.Between(5, 120) })],
+                    .Select(_ => (ScatterSeriesOptionDataItem?)[random.Between(0, 24), random.Between(5, 120)])],
             },
         };
     }

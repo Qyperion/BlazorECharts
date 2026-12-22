@@ -600,6 +600,8 @@ AxisPointerLinkAngleAxisIndex : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out double?[]?)
   bool TryGet(out string?)
+  [CollectionBuilder] static AxisPointerLinkAngleAxisIndex Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 AxisPointerLinkMapperSignature : IJsFunctionSignature
   static string Id [type:32d3369548b03de31059470b]
 AxisPointerOption : OptionObject
@@ -785,6 +787,8 @@ BarLabelOptionPosition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static BarLabelOptionPosition Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 BarSeriesOption : SeriesOption(bar)
   bool? Animation [animation]
   AnimationDelay? AnimationDelay [animationDelay]
@@ -897,6 +901,8 @@ BarSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
   bool TryGet(out BarDataItemOption?)
+  [CollectionBuilder] static BarSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 BarSeriesOptionEmphasis : OptionObject
   BlurScope? BlurScope [blurScope]
   bool? Disabled [disabled]
@@ -938,6 +944,8 @@ BorderDash : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out double?[]?)
   bool TryGet(out bool)
+  [CollectionBuilder] static BorderDash Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 BorderRadius : IOptionValue, IJsonOnSerializing
   static BorderRadius From(double)
   static implicit operator BorderRadius(double)
@@ -946,6 +954,8 @@ BorderRadius : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out double)
   bool TryGet(out double?[]?)
+  [CollectionBuilder] static BorderRadius Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 Bounding : IOptionValue, IJsonOnSerializing
   static Bounding From(string)
   static implicit operator Bounding(string?)
@@ -1051,6 +1061,8 @@ BoxplotSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out BoxplotDataItemOption?)
   bool TryGet(out OptionDataValueNumeric?[]?)
+  [CollectionBuilder] static BoxplotSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?>)
+  IEnumerator<OptionDataValueNumeric?> GetEnumerator()
 BoxplotSeriesOptionEmphasis : OptionObject
   BlurScope? BlurScope [blurScope]
   bool? Disabled [disabled]
@@ -1146,6 +1158,8 @@ BrushOptionBrushLink : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out double?[]?)
   bool TryGet(out string?)
+  [CollectionBuilder] static BrushOptionBrushLink Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 BrushOptionBrushStyle : OptionObject
   ZRColor? BorderColor [borderColor]
   double? BorderWidth [borderWidth]
@@ -1478,6 +1492,8 @@ CandlestickSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out CandlestickDataItemOption?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static CandlestickSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 CandlestickStateOption : OptionObject
   CandlestickItemStyleOption? ItemStyle [itemStyle]
   SeriesLabelOption? Label [label]
@@ -2231,6 +2247,8 @@ ChordSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out ChordNodeItemOption?)
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static ChordSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 ChordSeriesOptionEmphasis : OptionObject
   SeriesLabelOption? EdgeLabel [edgeLabel]
   OptionEmphasisFocus? Focus [focus]
@@ -2405,6 +2423,8 @@ ComponentTooltipPosition : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out ComponentTooltipPositionAlternative?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static ComponentTooltipPosition Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 ComponentTooltipPositionAlternative : OptionObject
   NumberOrString? Bottom [bottom]
   NumberOrString? Left [left]
@@ -2541,6 +2561,8 @@ CoordinateSystemDataCoord : IOptionValue, IJsonOnSerializing
   bool TryGet(out OptionDataValueOneOrMany?[]?)
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static CoordinateSystemDataCoord Create(ReadOnlySpan<OptionDataValueOneOrMany?>)
+  IEnumerator<OptionDataValueOneOrMany?> GetEnumerator()
 CoordinateSystemUsageOption : IOptionValue, IJsonOnSerializing
   static CoordinateSystemUsageOption From(string)
   static implicit operator CoordinateSystemUsageOption(string?)
@@ -2657,6 +2679,8 @@ CustomSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
   bool TryGet(out CustomDataItemOption?)
+  [CollectionBuilder] static CustomSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 CustomSeriesRenderItem : IOptionValue, IJsonOnSerializing
   static CustomSeriesRenderItem From(string)
   static implicit operator CustomSeriesRenderItem(string?)
@@ -2745,6 +2769,8 @@ DatasetOptionSource : IOptionValue, IJsonOnSerializing
   bool TryGet(out OptionDataValue?[]?[]?)
   bool TryGet(out OptionDictionary<OptionArrayLike<OptionDataValue?>?>?)
   bool TryGet(out OptionDictionary<OptionDataValue?>?[]?)
+  [CollectionBuilder] static DatasetOptionSource Create(ReadOnlySpan<OptionDataValue?[]?>)
+  IEnumerator<OptionDataValue?[]?> GetEnumerator()
 DatasetOptionSourceAlternativeItem : IOptionValue, IJsonOnSerializing
   static DatasetOptionSourceAlternativeItem From(DatasetOptionSourceAlternativeItemAlternative)
   static implicit operator DatasetOptionSourceAlternativeItem(DatasetOptionSourceAlternativeItemAlternative?)
@@ -2762,6 +2788,8 @@ DatasetOptionSourceAlternativeItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out double)
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static DatasetOptionSourceAlternativeItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 DatasetOptionSourceAlternativeItemAlternative : OptionObject
   NumberOrString? ChildGroupId [childGroupId]
   NumberOrString? GroupId [groupId]
@@ -2796,6 +2824,8 @@ DecalDashArrayX : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out double)
   bool TryGet(out OneOrMany<double?>?[]?)
+  [CollectionBuilder] static DecalDashArrayX Create(ReadOnlySpan<OneOrMany<double?>?>)
+  IEnumerator<OneOrMany<double?>?> GetEnumerator()
 DecalObject : OptionObject
   string? BackgroundColor [backgroundColor]
   string? Color [color]
@@ -3046,6 +3076,8 @@ EffectScatterSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out EffectScatterDataItemOption?)
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static EffectScatterSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 EffectScatterSeriesOptionEffectType : IOptionValue, IJsonOnSerializing
   static EffectScatterSeriesOptionEffectType From(string)
   static implicit operator EffectScatterSeriesOptionEffectType(string?)
@@ -3098,6 +3130,8 @@ ElementTextConfigOrigin : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static ElementTextConfigOrigin Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 EmphasisFocus : IOptionValue, IJsonOnSerializing
   static EmphasisFocus From(string)
   static implicit operator EmphasisFocus(string?)
@@ -3280,6 +3314,8 @@ FunnelOptionLabelPosition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static FunnelOptionLabelPosition Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 FunnelSeriesItemStyleOption : OptionObject
   CanvasLineCap? BorderCap [borderCap]
   ZRColor? BorderColor [borderColor]
@@ -3404,6 +3440,8 @@ FunnelSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out OptionDataValueNumeric?[]?)
   bool TryGet(out FunnelDataItemOption?)
   bool TryGet(out string?)
+  [CollectionBuilder] static FunnelSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?>)
+  IEnumerator<OptionDataValueNumeric?> GetEnumerator()
 FunnelSeriesOptionEmphasis : OptionObject
   BlurScope? BlurScope [blurScope]
   bool? Disabled [disabled]
@@ -4082,6 +4120,8 @@ GraphicArcShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicArcShapeTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicArcShapeTransition Create(ReadOnlySpan<GraphicArcShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicArcShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicArcShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicArcShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicArcShapeTransitionAlternativeItem(string?)
@@ -4241,6 +4281,8 @@ GraphicBezierCurveShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicBezierCurveShapeTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicBezierCurveShapeTransition Create(ReadOnlySpan<GraphicBezierCurveShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicBezierCurveShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicBezierCurveShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicBezierCurveShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicBezierCurveShapeTransitionAlternativeItem(string?)
@@ -4382,6 +4424,8 @@ GraphicCircleShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicCircleShapeTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicCircleShapeTransition Create(ReadOnlySpan<GraphicCircleShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicCircleShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicCircleShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicCircleShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicCircleShapeTransitionAlternativeItem(string?)
@@ -4718,6 +4762,8 @@ GraphicEllipseShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out GraphicEllipseShapeTransitionAlternativeItem?[]?)
   bool TryGet(out string?)
+  [CollectionBuilder] static GraphicEllipseShapeTransition Create(ReadOnlySpan<GraphicEllipseShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicEllipseShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicEllipseShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicEllipseShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicEllipseShapeTransitionAlternativeItem(string?)
@@ -4814,6 +4860,8 @@ GraphicGroupOptionTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicGroupOptionTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicGroupOptionTransition Create(ReadOnlySpan<GraphicGroupOptionTransitionAlternativeItem?>)
+  IEnumerator<GraphicGroupOptionTransitionAlternativeItem?> GetEnumerator()
 GraphicGroupOptionTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicGroupOptionTransitionAlternativeItem From(string)
   static implicit operator GraphicGroupOptionTransitionAlternativeItem(string?)
@@ -4940,6 +4988,8 @@ GraphicImageOptionStyleTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicImageOptionStyleTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicImageOptionStyleTransition Create(ReadOnlySpan<GraphicImageOptionStyleTransitionAlternativeItem?>)
+  IEnumerator<GraphicImageOptionStyleTransitionAlternativeItem?> GetEnumerator()
 GraphicImageOptionStyleTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicImageOptionStyleTransitionAlternativeItem From(string)
   static implicit operator GraphicImageOptionStyleTransitionAlternativeItem(string?)
@@ -4953,6 +5003,8 @@ GraphicImageOptionTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicImageOptionTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicImageOptionTransition Create(ReadOnlySpan<GraphicImageOptionTransitionAlternativeItem?>)
+  IEnumerator<GraphicImageOptionTransitionAlternativeItem?> GetEnumerator()
 GraphicImageOptionTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicImageOptionTransitionAlternativeItem From(string)
   static implicit operator GraphicImageOptionTransitionAlternativeItem(string?)
@@ -5105,6 +5157,8 @@ GraphicLineShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicLineShapeTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicLineShapeTransition Create(ReadOnlySpan<GraphicLineShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicLineShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicLineShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicLineShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicLineShapeTransitionAlternativeItem(string?)
@@ -5295,6 +5349,8 @@ GraphicPolygonShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicPolygonShapeTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicPolygonShapeTransition Create(ReadOnlySpan<GraphicPolygonShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicPolygonShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicPolygonShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicPolygonShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicPolygonShapeTransitionAlternativeItem(string?)
@@ -5439,6 +5495,8 @@ GraphicPolylineShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicPolylineShapeTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicPolylineShapeTransition Create(ReadOnlySpan<GraphicPolylineShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicPolylineShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicPolylineShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicPolylineShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicPolylineShapeTransitionAlternativeItem(string?)
@@ -5586,6 +5644,8 @@ GraphicRectShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out GraphicRectShapeTransitionAlternativeItem?[]?)
   bool TryGet(out string?)
+  [CollectionBuilder] static GraphicRectShapeTransition Create(ReadOnlySpan<GraphicRectShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicRectShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicRectShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicRectShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicRectShapeTransitionAlternativeItem(string?)
@@ -5730,6 +5790,8 @@ GraphicRingShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out GraphicRingShapeTransitionAlternativeItem?[]?)
   bool TryGet(out string?)
+  [CollectionBuilder] static GraphicRingShapeTransition Create(ReadOnlySpan<GraphicRingShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicRingShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicRingShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicRingShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicRingShapeTransitionAlternativeItem(string?)
@@ -5886,6 +5948,8 @@ GraphicSectorShapeTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicSectorShapeTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicSectorShapeTransition Create(ReadOnlySpan<GraphicSectorShapeTransitionAlternativeItem?>)
+  IEnumerator<GraphicSectorShapeTransitionAlternativeItem?> GetEnumerator()
 GraphicSectorShapeTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicSectorShapeTransitionAlternativeItem From(string)
   static implicit operator GraphicSectorShapeTransitionAlternativeItem(string?)
@@ -6063,6 +6127,8 @@ GraphicTextStyleOptionTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicTextStyleOptionTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicTextStyleOptionTransition Create(ReadOnlySpan<GraphicTextStyleOptionTransitionAlternativeItem?>)
+  IEnumerator<GraphicTextStyleOptionTransitionAlternativeItem?> GetEnumerator()
 GraphicTextStyleOptionTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicTextStyleOptionTransitionAlternativeItem From(string)
   static implicit operator GraphicTextStyleOptionTransitionAlternativeItem(string?)
@@ -6076,6 +6142,8 @@ GraphicTextTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out GraphicTextTransitionAlternativeItem?[]?)
+  [CollectionBuilder] static GraphicTextTransition Create(ReadOnlySpan<GraphicTextTransitionAlternativeItem?>)
+  IEnumerator<GraphicTextTransitionAlternativeItem?> GetEnumerator()
 GraphicTextTransitionAlternativeItem : IOptionValue, IJsonOnSerializing
   static GraphicTextTransitionAlternativeItem From(string)
   static implicit operator GraphicTextTransitionAlternativeItem(string?)
@@ -6234,6 +6302,8 @@ GraphSeriesOptionAutoCurveness : IOptionValue, IJsonOnSerializing
   bool TryGet(out double?[]?)
   bool TryGet(out bool)
   bool TryGet(out double)
+  [CollectionBuilder] static GraphSeriesOptionAutoCurveness Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 GraphSeriesOptionBlur : OptionObject
   SeriesLabelOption? EdgeLabel [edgeLabel]
   StaticItemStyleOption? ItemStyle [itemStyle]
@@ -6258,6 +6328,8 @@ GraphSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out double)
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static GraphSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 GraphSeriesOptionEmphasis : OptionObject
   SeriesLabelOption? EdgeLabel [edgeLabel]
   OptionEmphasisFocus? Focus [focus]
@@ -6503,6 +6575,8 @@ HeatmapSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out OptionDataValue?[]?)
   bool TryGet(out HeatmapDataItemOption?)
+  [CollectionBuilder] static HeatmapSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 HeatmapSeriesOptionEmphasis : OptionObject
   BlurScope? BlurScope [blurScope]
   bool? Disabled [disabled]
@@ -6815,6 +6889,8 @@ LabelPosition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static LabelPosition Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 LayoutOrient : IOptionValue, IJsonOnSerializing
   static LayoutOrient From(string)
   static implicit operator LayoutOrient(string?)
@@ -6841,6 +6917,8 @@ LegendBorderType : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out double?[]?)
   bool TryGet(out double)
+  [CollectionBuilder] static LegendBorderType Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 LegendBorderWidth : IOptionValue, IJsonOnSerializing
   static LegendBorderWidth From(string)
   static implicit operator LegendBorderWidth(string?)
@@ -7043,6 +7121,8 @@ LineDash : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out double?[]?)
   bool TryGet(out bool)
+  [CollectionBuilder] static LineDash Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 LineDataItemOption : OptionObject
   LineDataItemOptionBlur? Blur [blur]
   LineDataItemOptionEmphasis? Emphasis [emphasis]
@@ -7295,6 +7375,8 @@ LineSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
   bool TryGet(out LineDataItemOption?)
+  [CollectionBuilder] static LineSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 LineSeriesOptionEmphasis : OptionObject
   AreaStyleOption? AreaStyle [areaStyle]
   BlurScope? BlurScope [blurScope]
@@ -7889,6 +7971,8 @@ MapSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out OptionDataValueNumeric?[]?)
   bool TryGet(out MapDataItemOption?)
   bool TryGet(out string?)
+  [CollectionBuilder] static MapSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?>)
+  IEnumerator<OptionDataValueNumeric?> GetEnumerator()
 MapSeriesOptionEmphasis : OptionObject
   BlurScope? BlurScope [blurScope]
   bool? Disabled [disabled]
@@ -8112,6 +8196,8 @@ MarkLineOptionSymbolOffset : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out NumberOrString?[]?[]?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static MarkLineOptionSymbolOffset Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 MarkLineStateOption : OptionObject
   StaticItemStyleOption? ItemStyle [itemStyle]
   SeriesLineLabelOption? Label [label]
@@ -8455,6 +8541,8 @@ ModelFinderIndexQuery : IOptionValue, IJsonOnSerializing
   bool TryGet(out bool)
   bool TryGet(out double)
   bool TryGet(out string?)
+  [CollectionBuilder] static ModelFinderIndexQuery Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 NameLocation : IOptionValue, IJsonOnSerializing
   static NameLocation From(string)
   static implicit operator NameLocation(string?)
@@ -8562,6 +8650,8 @@ OptionDataItemValue : IOptionValue, IJsonOnSerializing
   bool TryGet(out double)
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static OptionDataItemValue Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 OptionDataValue : IOptionValue, IJsonOnSerializing
   static OptionDataValue From(DateTimeOffset)
   static implicit operator OptionDataValue(DateTimeOffset)
@@ -9051,6 +9141,8 @@ ParallelSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out ParallelSeriesDataItemOption?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static ParallelSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 ParallelSeriesOptionEmphasis : OptionObject
   BlurScope? BlurScope [blurScope]
   bool? Disabled [disabled]
@@ -9149,6 +9241,8 @@ PathStyleTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out PathStyleTransitionKey?[]?)
+  [CollectionBuilder] static PathStyleTransition Create(ReadOnlySpan<PathStyleTransitionKey?>)
+  IEnumerator<PathStyleTransitionKey?> GetEnumerator()
 PathStyleTransitionKey : IOptionValue, IJsonOnSerializing
   static PathStyleTransitionKey From(string)
   static implicit operator PathStyleTransitionKey(string?)
@@ -9162,6 +9256,8 @@ PathTransition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out PathTransitionKey?[]?)
+  [CollectionBuilder] static PathTransition Create(ReadOnlySpan<PathTransitionKey?>)
+  IEnumerator<PathTransitionKey?> GetEnumerator()
 PathTransitionKey : IOptionValue, IJsonOnSerializing
   static PathTransitionKey From(string)
   static implicit operator PathTransitionKey(string?)
@@ -9381,6 +9477,8 @@ PictorialBarSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out double)
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static PictorialBarSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 PictorialBarStateOption : OptionObject
   StaticItemStyleOption? ItemStyle [itemStyle]
   PictorialBarLabelOption? Label [label]
@@ -9597,6 +9695,8 @@ PieLabelOptionPosition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static PieLabelOptionPosition Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 PieLabelOptionRotate : IOptionValue, IJsonOnSerializing
   static PieLabelOptionRotate From(string)
   static implicit operator PieLabelOptionRotate(string?)
@@ -9714,6 +9814,8 @@ PieSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out double)
   bool TryGet(out OptionDataValueNumeric?[]?)
   bool TryGet(out string?)
+  [CollectionBuilder] static PieSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?>)
+  IEnumerator<OptionDataValueNumeric?> GetEnumerator()
 PieSeriesOptionEmphasis : OptionObject
   BlurScope? BlurScope [blurScope]
   bool? Disabled [disabled]
@@ -10039,6 +10141,8 @@ RadarSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out RadarSeriesDataItemOption?)
   bool TryGet(out OptionDataValue?[]?)
+  [CollectionBuilder] static RadarSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 RadarSeriesOptionEmphasis : OptionObject
   AreaStyleOption? AreaStyle [areaStyle]
   BlurScope? BlurScope [blurScope]
@@ -10793,6 +10897,8 @@ ScatterSeriesOptionDataItem : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out OptionDataValue?[]?)
   bool TryGet(out ScatterDataItemOption?)
+  [CollectionBuilder] static ScatterSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?>)
+  IEnumerator<OptionDataValue?> GetEnumerator()
 ScatterSeriesOptionEmphasis : OptionObject
   BlurScope? BlurScope [blurScope]
   bool? Disabled [disabled]
@@ -10916,6 +11022,8 @@ Selector : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out SelectorAlternativeItem?[]?)
   bool TryGet(out bool)
+  [CollectionBuilder] static Selector Create(ReadOnlySpan<SelectorAlternativeItem?>)
+  IEnumerator<SelectorAlternativeItem?> GetEnumerator()
 SelectorAlternativeItem : IOptionValue, IJsonOnSerializing
   static SelectorAlternativeItem From(string)
   static implicit operator SelectorAlternativeItem(string?)
@@ -11130,6 +11238,8 @@ ShowTipPosition : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out ComponentTooltipPositionAlternative?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static ShowTipPosition Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 ShowTipPositionAlternativeSignature : IJsFunctionSignature
   static string Id [type:3efe7c7802400e629255b019]
 ShowTipTooltip : IOptionValue, IJsonOnSerializing
@@ -12067,6 +12177,8 @@ SymbolOffset : IOptionValue, IJsonOnSerializing
   bool TryGet(out double)
   bool TryGet(out string?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static SymbolOffset Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 SymbolOffsetAlternativeSignature : IJsFunctionSignature
   static string Id [type:093ccd31397935ecd502068b]
 SymbolPosition : IOptionValue, IJsonOnSerializing
@@ -12106,6 +12218,8 @@ SymbolSize : IOptionValue, IJsonOnSerializing
   bool TryGet(out double?[]?)
   bool TryGet(out double)
   bool TryGet(out JsFunction<SymbolSizeAlternativeSignature>?)
+  [CollectionBuilder] static SymbolSize Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 SymbolSizeAlternativeSignature : IJsFunctionSignature
   static string Id [type:832e1ecd1676aa2b2d15df4c]
 TargetOption : OptionObject
@@ -12176,6 +12290,8 @@ TextPosition : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static TextPosition Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 TextProps : OptionObject
   double? AnchorX [anchorX]
   double? AnchorY [anchorY]
@@ -12487,6 +12603,8 @@ TimeAxisLabelFormatterOptionAlternativeDay : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?[]?)
   bool TryGet(out string?)
   bool TryGet(out TimeAxisLabelFormatterOptionAlternativeDayAlternative?)
+  [CollectionBuilder] static TimeAxisLabelFormatterOptionAlternativeDay Create(ReadOnlySpan<string?>)
+  IEnumerator<string?> GetEnumerator()
 TimeAxisLabelFormatterOptionAlternativeDayAlternative : OptionObject
   OneOrMany<string>? Day [day]
   OneOrMany<string>? Hour [hour]
@@ -13544,6 +13662,8 @@ TooltipPosition : IOptionValue, IJsonOnSerializing
   bool TryGet(out TooltipPositionAlternative?)
   bool TryGet(out string?)
   bool TryGet(out NumberOrString?[]?)
+  [CollectionBuilder] static TooltipPosition Create(ReadOnlySpan<NumberOrString?>)
+  IEnumerator<NumberOrString?> GetEnumerator()
 TooltipPositionAlternative : OptionObject
   NumberOrString? Bottom [bottom]
   NumberOrString? Left [left]
@@ -13647,6 +13767,8 @@ TreemapColorList : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out string?)
   bool TryGet(out string?[]?)
+  [CollectionBuilder] static TreemapColorList Create(ReadOnlySpan<string?>)
+  IEnumerator<string?> GetEnumerator()
 TreemapSeriesDecal : IOptionValue, IJsonOnSerializing
   static TreemapSeriesDecal From(DecalObject?[])
   static implicit operator TreemapSeriesDecal(DecalObject?[]?)
@@ -13655,6 +13777,8 @@ TreemapSeriesDecal : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out DecalObject?[]?)
   bool TryGet(out string?)
+  [CollectionBuilder] static TreemapSeriesDecal Create(ReadOnlySpan<DecalObject?>)
+  IEnumerator<DecalObject?> GetEnumerator()
 TreemapSeriesEmphasisFocus : IOptionValue, IJsonOnSerializing
   static TreemapSeriesEmphasisFocus From(string)
   static implicit operator TreemapSeriesEmphasisFocus(string?)
@@ -13965,6 +14089,8 @@ TreemapVisualRange : IOptionValue, IJsonOnSerializing
   object? Value
   bool TryGet(out double?[]?)
   bool TryGet(out string?)
+  [CollectionBuilder] static TreemapVisualRange Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 TreeSeriesEmphasisOption : OptionObject
   BlurScope? BlurScope [blurScope]
   bool? Disabled [disabled]
@@ -14393,6 +14519,8 @@ VisualMapDecalChannel : IOptionValue, IJsonOnSerializing
   bool TryGet(out DecalObject?)
   bool TryGet(out DecalObject?[]?)
   bool TryGet(out OptionDictionary<DecalObject?>?)
+  [CollectionBuilder] static VisualMapDecalChannel Create(ReadOnlySpan<DecalObject?>)
+  IEnumerator<DecalObject?> GetEnumerator()
 VisualMapFormatter : IOptionValue, IJsonOnSerializing
   static VisualMapFormatter From(JsFunction<VisualMapFormatterAlternativeSignature>)
   static implicit operator VisualMapFormatter(JsFunction<VisualMapFormatterAlternativeSignature>?)
@@ -14414,6 +14542,8 @@ VisualMapNumberChannel : IOptionValue, IJsonOnSerializing
   bool TryGet(out double)
   bool TryGet(out double?[]?)
   bool TryGet(out OptionDictionary<double?>?)
+  [CollectionBuilder] static VisualMapNumberChannel Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 VisualMapOption : IOptionValue, IJsonOnSerializing
   static VisualMapOption From(ContinuousVisualMapOption)
   static implicit operator VisualMapOption(ContinuousVisualMapOption?)
@@ -14433,6 +14563,8 @@ VisualMapStringChannel : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out string?[]?)
   bool TryGet(out OptionDictionary<string?>?)
+  [CollectionBuilder] static VisualMapStringChannel Create(ReadOnlySpan<string?>)
+  IEnumerator<string?> GetEnumerator()
 VisualOptionUnit : OptionObject
   string? Color [color]
   double? ColorAlpha [colorAlpha]
@@ -15021,6 +15153,8 @@ ZRLineType : IOptionValue, IJsonOnSerializing
   bool TryGet(out string?)
   bool TryGet(out double?[]?)
   bool TryGet(out double)
+  [CollectionBuilder] static ZRLineType Create(ReadOnlySpan<double?>)
+  IEnumerator<double?> GetEnumerator()
 SeriesOption : OptionObject
   protected SeriesOption(string type)
   string Type { get; }

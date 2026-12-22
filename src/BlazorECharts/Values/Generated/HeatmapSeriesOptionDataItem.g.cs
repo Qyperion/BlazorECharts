@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>OptionDataValue</c> or <c>HeatmapDataItemOption</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(HeatmapSeriesOptionDataItem), nameof(Create))]
 public readonly struct HeatmapSeriesOptionDataItem : IOptionValue, IJsonOnSerializing, IReadableOptionValue<HeatmapSeriesOptionDataItem>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -66,6 +67,10 @@ public readonly struct HeatmapSeriesOptionDataItem : IOptionValue, IJsonOnSerial
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static HeatmapSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<OptionDataValue?> GetEnumerator() => ((IEnumerable<OptionDataValue?>)(TryGet(out OptionDataValue?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(HeatmapSeriesOptionDataItem));
     internal static HeatmapSeriesOptionDataItem Read(JsonElement json)

@@ -96,10 +96,12 @@ public sealed class BlazorECharts.WordCloud.WordCloudItemTextStyle : OptionObjec
   string? TextShadowColor { get; set; }
   string? VerticalAlign { get; set; }
 public readonly struct BlazorECharts.WordCloud.WordCloudLineType : IJsonOnSerializing, IOptionValue
+  IEnumerator<double> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static WordCloudLineType Create(ReadOnlySpan<double> values)
   static WordCloudLineType From(double value)
   static WordCloudLineType From(double[] value)
   static WordCloudLineType From(string value)
@@ -107,9 +109,11 @@ public readonly struct BlazorECharts.WordCloud.WordCloudLineType : IJsonOnSerial
   static WordCloudLineType op_Implicit(double[]? value)
   static WordCloudLineType op_Implicit(string? value)
 public readonly struct BlazorECharts.WordCloud.WordCloudNumberOrNumbers : IJsonOnSerializing, IOptionValue
+  IEnumerator<double> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double[]? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static WordCloudNumberOrNumbers Create(ReadOnlySpan<double> values)
   static WordCloudNumberOrNumbers From(double value)
   static WordCloudNumberOrNumbers From(double[] value)
   static WordCloudNumberOrNumbers op_Implicit(double value)

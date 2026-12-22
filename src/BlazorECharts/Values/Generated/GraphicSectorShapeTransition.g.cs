@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>GraphicSectorShapeTransitionAlternativeItem</c> or one of <c>"cornerRadius"</c>, <c>"r0"</c>, <c>"clockwise"</c>, <c>"cy"</c>, <c>"all"</c>, <c>"startAngle"</c>, <c>"cx"</c>, <c>"endAngle"</c> or <c>"r"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(GraphicSectorShapeTransition), nameof(Create))]
 public readonly struct GraphicSectorShapeTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<GraphicSectorShapeTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct GraphicSectorShapeTransition : IOptionValue, IJsonOnSeria
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static GraphicSectorShapeTransition Create(ReadOnlySpan<GraphicSectorShapeTransitionAlternativeItem?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<GraphicSectorShapeTransitionAlternativeItem?> GetEnumerator() => ((IEnumerable<GraphicSectorShapeTransitionAlternativeItem?>)(TryGet(out GraphicSectorShapeTransitionAlternativeItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(GraphicSectorShapeTransition));
     internal static GraphicSectorShapeTransition Read(JsonElement json)

@@ -445,7 +445,11 @@ export async function generateWordCloud(input?: Mapping) {
   );
   for (const [name, alternatives] of Object.entries(config.unions)) {
     const specs = [...new Set(alternatives.flatMap(flat))];
-    let code = header + `/// <summary>Exact source alternatives: ${alternatives.join(' | ').replaceAll('<', '&lt;')}.</summary>\npublic readonly struct ${name} : IOptionValue, IJsonOnSerializing\n{\n    private readonly object? _value;\n    private readonly bool _initialized;\n    private ${name}(object? value) { _value = value; _initialized = true; }\n`;
+
+    // A collection expression builds the only array alternative, as in the core unions.
+    const arrays = [...new Set(specs.map(cs))].filter(type => type.endsWith('[]'));
+    const item = arrays.length === 1 ? arrays[0].slice(0, -2) : undefined;
+    let code = header + `/// <summary>Exact source alternatives: ${alternatives.join(' | ').replaceAll('<', '&lt;')}.</summary>\n${item ? `[System.Runtime.CompilerServices.CollectionBuilder(typeof(${name}), nameof(Create))]\n` : ''}public readonly struct ${name} : IOptionValue, IJsonOnSerializing\n{\n    private readonly object? _value;\n    private readonly bool _initialized;\n    private ${name}(object? value) { _value = value; _initialized = true; }\n`;
     for (const type of [...new Set(specs.map(cs))]) {
       const literal = specs.filter(s => cs(s) === type && s.startsWith('literal:'));
       const reference = !(['double', 'bool'].includes(type) || !!config.unions[type]);
@@ -466,6 +470,11 @@ export async function generateWordCloud(input?: Mapping) {
       })();
       code += `    /// <summary>Gets the ${type.replaceAll('<', '&lt;')} alternative, also from a value read from JSON.</summary>\n    public bool TryGet(${valueType ? `out ${type} value` : `[System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out ${type}? value`})\n    {\n        if (_value is ${type} typed) { value = typed; return true; }\n${reads}        value = default;\n        return false;\n    }\n`;
     }
+
+    if (item)
+      code += `    /// <summary>Creates the array alternative of a collection expression.</summary>\n    public static ${name} Create(ReadOnlySpan<${item}> values) => From(values.ToArray());\n`
+        + `    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>\n`
+        + `    public IEnumerator<${item}> GetEnumerator() => ((IEnumerable<${item}>)(TryGet(out ${item}[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();\n`;
 
     code += `    internal static bool Matches(JsonElement json) => ${specs.map(s => `(${matches(s, 'json')})`).join(' || ')};\n    internal static ${name} Read(JsonElement json)\n    {\n        if (!Matches(json)) throw new JsonException("Invalid ${name}.");\n        return new(EChartsValue.FromJson(json));\n    }\n    void IOptionValue.Write(Utf8JsonWriter writer, EChartsSerializationContext context, string path)\n    {\n        if (!_initialized) throw new OptionSerializationException("Uninitialized ${name}.", path, typeof(${name}));\n        context.WriteValue(writer, _value, path);\n    }\n    void IJsonOnSerializing.OnSerializing() => throw new NotSupportedException("Use OptionSerializer for WordCloud values.");\n}\n`;
 

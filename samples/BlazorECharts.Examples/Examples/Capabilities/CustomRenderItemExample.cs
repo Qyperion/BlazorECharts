@@ -32,5 +32,5 @@ public static class CustomRenderItemExample
     };
 
     private static CustomSeriesOptionDataItem Range(double participant, double from, double to) =>
-        new OptionDataValue?[] { participant, from, to };
+        [participant, from, to];
 }

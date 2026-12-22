@@ -14497,9 +14497,11 @@ public readonly struct BlazorECharts.Values.AxisPointerLabelOptionFormatter : IJ
   static AxisPointerLabelOptionFormatter op_Implicit(JsFunction<AxisPointerLabelOptionFormatterAlternativeSignature>? value)
   static AxisPointerLabelOptionFormatter op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.AxisPointerLinkAngleAxisIndex : IJsonOnSerializing, IOptionValue, IReadableOptionValue<AxisPointerLinkAngleAxisIndex>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static AxisPointerLinkAngleAxisIndex Create(ReadOnlySpan<double?> values)
   static AxisPointerLinkAngleAxisIndex From(double?[] value)
   static AxisPointerLinkAngleAxisIndex From(string value)
   static AxisPointerLinkAngleAxisIndex op_Implicit(double?[]? value)
@@ -14538,20 +14540,24 @@ public readonly struct BlazorECharts.Values.BackgroundColor : IJsonOnSerializing
   static BackgroundColor op_Implicit(BackgroundColorAlternative? value)
   static BackgroundColor op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.BarLabelOptionPosition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<BarLabelOptionPosition>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static BarLabelOptionPosition Create(ReadOnlySpan<NumberOrString?> values)
   static BarLabelOptionPosition From(NumberOrString?[] value)
   static BarLabelOptionPosition From(string value)
   static BarLabelOptionPosition op_Implicit(NumberOrString?[]? value)
   static BarLabelOptionPosition op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.BarSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<BarSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out BarDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static BarSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static BarSeriesOptionDataItem From(BarDataItemOption value)
   static BarSeriesOptionDataItem From(DateOnly value)
   static BarSeriesOptionDataItem From(DateTime value)
@@ -14588,17 +14594,21 @@ public readonly struct BlazorECharts.Values.BooleanOrNumber : IJsonOnSerializing
   static BooleanOrNumber op_Implicit(bool value)
   static BooleanOrNumber op_Implicit(double value)
 public readonly struct BlazorECharts.Values.BorderDash : IJsonOnSerializing, IOptionValue, IReadableOptionValue<BorderDash>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet(out bool value)
   object? Value { get; }
+  static BorderDash Create(ReadOnlySpan<double?> values)
   static BorderDash From(bool value)
   static BorderDash From(double?[] value)
   static BorderDash op_Implicit(bool value)
   static BorderDash op_Implicit(double?[]? value)
 public readonly struct BlazorECharts.Values.BorderRadius : IJsonOnSerializing, IOptionValue, IReadableOptionValue<BorderRadius>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static BorderRadius Create(ReadOnlySpan<double?> values)
   static BorderRadius From(double value)
   static BorderRadius From(double?[] value)
   static BorderRadius op_Implicit(double value)
@@ -14609,9 +14619,11 @@ public readonly struct BlazorECharts.Values.Bounding : IJsonOnSerializing, IOpti
   static Bounding From(string value)
   static Bounding op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.BoxplotSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<BoxplotSeriesOptionDataItem>
+  IEnumerator<OptionDataValueNumeric?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out BoxplotDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValueNumeric?[]? value)
   object? Value { get; }
+  static BoxplotSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?> values)
   static BoxplotSeriesOptionDataItem From(BoxplotDataItemOption value)
   static BoxplotSeriesOptionDataItem From(OptionDataValueNumeric?[] value)
   static BoxplotSeriesOptionDataItem op_Implicit(BoxplotDataItemOption? value)
@@ -14622,9 +14634,11 @@ public readonly struct BlazorECharts.Values.BrushMode : IJsonOnSerializing, IOpt
   static BrushMode From(string value)
   static BrushMode op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.BrushOptionBrushLink : IJsonOnSerializing, IOptionValue, IReadableOptionValue<BrushOptionBrushLink>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static BrushOptionBrushLink Create(ReadOnlySpan<double?> values)
   static BrushOptionBrushLink From(double?[] value)
   static BrushOptionBrushLink From(string value)
   static BrushOptionBrushLink op_Implicit(double?[]? value)
@@ -14664,9 +14678,11 @@ public readonly struct BlazorECharts.Values.CalendarOptionYearLabelFormatter : I
   static CalendarOptionYearLabelFormatter op_Implicit(JsFunction<CalendarOptionYearLabelFormatterAlternativeSignature>? value)
   static CalendarOptionYearLabelFormatter op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.CandlestickSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<CandlestickSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out CandlestickDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   object? Value { get; }
+  static CandlestickSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static CandlestickSeriesOptionDataItem From(CandlestickDataItemOption value)
   static CandlestickSeriesOptionDataItem From(OptionDataValue?[] value)
   static CandlestickSeriesOptionDataItem op_Implicit(CandlestickDataItemOption? value)
@@ -14759,12 +14775,14 @@ public readonly struct BlazorECharts.Values.ChordSeriesOptionCoordinateSystem : 
   static ChordSeriesOptionCoordinateSystem From(string value)
   static ChordSeriesOptionCoordinateSystem op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.ChordSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<ChordSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out ChordNodeItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static ChordSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static ChordSeriesOptionDataItem From(ChordNodeItemOption value)
   static ChordSeriesOptionDataItem From(DateOnly value)
   static ChordSeriesOptionDataItem From(DateTime value)
@@ -14803,11 +14821,13 @@ public readonly struct BlazorECharts.Values.CommonAxisPointerOptionType : IJsonO
   static CommonAxisPointerOptionType From(string value)
   static CommonAxisPointerOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.ComponentTooltipPosition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<ComponentTooltipPosition>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out ComponentTooltipPositionAlternative? value)
   bool TryGet([NotNullWhen(true)] out JsFunction<TooltipPositionCallback>? value)
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static ComponentTooltipPosition Create(ReadOnlySpan<NumberOrString?> values)
   static ComponentTooltipPosition From(ComponentTooltipPositionAlternative value)
   static ComponentTooltipPosition From(JsFunction<TooltipPositionCallback> value)
   static ComponentTooltipPosition From(NumberOrString?[] value)
@@ -14833,12 +14853,14 @@ public readonly struct BlazorECharts.Values.ContinuousVisualMapOptionAlign : IJs
   static ContinuousVisualMapOptionAlign From(string value)
   static ContinuousVisualMapOptionAlign op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.CoordinateSystemDataCoord : IJsonOnSerializing, IOptionValue, IReadableOptionValue<CoordinateSystemDataCoord>
+  IEnumerator<OptionDataValueOneOrMany?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValueOneOrMany?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static CoordinateSystemDataCoord Create(ReadOnlySpan<OptionDataValueOneOrMany?> values)
   static CoordinateSystemDataCoord From(DateOnly value)
   static CoordinateSystemDataCoord From(DateTime value)
   static CoordinateSystemDataCoord From(DateTimeOffset value)
@@ -14859,12 +14881,14 @@ public readonly struct BlazorECharts.Values.CoordinateSystemUsageOption : IJsonO
   static CoordinateSystemUsageOption From(string value)
   static CoordinateSystemUsageOption op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.CustomSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<CustomSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out CustomDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static CustomSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static CustomSeriesOptionDataItem From(CustomDataItemOption value)
   static CustomSeriesOptionDataItem From(DateOnly value)
   static CustomSeriesOptionDataItem From(DateTime value)
@@ -14909,12 +14933,14 @@ public readonly struct BlazorECharts.Values.DataZoomRangeMode : IJsonOnSerializi
   object? Value { get; }
   static DataZoomRangeMode Create(SliderDataZoomRangeMode? item0, SliderDataZoomRangeMode? item1)
 public readonly struct BlazorECharts.Values.DatasetOptionSource : IJsonOnSerializing, IOptionValue, IReadableOptionValue<DatasetOptionSource>
+  IEnumerator<OptionDataValue?[]?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]?[]? value)
   bool TryGet([NotNullWhen(true)] out OptionDictionary<OptionArrayLike<OptionDataValue?>?>? value)
   bool TryGet([NotNullWhen(true)] out OptionDictionary<OptionDataValue?>?[]? value)
   bool TryGet(out OptionArrayLike<DatasetOptionSourceAlternativeItem?> value)
   bool TryGet(out OptionArrayLike<double?> value)
   object? Value { get; }
+  static DatasetOptionSource Create(ReadOnlySpan<OptionDataValue?[]?> values)
   static DatasetOptionSource From(OptionArrayLike<DatasetOptionSourceAlternativeItem?> value)
   static DatasetOptionSource From(OptionArrayLike<double?> value)
   static DatasetOptionSource From(OptionDataValue?[]?[] value)
@@ -14926,12 +14952,14 @@ public readonly struct BlazorECharts.Values.DatasetOptionSource : IJsonOnSeriali
   static DatasetOptionSource op_Implicit(OptionDictionary<OptionArrayLike<OptionDataValue?>?>? value)
   static DatasetOptionSource op_Implicit(OptionDictionary<OptionDataValue?>?[]? value)
 public readonly struct BlazorECharts.Values.DatasetOptionSourceAlternativeItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<DatasetOptionSourceAlternativeItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out DatasetOptionSourceAlternativeItemAlternative? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static DatasetOptionSourceAlternativeItem Create(ReadOnlySpan<OptionDataValue?> values)
   static DatasetOptionSourceAlternativeItem From(DatasetOptionSourceAlternativeItemAlternative value)
   static DatasetOptionSourceAlternativeItem From(DateOnly value)
   static DatasetOptionSourceAlternativeItem From(DateTime value)
@@ -14947,9 +14975,11 @@ public readonly struct BlazorECharts.Values.DatasetOptionSourceAlternativeItem :
   static DatasetOptionSourceAlternativeItem op_Implicit(double value)
   static DatasetOptionSourceAlternativeItem op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.DecalDashArrayX : IJsonOnSerializing, IOptionValue, IReadableOptionValue<DecalDashArrayX>
+  IEnumerator<OneOrMany<double?>?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OneOrMany<double?>?[]? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static DecalDashArrayX Create(ReadOnlySpan<OneOrMany<double?>?> values)
   static DecalDashArrayX From(OneOrMany<double?>?[] value)
   static DecalDashArrayX From(double value)
   static DecalDashArrayX From(double?[] value)
@@ -15011,12 +15041,14 @@ public readonly struct BlazorECharts.Values.EdgePosition : IJsonOnSerializing, I
   static EdgePosition From(string value)
   static EdgePosition op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.EffectScatterSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<EffectScatterSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out EffectScatterDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static EffectScatterSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static EffectScatterSeriesOptionDataItem From(DateOnly value)
   static EffectScatterSeriesOptionDataItem From(DateTime value)
   static EffectScatterSeriesOptionDataItem From(DateTimeOffset value)
@@ -15042,9 +15074,11 @@ public readonly struct BlazorECharts.Values.EffectScatterSeriesOptionShowEffectO
   static EffectScatterSeriesOptionShowEffectOn From(string value)
   static EffectScatterSeriesOptionShowEffectOn op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.ElementTextConfigOrigin : IJsonOnSerializing, IOptionValue, IReadableOptionValue<ElementTextConfigOrigin>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static ElementTextConfigOrigin Create(ReadOnlySpan<NumberOrString?> values)
   static ElementTextConfigOrigin From(NumberOrString?[] value)
   static ElementTextConfigOrigin From(string value)
   static ElementTextConfigOrigin op_Implicit(NumberOrString?[]? value)
@@ -15097,9 +15131,11 @@ public readonly struct BlazorECharts.Values.FocusNodeAdjacency : IJsonOnSerializ
   static FocusNodeAdjacency op_Implicit(bool value)
   static FocusNodeAdjacency op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.FunnelOptionLabelPosition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<FunnelOptionLabelPosition>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static FunnelOptionLabelPosition Create(ReadOnlySpan<NumberOrString?> values)
   static FunnelOptionLabelPosition From(NumberOrString?[] value)
   static FunnelOptionLabelPosition From(string value)
   static FunnelOptionLabelPosition op_Implicit(NumberOrString?[]? value)
@@ -15125,11 +15161,13 @@ public readonly struct BlazorECharts.Values.FunnelSeriesItemStyleOptionColor : I
   static FunnelSeriesItemStyleOptionColor op_Implicit(SVGPatternObject? value)
   static FunnelSeriesItemStyleOptionColor op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.FunnelSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<FunnelSeriesOptionDataItem>
+  IEnumerator<OptionDataValueNumeric?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out FunnelDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValueNumeric?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static FunnelSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?> values)
   static FunnelSeriesOptionDataItem From(FunnelDataItemOption value)
   static FunnelSeriesOptionDataItem From(OptionDataValueNumeric?[] value)
   static FunnelSeriesOptionDataItem From(double value)
@@ -15192,10 +15230,12 @@ public readonly struct BlazorECharts.Values.GeoTooltipOptionFormatter : IJsonOnS
   static GeoTooltipOptionFormatter op_Implicit(JsFunction<GeoTooltipOptionFormatterAlternativeSignature>? value)
   static GeoTooltipOptionFormatter op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphSeriesOptionAutoCurveness : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphSeriesOptionAutoCurveness>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet(out bool value)
   bool TryGet(out double value)
   object? Value { get; }
+  static GraphSeriesOptionAutoCurveness Create(ReadOnlySpan<double?> values)
   static GraphSeriesOptionAutoCurveness From(bool value)
   static GraphSeriesOptionAutoCurveness From(double value)
   static GraphSeriesOptionAutoCurveness From(double?[] value)
@@ -15203,12 +15243,14 @@ public readonly struct BlazorECharts.Values.GraphSeriesOptionAutoCurveness : IJs
   static GraphSeriesOptionAutoCurveness op_Implicit(double value)
   static GraphSeriesOptionAutoCurveness op_Implicit(double?[]? value)
 public readonly struct BlazorECharts.Values.GraphSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphNodeItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static GraphSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static GraphSeriesOptionDataItem From(DateOnly value)
   static GraphSeriesOptionDataItem From(DateTime value)
   static GraphSeriesOptionDataItem From(DateTimeOffset value)
@@ -15239,9 +15281,11 @@ public readonly struct BlazorECharts.Values.GraphicArcOptionType : IJsonOnSerial
   static GraphicArcOptionType From(string value)
   static GraphicArcOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicArcShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicArcShapeTransition>
+  IEnumerator<GraphicArcShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicArcShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicArcShapeTransition Create(ReadOnlySpan<GraphicArcShapeTransitionAlternativeItem?> values)
   static GraphicArcShapeTransition From(GraphicArcShapeTransitionAlternativeItem?[] value)
   static GraphicArcShapeTransition From(string value)
   static GraphicArcShapeTransition op_Implicit(GraphicArcShapeTransitionAlternativeItem?[]? value)
@@ -15257,9 +15301,11 @@ public readonly struct BlazorECharts.Values.GraphicBezierCurveOptionType : IJson
   static GraphicBezierCurveOptionType From(string value)
   static GraphicBezierCurveOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicBezierCurveShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicBezierCurveShapeTransition>
+  IEnumerator<GraphicBezierCurveShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicBezierCurveShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicBezierCurveShapeTransition Create(ReadOnlySpan<GraphicBezierCurveShapeTransitionAlternativeItem?> values)
   static GraphicBezierCurveShapeTransition From(GraphicBezierCurveShapeTransitionAlternativeItem?[] value)
   static GraphicBezierCurveShapeTransition From(string value)
   static GraphicBezierCurveShapeTransition op_Implicit(GraphicBezierCurveShapeTransitionAlternativeItem?[]? value)
@@ -15275,9 +15321,11 @@ public readonly struct BlazorECharts.Values.GraphicCircleOptionType : IJsonOnSer
   static GraphicCircleOptionType From(string value)
   static GraphicCircleOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicCircleShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicCircleShapeTransition>
+  IEnumerator<GraphicCircleShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicCircleShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicCircleShapeTransition Create(ReadOnlySpan<GraphicCircleShapeTransitionAlternativeItem?> values)
   static GraphicCircleShapeTransition From(GraphicCircleShapeTransitionAlternativeItem?[] value)
   static GraphicCircleShapeTransition From(string value)
   static GraphicCircleShapeTransition op_Implicit(GraphicCircleShapeTransitionAlternativeItem?[]? value)
@@ -15342,9 +15390,11 @@ public readonly struct BlazorECharts.Values.GraphicEllipseOptionType : IJsonOnSe
   static GraphicEllipseOptionType From(string value)
   static GraphicEllipseOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicEllipseShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicEllipseShapeTransition>
+  IEnumerator<GraphicEllipseShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicEllipseShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicEllipseShapeTransition Create(ReadOnlySpan<GraphicEllipseShapeTransitionAlternativeItem?> values)
   static GraphicEllipseShapeTransition From(GraphicEllipseShapeTransitionAlternativeItem?[] value)
   static GraphicEllipseShapeTransition From(string value)
   static GraphicEllipseShapeTransition op_Implicit(GraphicEllipseShapeTransitionAlternativeItem?[]? value)
@@ -15355,9 +15405,11 @@ public readonly struct BlazorECharts.Values.GraphicEllipseShapeTransitionAlterna
   static GraphicEllipseShapeTransitionAlternativeItem From(string value)
   static GraphicEllipseShapeTransitionAlternativeItem op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicGroupOptionTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicGroupOptionTransition>
+  IEnumerator<GraphicGroupOptionTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicGroupOptionTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicGroupOptionTransition Create(ReadOnlySpan<GraphicGroupOptionTransitionAlternativeItem?> values)
   static GraphicGroupOptionTransition From(GraphicGroupOptionTransitionAlternativeItem?[] value)
   static GraphicGroupOptionTransition From(string value)
   static GraphicGroupOptionTransition op_Implicit(GraphicGroupOptionTransitionAlternativeItem?[]? value)
@@ -15373,9 +15425,11 @@ public readonly struct BlazorECharts.Values.GraphicGroupOptionType : IJsonOnSeri
   static GraphicGroupOptionType From(string value)
   static GraphicGroupOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicImageOptionStyleTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicImageOptionStyleTransition>
+  IEnumerator<GraphicImageOptionStyleTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicImageOptionStyleTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicImageOptionStyleTransition Create(ReadOnlySpan<GraphicImageOptionStyleTransitionAlternativeItem?> values)
   static GraphicImageOptionStyleTransition From(GraphicImageOptionStyleTransitionAlternativeItem?[] value)
   static GraphicImageOptionStyleTransition From(string value)
   static GraphicImageOptionStyleTransition op_Implicit(GraphicImageOptionStyleTransitionAlternativeItem?[]? value)
@@ -15386,9 +15440,11 @@ public readonly struct BlazorECharts.Values.GraphicImageOptionStyleTransitionAlt
   static GraphicImageOptionStyleTransitionAlternativeItem From(string value)
   static GraphicImageOptionStyleTransitionAlternativeItem op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicImageOptionTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicImageOptionTransition>
+  IEnumerator<GraphicImageOptionTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicImageOptionTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicImageOptionTransition Create(ReadOnlySpan<GraphicImageOptionTransitionAlternativeItem?> values)
   static GraphicImageOptionTransition From(GraphicImageOptionTransitionAlternativeItem?[] value)
   static GraphicImageOptionTransition From(string value)
   static GraphicImageOptionTransition op_Implicit(GraphicImageOptionTransitionAlternativeItem?[]? value)
@@ -15409,9 +15465,11 @@ public readonly struct BlazorECharts.Values.GraphicLineOptionType : IJsonOnSeria
   static GraphicLineOptionType From(string value)
   static GraphicLineOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicLineShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicLineShapeTransition>
+  IEnumerator<GraphicLineShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicLineShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicLineShapeTransition Create(ReadOnlySpan<GraphicLineShapeTransitionAlternativeItem?> values)
   static GraphicLineShapeTransition From(GraphicLineShapeTransitionAlternativeItem?[] value)
   static GraphicLineShapeTransition From(string value)
   static GraphicLineShapeTransition op_Implicit(GraphicLineShapeTransitionAlternativeItem?[]? value)
@@ -15474,9 +15532,11 @@ public readonly struct BlazorECharts.Values.GraphicPolygonOptionType : IJsonOnSe
   static GraphicPolygonOptionType From(string value)
   static GraphicPolygonOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicPolygonShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicPolygonShapeTransition>
+  IEnumerator<GraphicPolygonShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicPolygonShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicPolygonShapeTransition Create(ReadOnlySpan<GraphicPolygonShapeTransitionAlternativeItem?> values)
   static GraphicPolygonShapeTransition From(GraphicPolygonShapeTransitionAlternativeItem?[] value)
   static GraphicPolygonShapeTransition From(string value)
   static GraphicPolygonShapeTransition op_Implicit(GraphicPolygonShapeTransitionAlternativeItem?[]? value)
@@ -15492,9 +15552,11 @@ public readonly struct BlazorECharts.Values.GraphicPolylineOptionType : IJsonOnS
   static GraphicPolylineOptionType From(string value)
   static GraphicPolylineOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicPolylineShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicPolylineShapeTransition>
+  IEnumerator<GraphicPolylineShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicPolylineShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicPolylineShapeTransition Create(ReadOnlySpan<GraphicPolylineShapeTransitionAlternativeItem?> values)
   static GraphicPolylineShapeTransition From(GraphicPolylineShapeTransitionAlternativeItem?[] value)
   static GraphicPolylineShapeTransition From(string value)
   static GraphicPolylineShapeTransition op_Implicit(GraphicPolylineShapeTransitionAlternativeItem?[]? value)
@@ -15510,9 +15572,11 @@ public readonly struct BlazorECharts.Values.GraphicRectOptionType : IJsonOnSeria
   static GraphicRectOptionType From(string value)
   static GraphicRectOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicRectShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicRectShapeTransition>
+  IEnumerator<GraphicRectShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicRectShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicRectShapeTransition Create(ReadOnlySpan<GraphicRectShapeTransitionAlternativeItem?> values)
   static GraphicRectShapeTransition From(GraphicRectShapeTransitionAlternativeItem?[] value)
   static GraphicRectShapeTransition From(string value)
   static GraphicRectShapeTransition op_Implicit(GraphicRectShapeTransitionAlternativeItem?[]? value)
@@ -15528,9 +15592,11 @@ public readonly struct BlazorECharts.Values.GraphicRingOptionType : IJsonOnSeria
   static GraphicRingOptionType From(string value)
   static GraphicRingOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicRingShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicRingShapeTransition>
+  IEnumerator<GraphicRingShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicRingShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicRingShapeTransition Create(ReadOnlySpan<GraphicRingShapeTransitionAlternativeItem?> values)
   static GraphicRingShapeTransition From(GraphicRingShapeTransitionAlternativeItem?[] value)
   static GraphicRingShapeTransition From(string value)
   static GraphicRingShapeTransition op_Implicit(GraphicRingShapeTransitionAlternativeItem?[]? value)
@@ -15546,9 +15612,11 @@ public readonly struct BlazorECharts.Values.GraphicSectorOptionType : IJsonOnSer
   static GraphicSectorOptionType From(string value)
   static GraphicSectorOptionType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicSectorShapeTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicSectorShapeTransition>
+  IEnumerator<GraphicSectorShapeTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicSectorShapeTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicSectorShapeTransition Create(ReadOnlySpan<GraphicSectorShapeTransitionAlternativeItem?> values)
   static GraphicSectorShapeTransition From(GraphicSectorShapeTransitionAlternativeItem?[] value)
   static GraphicSectorShapeTransition From(string value)
   static GraphicSectorShapeTransition op_Implicit(GraphicSectorShapeTransitionAlternativeItem?[]? value)
@@ -15559,9 +15627,11 @@ public readonly struct BlazorECharts.Values.GraphicSectorShapeTransitionAlternat
   static GraphicSectorShapeTransitionAlternativeItem From(string value)
   static GraphicSectorShapeTransitionAlternativeItem op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicTextStyleOptionTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicTextStyleOptionTransition>
+  IEnumerator<GraphicTextStyleOptionTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicTextStyleOptionTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicTextStyleOptionTransition Create(ReadOnlySpan<GraphicTextStyleOptionTransitionAlternativeItem?> values)
   static GraphicTextStyleOptionTransition From(GraphicTextStyleOptionTransitionAlternativeItem?[] value)
   static GraphicTextStyleOptionTransition From(string value)
   static GraphicTextStyleOptionTransition op_Implicit(GraphicTextStyleOptionTransitionAlternativeItem?[]? value)
@@ -15572,9 +15642,11 @@ public readonly struct BlazorECharts.Values.GraphicTextStyleOptionTransitionAlte
   static GraphicTextStyleOptionTransitionAlternativeItem From(string value)
   static GraphicTextStyleOptionTransitionAlternativeItem op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.GraphicTextTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<GraphicTextTransition>
+  IEnumerator<GraphicTextTransitionAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out GraphicTextTransitionAlternativeItem?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static GraphicTextTransition Create(ReadOnlySpan<GraphicTextTransitionAlternativeItem?> values)
   static GraphicTextTransition From(GraphicTextTransitionAlternativeItem?[] value)
   static GraphicTextTransition From(string value)
   static GraphicTextTransition op_Implicit(GraphicTextTransitionAlternativeItem?[]? value)
@@ -15621,9 +15693,11 @@ public readonly struct BlazorECharts.Values.HeatmapSeriesOptionCoordinateSystem 
   static HeatmapSeriesOptionCoordinateSystem From(string value)
   static HeatmapSeriesOptionCoordinateSystem op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.HeatmapSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<HeatmapSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out HeatmapDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   object? Value { get; }
+  static HeatmapSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static HeatmapSeriesOptionDataItem From(HeatmapDataItemOption value)
   static HeatmapSeriesOptionDataItem From(OptionDataValue?[] value)
   static HeatmapSeriesOptionDataItem op_Implicit(HeatmapDataItemOption? value)
@@ -15716,9 +15790,11 @@ public readonly struct BlazorECharts.Values.LabelLayoutOptionMoveOverlap : IJson
   static LabelLayoutOptionMoveOverlap From(string value)
   static LabelLayoutOptionMoveOverlap op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.LabelPosition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<LabelPosition>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static LabelPosition Create(ReadOnlySpan<NumberOrString?> values)
   static LabelPosition From(NumberOrString?[] value)
   static LabelPosition From(string value)
   static LabelPosition op_Implicit(NumberOrString?[]? value)
@@ -15739,10 +15815,12 @@ public readonly struct BlazorECharts.Values.LegendBorderJoin : IJsonOnSerializin
   static LegendBorderJoin From(string value)
   static LegendBorderJoin op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.LegendBorderType : IJsonOnSerializing, IOptionValue, IReadableOptionValue<LegendBorderType>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static LegendBorderType Create(ReadOnlySpan<double?> values)
   static LegendBorderType From(double value)
   static LegendBorderType From(double?[] value)
   static LegendBorderType From(string value)
@@ -15798,10 +15876,12 @@ public readonly struct BlazorECharts.Values.LegendTooltipOptionFormatter : IJson
   static LegendTooltipOptionFormatter op_Implicit(JsFunction<LegendTooltipOptionFormatterAlternativeSignature>? value)
   static LegendTooltipOptionFormatter op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.LineDash : IJsonOnSerializing, IOptionValue, IReadableOptionValue<LineDash>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out bool value)
   object? Value { get; }
+  static LineDash Create(ReadOnlySpan<double?> values)
   static LineDash From(bool value)
   static LineDash From(double?[] value)
   static LineDash From(string value)
@@ -15822,12 +15902,14 @@ public readonly struct BlazorECharts.Values.LineSeriesAreaStyleOptionOrigin : IJ
   static LineSeriesAreaStyleOptionOrigin op_Implicit(double value)
   static LineSeriesAreaStyleOptionOrigin op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.LineSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<LineSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out LineDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static LineSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static LineSeriesOptionDataItem From(DateOnly value)
   static LineSeriesOptionDataItem From(DateTime value)
   static LineSeriesOptionDataItem From(DateTimeOffset value)
@@ -15950,11 +16032,13 @@ public readonly struct BlazorECharts.Values.MapMarkPoint : IJsonOnSerializing, I
   static MapMarkPoint op_Implicit(EChartsValue value)
   static MapMarkPoint op_Implicit(MarkPointOption? value)
 public readonly struct BlazorECharts.Values.MapSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<MapSeriesOptionDataItem>
+  IEnumerator<OptionDataValueNumeric?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out MapDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out OptionDataValueNumeric?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static MapSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?> values)
   static MapSeriesOptionDataItem From(MapDataItemOption value)
   static MapSeriesOptionDataItem From(OptionDataValueNumeric?[] value)
   static MapSeriesOptionDataItem From(double value)
@@ -15995,11 +16079,13 @@ public readonly struct BlazorECharts.Values.MarkLineOptionDataItem : IJsonOnSeri
   static MarkLineOptionDataItem op_Implicit(MarkLine1DDataItemOption? value)
   static MarkLineOptionDataItem op_Implicit(MarkLine2DDataItemOption value)
 public readonly struct BlazorECharts.Values.MarkLineOptionSymbolOffset : IJsonOnSerializing, IOptionValue, IReadableOptionValue<MarkLineOptionSymbolOffset>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static MarkLineOptionSymbolOffset Create(ReadOnlySpan<NumberOrString?> values)
   static MarkLineOptionSymbolOffset From(NumberOrString?[] value)
   static MarkLineOptionSymbolOffset From(NumberOrString?[]?[] value)
   static MarkLineOptionSymbolOffset From(double value)
@@ -16074,11 +16160,13 @@ public readonly struct BlazorECharts.Values.Min : IJsonOnSerializing, IOptionVal
   static Min op_Implicit(double value)
   static Min op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.ModelFinderIndexQuery : IJsonOnSerializing, IOptionValue, IReadableOptionValue<ModelFinderIndexQuery>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out bool value)
   bool TryGet(out double value)
   object? Value { get; }
+  static ModelFinderIndexQuery Create(ReadOnlySpan<double?> values)
   static ModelFinderIndexQuery From(bool value)
   static ModelFinderIndexQuery From(double value)
   static ModelFinderIndexQuery From(double?[] value)
@@ -16190,11 +16278,13 @@ public readonly struct BlazorECharts.Values.OptionArrayLike<T> : IJsonOnSerializ
   static OptionArrayLike<T> From(EChartsObjectReference reference)
   static OptionArrayLike<T> From(T[] values)
 public readonly struct BlazorECharts.Values.OptionDataItemValue : IJsonOnSerializing, IOptionValue, IReadableOptionValue<OptionDataItemValue>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static OptionDataItemValue Create(ReadOnlySpan<OptionDataValue?> values)
   static OptionDataItemValue From(DateOnly value)
   static OptionDataItemValue From(DateTime value)
   static OptionDataItemValue From(DateTimeOffset value)
@@ -16321,9 +16411,11 @@ public readonly struct BlazorECharts.Values.ParallelSeriesLineStyleOptionColor :
   static ParallelSeriesLineStyleOptionColor op_Implicit(SVGPatternObject? value)
   static ParallelSeriesLineStyleOptionColor op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.ParallelSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<ParallelSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out ParallelSeriesDataItemOption? value)
   object? Value { get; }
+  static ParallelSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static ParallelSeriesOptionDataItem From(OptionDataValue?[] value)
   static ParallelSeriesOptionDataItem From(ParallelSeriesDataItemOption value)
   static ParallelSeriesOptionDataItem op_Implicit(OptionDataValue?[]? value)
@@ -16337,9 +16429,11 @@ public readonly struct BlazorECharts.Values.PathShapeOptionTransition : IJsonOnS
   static PathShapeOptionTransition op_Implicit(NeverValue?[]? value)
   static PathShapeOptionTransition op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.PathStyleTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<PathStyleTransition>
+  IEnumerator<PathStyleTransitionKey?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out PathStyleTransitionKey?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static PathStyleTransition Create(ReadOnlySpan<PathStyleTransitionKey?> values)
   static PathStyleTransition From(PathStyleTransitionKey?[] value)
   static PathStyleTransition From(string value)
   static PathStyleTransition op_Implicit(PathStyleTransitionKey?[]? value)
@@ -16350,9 +16444,11 @@ public readonly struct BlazorECharts.Values.PathStyleTransitionKey : IJsonOnSeri
   static PathStyleTransitionKey From(string value)
   static PathStyleTransitionKey op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.PathTransition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<PathTransition>
+  IEnumerator<PathTransitionKey?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out PathTransitionKey?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static PathTransition Create(ReadOnlySpan<PathTransitionKey?> values)
   static PathTransition From(PathTransitionKey?[] value)
   static PathTransition From(string value)
   static PathTransition op_Implicit(PathTransitionKey?[]? value)
@@ -16376,12 +16472,14 @@ public readonly struct BlazorECharts.Values.PatternObjectType : IJsonOnSerializi
   static PatternObjectType From(string value)
   static PatternObjectType op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.PictorialBarSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<PictorialBarSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out PictorialBarDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static PictorialBarSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static PictorialBarSeriesOptionDataItem From(DateOnly value)
   static PictorialBarSeriesOptionDataItem From(DateTime value)
   static PictorialBarSeriesOptionDataItem From(DateTimeOffset value)
@@ -16422,9 +16520,11 @@ public readonly struct BlazorECharts.Values.PieLabelOptionAlignTo : IJsonOnSeria
   static PieLabelOptionAlignTo From(string value)
   static PieLabelOptionAlignTo op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.PieLabelOptionPosition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<PieLabelOptionPosition>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static PieLabelOptionPosition Create(ReadOnlySpan<NumberOrString?> values)
   static PieLabelOptionPosition From(NumberOrString?[] value)
   static PieLabelOptionPosition From(string value)
   static PieLabelOptionPosition op_Implicit(NumberOrString?[]? value)
@@ -16446,11 +16546,13 @@ public readonly struct BlazorECharts.Values.PieSeriesOptionAnimationTypeUpdate :
   static PieSeriesOptionAnimationTypeUpdate From(string value)
   static PieSeriesOptionAnimationTypeUpdate op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.PieSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<PieSeriesOptionDataItem>
+  IEnumerator<OptionDataValueNumeric?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDataValueNumeric?[]? value)
   bool TryGet([NotNullWhen(true)] out PieDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static PieSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?> values)
   static PieSeriesOptionDataItem From(OptionDataValueNumeric?[] value)
   static PieSeriesOptionDataItem From(PieDataItemOption value)
   static PieSeriesOptionDataItem From(double value)
@@ -16539,9 +16641,11 @@ public readonly struct BlazorECharts.Values.RadarSeriesOptionCoordinateSystem : 
   static RadarSeriesOptionCoordinateSystem From(string value)
   static RadarSeriesOptionCoordinateSystem op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.RadarSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<RadarSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out RadarSeriesDataItemOption? value)
   object? Value { get; }
+  static RadarSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static RadarSeriesOptionDataItem From(OptionDataValue?[] value)
   static RadarSeriesOptionDataItem From(RadarSeriesDataItemOption value)
   static RadarSeriesOptionDataItem op_Implicit(OptionDataValue?[]? value)
@@ -16664,12 +16768,14 @@ public readonly struct BlazorECharts.Values.ScatterSeriesOptionData : IJsonOnSer
   static ScatterSeriesOptionData op_Implicit(OptionArrayLike<double?> value)
   static ScatterSeriesOptionData op_Implicit(ScatterSeriesOptionDataItem?[]? value)
 public readonly struct BlazorECharts.Values.ScatterSeriesOptionDataItem : IJsonOnSerializing, IOptionValue, IReadableOptionValue<ScatterSeriesOptionDataItem>
+  IEnumerator<OptionDataValue?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDataValue?[]? value)
   bool TryGet([NotNullWhen(true)] out ScatterDataItemOption? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out DateTimeOffset value)
   bool TryGet(out double value)
   object? Value { get; }
+  static ScatterSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values)
   static ScatterSeriesOptionDataItem From(DateOnly value)
   static ScatterSeriesOptionDataItem From(DateTime value)
   static ScatterSeriesOptionDataItem From(DateTimeOffset value)
@@ -16709,9 +16815,11 @@ public readonly struct BlazorECharts.Values.SelectedMode : IJsonOnSerializing, I
   static SelectedMode op_Implicit(bool value)
   static SelectedMode op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.Selector : IJsonOnSerializing, IOptionValue, IReadableOptionValue<Selector>
+  IEnumerator<SelectorAlternativeItem?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out SelectorAlternativeItem?[]? value)
   bool TryGet(out bool value)
   object? Value { get; }
+  static Selector Create(ReadOnlySpan<SelectorAlternativeItem?> values)
   static Selector From(SelectorAlternativeItem?[] value)
   static Selector From(bool value)
   static Selector op_Implicit(SelectorAlternativeItem?[]? value)
@@ -16782,11 +16890,13 @@ public readonly struct BlazorECharts.Values.SeriesTooltipTrigger : IJsonOnSerial
   static SeriesTooltipTrigger op_Implicit(bool value)
   static SeriesTooltipTrigger op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.ShowTipPosition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<ShowTipPosition>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out ComponentTooltipPositionAlternative? value)
   bool TryGet([NotNullWhen(true)] out JsFunction<ShowTipPositionAlternativeSignature>? value)
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static ShowTipPosition Create(ReadOnlySpan<NumberOrString?> values)
   static ShowTipPosition From(ComponentTooltipPositionAlternative value)
   static ShowTipPosition From(JsFunction<ShowTipPositionAlternativeSignature> value)
   static ShowTipPosition From(NumberOrString?[] value)
@@ -17114,11 +17224,13 @@ public readonly struct BlazorECharts.Values.Symbol : IJsonOnSerializing, IOption
   static Symbol op_Implicit(JsFunction<SymbolAlternativeSignature>? value)
   static Symbol op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.SymbolOffset : IJsonOnSerializing, IOptionValue, IReadableOptionValue<SymbolOffset>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out JsFunction<SymbolOffsetAlternativeSignature>? value)
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static SymbolOffset Create(ReadOnlySpan<NumberOrString?> values)
   static SymbolOffset From(JsFunction<SymbolOffsetAlternativeSignature> value)
   static SymbolOffset From(NumberOrString?[] value)
   static SymbolOffset From(double value)
@@ -17152,10 +17264,12 @@ public readonly struct BlazorECharts.Values.SymbolRotate : IJsonOnSerializing, I
   static SymbolRotate op_Implicit(JsFunction<SymbolRotateAlternativeSignature>? value)
   static SymbolRotate op_Implicit(double value)
 public readonly struct BlazorECharts.Values.SymbolSize : IJsonOnSerializing, IOptionValue, IReadableOptionValue<SymbolSize>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out JsFunction<SymbolSizeAlternativeSignature>? value)
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static SymbolSize Create(ReadOnlySpan<double?> values)
   static SymbolSize From(JsFunction<SymbolSizeAlternativeSignature> value)
   static SymbolSize From(double value)
   static SymbolSize From(double?[] value)
@@ -17181,9 +17295,11 @@ public readonly struct BlazorECharts.Values.TextOverflow : IJsonOnSerializing, I
   static TextOverflow From(string value)
   static TextOverflow op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.TextPosition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<TextPosition>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static TextPosition Create(ReadOnlySpan<NumberOrString?> values)
   static TextPosition From(NumberOrString?[] value)
   static TextPosition From(string value)
   static TextPosition op_Implicit(NumberOrString?[]? value)
@@ -17216,10 +17332,12 @@ public readonly struct BlazorECharts.Values.TimeAxisLabelFormatterOption : IJson
   static TimeAxisLabelFormatterOption op_Implicit(TimeAxisLabelFormatterOptionAlternative? value)
   static TimeAxisLabelFormatterOption op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.TimeAxisLabelFormatterOptionAlternativeDay : IJsonOnSerializing, IOptionValue, IReadableOptionValue<TimeAxisLabelFormatterOptionAlternativeDay>
+  IEnumerator<string?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out TimeAxisLabelFormatterOptionAlternativeDayAlternative? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet([NotNullWhen(true)] out string?[]? value)
   object? Value { get; }
+  static TimeAxisLabelFormatterOptionAlternativeDay Create(ReadOnlySpan<string?> values)
   static TimeAxisLabelFormatterOptionAlternativeDay From(TimeAxisLabelFormatterOptionAlternativeDayAlternative value)
   static TimeAxisLabelFormatterOptionAlternativeDay From(string value)
   static TimeAxisLabelFormatterOptionAlternativeDay From(string?[] value)
@@ -17379,11 +17497,13 @@ public readonly struct BlazorECharts.Values.TooltipOrderMode : IJsonOnSerializin
   static TooltipOrderMode From(string value)
   static TooltipOrderMode op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.TooltipPosition : IJsonOnSerializing, IOptionValue, IReadableOptionValue<TooltipPosition>
+  IEnumerator<NumberOrString?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out JsFunction<TooltipPositionCallback>? value)
   bool TryGet([NotNullWhen(true)] out NumberOrString?[]? value)
   bool TryGet([NotNullWhen(true)] out TooltipPositionAlternative? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static TooltipPosition Create(ReadOnlySpan<NumberOrString?> values)
   static TooltipPosition From(JsFunction<TooltipPositionCallback> value)
   static TooltipPosition From(NumberOrString?[] value)
   static TooltipPosition From(TooltipPositionAlternative value)
@@ -17431,9 +17551,11 @@ public readonly struct BlazorECharts.Values.TreeSeriesOptionOrient : IJsonOnSeri
   static TreeSeriesOptionOrient From(string value)
   static TreeSeriesOptionOrient op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.TreemapColorList : IJsonOnSerializing, IOptionValue, IReadableOptionValue<TreemapColorList>
+  IEnumerator<string?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet([NotNullWhen(true)] out string?[]? value)
   object? Value { get; }
+  static TreemapColorList Create(ReadOnlySpan<string?> values)
   static TreemapColorList From(string value)
   static TreemapColorList From(string?[] value)
   static TreemapColorList op_Implicit(string? value)
@@ -17445,9 +17567,11 @@ public sealed class BlazorECharts.Values.TreemapNodeTarget : IOptionValue
   static TreemapNodeTarget op_Implicit(EChartsObjectReference reference)
   static TreemapNodeTarget op_Implicit(string id)
 public readonly struct BlazorECharts.Values.TreemapSeriesDecal : IJsonOnSerializing, IOptionValue, IReadableOptionValue<TreemapSeriesDecal>
+  IEnumerator<DecalObject?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out DecalObject?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static TreemapSeriesDecal Create(ReadOnlySpan<DecalObject?> values)
   static TreemapSeriesDecal From(DecalObject?[] value)
   static TreemapSeriesDecal From(string value)
   static TreemapSeriesDecal op_Implicit(DecalObject?[]? value)
@@ -17507,9 +17631,11 @@ public readonly struct BlazorECharts.Values.TreemapSeriesOptionSort : IJsonOnSer
   static TreemapSeriesOptionSort op_Implicit(bool value)
   static TreemapSeriesOptionSort op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.TreemapVisualRange : IJsonOnSerializing, IOptionValue, IReadableOptionValue<TreemapVisualRange>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   object? Value { get; }
+  static TreemapVisualRange Create(ReadOnlySpan<double?> values)
   static TreemapVisualRange From(double?[] value)
   static TreemapVisualRange From(string value)
   static TreemapVisualRange op_Implicit(double?[]? value)
@@ -17528,10 +17654,12 @@ public readonly struct BlazorECharts.Values.UniversalTransitionOptionDivideShape
   static UniversalTransitionOptionDivideShape From(string value)
   static UniversalTransitionOptionDivideShape op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.VisualMapDecalChannel : IJsonOnSerializing, IOptionValue, IReadableOptionValue<VisualMapDecalChannel>
+  IEnumerator<DecalObject?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out DecalObject? value)
   bool TryGet([NotNullWhen(true)] out DecalObject?[]? value)
   bool TryGet([NotNullWhen(true)] out OptionDictionary<DecalObject?>? value)
   object? Value { get; }
+  static VisualMapDecalChannel Create(ReadOnlySpan<DecalObject?> values)
   static VisualMapDecalChannel From(DecalObject value)
   static VisualMapDecalChannel From(DecalObject?[] value)
   static VisualMapDecalChannel From(OptionDictionary<DecalObject?> value)
@@ -17547,10 +17675,12 @@ public readonly struct BlazorECharts.Values.VisualMapFormatter : IJsonOnSerializ
   static VisualMapFormatter op_Implicit(JsFunction<VisualMapFormatterAlternativeSignature>? value)
   static VisualMapFormatter op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.VisualMapNumberChannel : IJsonOnSerializing, IOptionValue, IReadableOptionValue<VisualMapNumberChannel>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDictionary<double?>? value)
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static VisualMapNumberChannel Create(ReadOnlySpan<double?> values)
   static VisualMapNumberChannel From(OptionDictionary<double?> value)
   static VisualMapNumberChannel From(double value)
   static VisualMapNumberChannel From(double?[] value)
@@ -17566,10 +17696,12 @@ public readonly struct BlazorECharts.Values.VisualMapOption : IJsonOnSerializing
   static VisualMapOption op_Implicit(ContinuousVisualMapOption? value)
   static VisualMapOption op_Implicit(PiecewiseVisualMapOption? value)
 public readonly struct BlazorECharts.Values.VisualMapStringChannel : IJsonOnSerializing, IOptionValue, IReadableOptionValue<VisualMapStringChannel>
+  IEnumerator<string?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out OptionDictionary<string?>? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet([NotNullWhen(true)] out string?[]? value)
   object? Value { get; }
+  static VisualMapStringChannel Create(ReadOnlySpan<string?> values)
   static VisualMapStringChannel From(OptionDictionary<string?> value)
   static VisualMapStringChannel From(string value)
   static VisualMapStringChannel From(string?[] value)
@@ -17650,10 +17782,12 @@ public readonly struct BlazorECharts.Values.ZRFontWeight : IJsonOnSerializing, I
   static ZRFontWeight op_Implicit(double value)
   static ZRFontWeight op_Implicit(string? value)
 public readonly struct BlazorECharts.Values.ZRLineType : IJsonOnSerializing, IOptionValue, IReadableOptionValue<ZRLineType>
+  IEnumerator<double?> GetEnumerator()
   bool TryGet([NotNullWhen(true)] out double?[]? value)
   bool TryGet([NotNullWhen(true)] out string? value)
   bool TryGet(out double value)
   object? Value { get; }
+  static ZRLineType Create(ReadOnlySpan<double?> values)
   static ZRLineType From(double value)
   static ZRLineType From(double?[] value)
   static ZRLineType From(string value)

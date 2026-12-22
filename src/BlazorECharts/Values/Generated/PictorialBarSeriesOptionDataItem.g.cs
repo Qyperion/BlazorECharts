@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>A number, a string, a date, <c>PictorialBarDataItemOption</c> or an array of <c>OptionDataValue</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(PictorialBarSeriesOptionDataItem), nameof(Create))]
 public readonly struct PictorialBarSeriesOptionDataItem : IOptionValue, IJsonOnSerializing, IReadableOptionValue<PictorialBarSeriesOptionDataItem>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -136,6 +137,10 @@ public readonly struct PictorialBarSeriesOptionDataItem : IOptionValue, IJsonOnS
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static PictorialBarSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<OptionDataValue?> GetEnumerator() => ((IEnumerable<OptionDataValue?>)(TryGet(out OptionDataValue?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(PictorialBarSeriesOptionDataItem));
     internal static PictorialBarSeriesOptionDataItem Read(JsonElement json)

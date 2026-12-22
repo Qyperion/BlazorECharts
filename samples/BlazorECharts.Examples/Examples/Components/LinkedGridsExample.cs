@@ -28,7 +28,7 @@ public static class LinkedGridsExample
                 new XAxisCategoryOption { GridIndex = 1, Data = days },
             ],
             YAxis = [new YAxisValueOption { GridIndex = 0, Name = "Messages" }, new YAxisValueOption { GridIndex = 1, Name = "Members" }],
-            DataZoom = new SliderDataZoomOption { XAxisIndex = new double?[] { 0, 1 }, Bottom = 10 },
+            DataZoom = new SliderDataZoomOption { XAxisIndex = [0, 1], Bottom = 10 },
             Series =
             [
                 new LineSeriesOption { Name = "Messages", XAxisIndex = 0, YAxisIndex = 0, Data = messages },

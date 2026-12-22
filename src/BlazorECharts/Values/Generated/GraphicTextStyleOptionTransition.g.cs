@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>GraphicTextStyleOptionTransitionAlternativeItem</c> or one of <c>"lineWidth"</c>, <c>"fontSize"</c>, <c>"backgroundColor"</c>, <c>"opacity"</c>, <c>"borderWidth"</c>, <c>"strokeNoScale"</c>, <c>"text"</c>, <c>"height"</c>, <c>"fill"</c>, <c>"lineDashOffset"</c>, <c>"borderColor"</c>, <c>"x"</c>, <c>"placeholder"</c>, <c>"stroke"</c>, <c>"align"</c>, <c>"ellipsis"</c>, <c>"padding"</c>, <c>"y"</c>, <c>"textShadowOffsetX"</c>, <c>"strokeOpacity"</c>, <c>"textShadowColor"</c>, <c>"textShadowOffsetY"</c>, <c>"borderDashOffset"</c>, <c>"all"</c>, <c>"fontWeight"</c>, <c>"lineDash"</c>, <c>"rich"</c>, <c>"textFont"</c>, <c>"fontStyle"</c>, <c>"shadowColor"</c>, <c>"fillOpacity"</c>, <c>"lineHeight"</c>, <c>"borderDash"</c>, <c>"verticalAlign"</c>, <c>"shadowBlur"</c>, <c>"lineOverflow"</c>, <c>"tag"</c>, <c>"textShadowBlur"</c>, <c>"shadowOffsetX"</c>, <c>"shadowOffsetY"</c>, <c>"font"</c>, <c>"truncateMinChar"</c>, <c>"margin"</c>, <c>"fontFamily"</c>, <c>"width"</c>, <c>"overflow"</c> or <c>"borderRadius"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(GraphicTextStyleOptionTransition), nameof(Create))]
 public readonly struct GraphicTextStyleOptionTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<GraphicTextStyleOptionTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct GraphicTextStyleOptionTransition : IOptionValue, IJsonOnS
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static GraphicTextStyleOptionTransition Create(ReadOnlySpan<GraphicTextStyleOptionTransitionAlternativeItem?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<GraphicTextStyleOptionTransitionAlternativeItem?> GetEnumerator() => ((IEnumerable<GraphicTextStyleOptionTransitionAlternativeItem?>)(TryGet(out GraphicTextStyleOptionTransitionAlternativeItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(GraphicTextStyleOptionTransition));
     internal static GraphicTextStyleOptionTransition Read(JsonElement json)

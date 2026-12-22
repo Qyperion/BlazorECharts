@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>PathTransitionKey</c> or one of <c>"progressive"</c>, <c>"ignoreCoarsePointer"</c>, <c>"textContent"</c>, <c>"ignore"</c>, <c>"culling"</c>, <c>"drift"</c>, <c>"anchorX"</c>, <c>"clipPath"</c>, <c>"extra"</c>, <c>"anchorY"</c>, <c>"x"</c>, <c>"onmouseout"</c>, <c>"skewY"</c>, <c>"ondragover"</c>, <c>"incremental"</c>, <c>"anid"</c>, <c>"originY"</c>, <c>"y"</c>, <c>"subPixelOptimize"</c>, <c>"ondblclick"</c>, <c>"ondragleave"</c>, <c>"onclick"</c>, <c>"ondrop"</c>, <c>"__value"</c>, <c>"ondrag"</c>, <c>"originX"</c>, <c>"z"</c>, <c>"all"</c>, <c>"buildPath"</c>, <c>"batch"</c>, <c>"name"</c>, <c>"globalScaleRatio"</c>, <c>"onmousewheel"</c>, <c>"skewX"</c>, <c>"textConfig"</c>, <c>"ignoreHostSilent"</c>, <c>"onmouseup"</c>, <c>"rotation"</c>, <c>"zlevel"</c>, <c>"rectHover"</c>, <c>"isGroup"</c>, <c>"oncontextmenu"</c>, <c>"cursor"</c>, <c>"autoBatch"</c>, <c>"silent"</c>, <c>"shape"</c>, <c>"onmousemove"</c>, <c>"scaleX"</c>, <c>"onmousedown"</c>, <c>"scaleY"</c>, <c>"draggable"</c>, <c>"ondragenter"</c>, <c>"segmentIgnoreThreshold"</c>, <c>"ondragend"</c>, <c>"strokeContainThreshold"</c>, <c>"style"</c>, <c>"ondragstart"</c>, <c>"ignoreClip"</c>, <c>"invisible"</c>, <c>"z2"</c> or <c>"onmouseover"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(PathTransition), nameof(Create))]
 public readonly struct PathTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<PathTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct PathTransition : IOptionValue, IJsonOnSerializing, IReada
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static PathTransition Create(ReadOnlySpan<PathTransitionKey?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<PathTransitionKey?> GetEnumerator() => ((IEnumerable<PathTransitionKey?>)(TryGet(out PathTransitionKey?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(PathTransition));
     internal static PathTransition Read(JsonElement json)

@@ -22,10 +22,10 @@ public static class ParallelExample
             LineStyle = new() { Width = 2, Opacity = 0.6 },
             Data =
             [
-                new OptionDataValue?[] { 320, 4100, 120, "Member" },
-                new OptionDataValue?[] { 540, 7800, 260, "Moderator" },
-                new OptionDataValue?[] { 150, 1900, 40, "Member" },
-                new OptionDataValue?[] { 860, 12400, 410, "Owner" },
+                [320, 4100, 120, "Member"],
+                [540, 7800, 260, "Moderator"],
+                [150, 1900, 40, "Member"],
+                [860, 12400, 410, "Owner"],
             ],
         },
     };

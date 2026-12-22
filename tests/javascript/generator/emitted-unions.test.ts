@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { validateEmittedUnions } from '../../../tools/BindingGenerator/src/coverage.ts';
+import { builderElement } from '../../../tools/BindingGenerator/src/emit-csharp.ts';
 import { matches } from '../../../tools/BindingGenerator/src/emit-serializers.ts';
 import type { Shape } from '../../../tools/BindingGenerator/src/generation-model.ts';
 import { baselineGeneration } from './baseline.ts';
@@ -96,5 +97,33 @@ describe('emitted union alternatives', () => {
     // Assert
     expect(constants).toEqual([]);
     expect(files.get('src/BlazorECharts/Values/Generated/GridTooltip.g.cs')).toContain('internal static bool Matches(JsonElement json) => true;');
+  });
+});
+
+describe('collection expressions of unions', () => {
+  const number: Shape = { id: 'type:number', kind: 'number', cs: 'double' };
+  const text: Shape = { id: 'type:string', kind: 'string', cs: 'string' };
+  const array = (id: string, element: Shape): Shape => ({ id, kind: 'array', cs: `${element.cs}?[]`, element });
+  const union = (...alternatives: Shape[]): Shape => ({ ...align, alternatives });
+
+  it('BuilderElement_IsTheElementOfTheOnlyArray', () => {
+    // Act & Assert
+    expect(builderElement(union(number, array('type:numbers', number)))).toBe('double?');
+    expect(builderElement(union(number, text))).toBeUndefined();
+    expect(builderElement(number)).toBeUndefined();
+  });
+
+  it('BuilderElement_WithSeveralArrays_NeedsTheConfiguredOne', () => {
+    // Arrange
+    const several = union(array('type:numbers', number), array('type:texts', text));
+
+    // Act & Assert
+    expect(builderElement(several)).toBeUndefined();
+    expect(builderElement({ ...several, collectionArray: 'type:texts' })).toBe('string?');
+  });
+
+  it('BuilderElement_NeverArray_IsNotBuilt', () => {
+    // Act & Assert
+    expect(builderElement(union(text, array('type:nevers', { id: 'type:never', kind: 'never', cs: 'NeverValue' })))).toBeUndefined();
   });
 });

@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>GraphicEllipseShapeTransitionAlternativeItem</c> or one of <c>"cy"</c>, <c>"rx"</c>, <c>"all"</c>, <c>"ry"</c> or <c>"cx"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(GraphicEllipseShapeTransition), nameof(Create))]
 public readonly struct GraphicEllipseShapeTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<GraphicEllipseShapeTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct GraphicEllipseShapeTransition : IOptionValue, IJsonOnSeri
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static GraphicEllipseShapeTransition Create(ReadOnlySpan<GraphicEllipseShapeTransitionAlternativeItem?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<GraphicEllipseShapeTransitionAlternativeItem?> GetEnumerator() => ((IEnumerable<GraphicEllipseShapeTransitionAlternativeItem?>)(TryGet(out GraphicEllipseShapeTransitionAlternativeItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(GraphicEllipseShapeTransition));
     internal static GraphicEllipseShapeTransition Read(JsonElement json)

@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary><c>OptionArrayLike&lt;DatasetOptionSourceAlternativeItem?></c>, <c>OptionArrayLike&lt;double?></c>, an array of array of <c>OptionDataValue</c>, <c>OptionDictionary&lt;OptionArrayLike&lt;OptionDataValue?>?></c> or an array of <c>OptionDictionary&lt;OptionDataValue?></c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(DatasetOptionSource), nameof(Create))]
 public readonly struct DatasetOptionSource : IOptionValue, IJsonOnSerializing, IReadableOptionValue<DatasetOptionSource>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -128,6 +129,10 @@ public readonly struct DatasetOptionSource : IOptionValue, IJsonOnSerializing, I
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static DatasetOptionSource Create(ReadOnlySpan<OptionDataValue?[]?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<OptionDataValue?[]?> GetEnumerator() => ((IEnumerable<OptionDataValue?[]?>)(TryGet(out OptionDataValue?[]?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(DatasetOptionSource));
     internal static DatasetOptionSource Read(JsonElement json)

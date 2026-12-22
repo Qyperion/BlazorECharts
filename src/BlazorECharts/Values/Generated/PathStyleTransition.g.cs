@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>PathStyleTransitionKey</c> or one of <c>"strokePercent"</c>, <c>"lineWidth"</c>, <c>"opacity"</c>, <c>"strokeNoScale"</c>, <c>"strokeFirst"</c>, <c>"fill"</c>, <c>"lineDashOffset"</c>, <c>"blend"</c>, <c>"stroke"</c>, <c>"strokeOpacity"</c>, <c>"all"</c>, <c>"decal"</c>, <c>"lineDash"</c>, <c>"shadowColor"</c>, <c>"fillOpacity"</c>, <c>"shadowBlur"</c>, <c>"shadowOffsetX"</c>, <c>"shadowOffsetY"</c>, <c>"lineJoin"</c>, <c>"lineCap"</c> or <c>"miterLimit"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(PathStyleTransition), nameof(Create))]
 public readonly struct PathStyleTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<PathStyleTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct PathStyleTransition : IOptionValue, IJsonOnSerializing, I
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static PathStyleTransition Create(ReadOnlySpan<PathStyleTransitionKey?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<PathStyleTransitionKey?> GetEnumerator() => ((IEnumerable<PathStyleTransitionKey?>)(TryGet(out PathStyleTransitionKey?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(PathStyleTransition));
     internal static PathStyleTransition Read(JsonElement json)

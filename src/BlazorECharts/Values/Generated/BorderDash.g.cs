@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of number or <c>false</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(BorderDash), nameof(Create))]
 public readonly struct BorderDash : IOptionValue, IJsonOnSerializing, IReadableOptionValue<BorderDash>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -65,6 +66,10 @@ public readonly struct BorderDash : IOptionValue, IJsonOnSerializing, IReadableO
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static BorderDash Create(ReadOnlySpan<double?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<double?> GetEnumerator() => ((IEnumerable<double?>)(TryGet(out double?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(BorderDash));
     internal static BorderDash Read(JsonElement json)

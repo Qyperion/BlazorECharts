@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary><c>DecalObject</c>, an array of <c>DecalObject</c> or <c>OptionDictionary&lt;DecalObject?></c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(VisualMapDecalChannel), nameof(Create))]
 public readonly struct VisualMapDecalChannel : IOptionValue, IJsonOnSerializing, IReadableOptionValue<VisualMapDecalChannel>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -88,6 +89,10 @@ public readonly struct VisualMapDecalChannel : IOptionValue, IJsonOnSerializing,
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static VisualMapDecalChannel Create(ReadOnlySpan<DecalObject?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<DecalObject?> GetEnumerator() => ((IEnumerable<DecalObject?>)(TryGet(out DecalObject?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(VisualMapDecalChannel));
     internal static VisualMapDecalChannel Read(JsonElement json)

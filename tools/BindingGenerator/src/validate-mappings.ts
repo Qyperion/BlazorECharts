@@ -242,6 +242,16 @@ export function csharpConfigurationErrors(schema: ApiSchema, config: MappingOver
       errors.push(`Incomplete member remark: ${member}`);
   }
 
+  const flattened = (id: string): string[] => types.get(id)?.kind === 'union' ? types.get(id)!.alternatives!.flatMap(flattened) : [id];
+  for (const c of config.collectionArrays ?? []) {
+    const arrays = types.get(c.typeId)?.kind === 'union' ? flattened(c.typeId).filter(a => types.get(a)?.kind === 'array') : [];
+    if (arrays.length < 2 || !arrays.includes(c.arrayTypeId))
+      errors.push(`Stale collection array: ${c.typeId}`);
+
+    if (!c.reason?.trim())
+      errors.push(`Missing reason of collection array: ${c.typeId}`);
+  }
+
   for (const id of config.specializeGenerics ?? []) {
     if (!types.get(id)?.typeParameters?.length)
       errors.push(`Stale generic target: ${id}`);

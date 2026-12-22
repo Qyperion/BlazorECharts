@@ -53,7 +53,7 @@ public static class CalendarHeatmapScenario
                 CoordinateSystem = "calendar",
                 CalendarIndex = index,
                 Data = [.. counts.Where(day => day.Key.Year == year)
-                    .Select(day => (HeatmapSeriesOptionDataItem?)new OptionDataValue?[] { Format(day.Key), day.Value })],
+                    .Select(day => (HeatmapSeriesOptionDataItem?)[Format(day.Key), day.Value])],
             })],
         };
         return options;

@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>A number or an array of number.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(BorderRadius), nameof(Create))]
 public readonly struct BorderRadius : IOptionValue, IJsonOnSerializing, IReadableOptionValue<BorderRadius>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -64,6 +65,10 @@ public readonly struct BorderRadius : IOptionValue, IJsonOnSerializing, IReadabl
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static BorderRadius Create(ReadOnlySpan<double?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<double?> GetEnumerator() => ((IEnumerable<double?>)(TryGet(out double?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(BorderRadius));
     internal static BorderRadius Read(JsonElement json)

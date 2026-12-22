@@ -1924,7 +1924,7 @@
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudNumberOrNumbers.g.cs",
-      "sha256": "34cceb3e4bd57c94c108882cb5c90351c295b315f4fd17ede6cefcdefe15a776"
+      "sha256": "725d1fc2a440f41ca17a4de25dced4fc71a82d3b3d02c91cdd811d5b150b5423"
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudShape.g.cs",
@@ -1944,7 +1944,7 @@
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudLineType.g.cs",
-      "sha256": "48625babd1715c976b8dbe440ca60e8fef8b1edbfcf336f6b76fe9801e782e0b"
+      "sha256": "7d94421ea5671be653c9d64fb9bc90f20d4bd42a0839eb880d46eb5b652e4617"
     },
     {
       "file": "src/BlazorECharts.WordCloud/Options/Generated/WordCloudDataTooltip.g.cs",

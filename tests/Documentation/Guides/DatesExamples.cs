@@ -21,8 +21,8 @@ internal static class DatesExamples
                 Data =
                 [
                     // Instants: written in UTC, the same moment on every machine.
-                    new OptionDataValue?[] { new DateTimeOffset(2026, 10, 19, 8, 30, 0, TimeSpan.FromHours(2)), 12 },
-                    new OptionDataValue?[] { DateTime.SpecifyKind(fromDatabase, DateTimeKind.Utc), 15 },
+                    [new DateTimeOffset(2026, 10, 19, 8, 30, 0, TimeSpan.FromHours(2)), 12],
+                    [DateTime.SpecifyKind(fromDatabase, DateTimeKind.Utc), 15],
                 ],
             },
         };

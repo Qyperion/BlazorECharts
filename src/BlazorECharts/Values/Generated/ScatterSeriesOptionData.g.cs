@@ -65,10 +65,10 @@ public readonly struct ScatterSeriesOptionData : IOptionValue, IJsonOnSerializin
         value = default;
         return false;
     }
-    /// <summary>Creates the item array of a collection expression.</summary>
+    /// <summary>Creates the array alternative of a collection expression.</summary>
     public static ScatterSeriesOptionData Create(ReadOnlySpan<ScatterSeriesOptionDataItem?> values) => From(values.ToArray());
-    /// <summary>Enumerates the item array. The typed-array alternative has no items: read it with <c>TryGet</c>.</summary>
-    public IEnumerator<ScatterSeriesOptionDataItem?> GetEnumerator() => ((IEnumerable<ScatterSeriesOptionDataItem?>)(TryGet(out ScatterSeriesOptionDataItem?[]? items) ? items : throw new InvalidOperationException("The typed-array alternative has no items; read it with TryGet."))).GetEnumerator();
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<ScatterSeriesOptionDataItem?> GetEnumerator() => ((IEnumerable<ScatterSeriesOptionDataItem?>)(TryGet(out ScatterSeriesOptionDataItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(ScatterSeriesOptionData));
     internal static ScatterSeriesOptionData Read(JsonElement json)

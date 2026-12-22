@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary><c>RadarSeriesDataItemOption</c> or an array of <c>OptionDataValue</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(RadarSeriesOptionDataItem), nameof(Create))]
 public readonly struct RadarSeriesOptionDataItem : IOptionValue, IJsonOnSerializing, IReadableOptionValue<RadarSeriesOptionDataItem>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -66,6 +67,10 @@ public readonly struct RadarSeriesOptionDataItem : IOptionValue, IJsonOnSerializ
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static RadarSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValue?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<OptionDataValue?> GetEnumerator() => ((IEnumerable<OptionDataValue?>)(TryGet(out OptionDataValue?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(RadarSeriesOptionDataItem));
     internal static RadarSeriesOptionDataItem Read(JsonElement json)

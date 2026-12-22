@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>NumberOrString</c> or <c>"center"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(ElementTextConfigOrigin), nameof(Create))]
 public readonly struct ElementTextConfigOrigin : IOptionValue, IJsonOnSerializing, IReadableOptionValue<ElementTextConfigOrigin>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct ElementTextConfigOrigin : IOptionValue, IJsonOnSerializin
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static ElementTextConfigOrigin Create(ReadOnlySpan<NumberOrString?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<NumberOrString?> GetEnumerator() => ((IEnumerable<NumberOrString?>)(TryGet(out NumberOrString?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(ElementTextConfigOrigin));
     internal static ElementTextConfigOrigin Read(JsonElement json)

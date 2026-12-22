@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>NumberOrString</c> or one of <c>"insideBottomLeft"</c>, <c>"top"</c>, <c>"insideBottom"</c>, <c>"insideLeft"</c>, <c>"bottom"</c>, <c>"left"</c>, <c>"insideBottomRight"</c>, <c>"insideTop"</c>, <c>"right"</c>, <c>"insideRight"</c>, <c>"insideTopLeft"</c>, <c>"inside"</c> or <c>"insideTopRight"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(TextPosition), nameof(Create))]
 public readonly struct TextPosition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<TextPosition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct TextPosition : IOptionValue, IJsonOnSerializing, IReadabl
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static TextPosition Create(ReadOnlySpan<NumberOrString?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<NumberOrString?> GetEnumerator() => ((IEnumerable<NumberOrString?>)(TryGet(out NumberOrString?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(TextPosition));
     internal static TextPosition Read(JsonElement json)

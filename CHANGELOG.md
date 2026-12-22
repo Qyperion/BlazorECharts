@@ -10,6 +10,10 @@ file at the release tag.
   `net11.0`. The earlier patches bring `Microsoft.Extensions.Validation` with a known vulnerability,
   [GHSA-rqwp-67g9-2w53](https://github.com/advisories/GHSA-rqwp-67g9-2w53). An application that pins
   an older patch raises its own reference.
+- A union with an array alternative takes a collection expression: `SymbolSize = [12, 24]`,
+  `Position = ["50%", -8]`, `DashArrayX = [1, 0]`, and a data item is a row, `Data = [[1, 320], [2, 410]]`.
+  Until now it needed an explicit array such as `new double?[] { 12, 24 }`. `dataset.source` builds
+  rows of values. Such a value is enumerable; one that holds another alternative throws.
 - `EChart` reports a failed update once. Until now options that could not be serialized, such as a
   `NaN` in the data, were tried again on every render: with an `OnError` handler of the page, which
   renders the page, the error repeated without end and blocked the circuit or the browser.

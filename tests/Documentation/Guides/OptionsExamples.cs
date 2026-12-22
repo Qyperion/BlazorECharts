@@ -83,6 +83,20 @@ internal static class OptionsExamples
         return options;
     }
 
+    internal static LineSeriesOption UnionArrays()
+    {
+        // snippet: Guides.Options.UnionArrays
+        var series = new LineSeriesOption
+        {
+            SymbolSize = [12, 24],
+            Label = new() { Show = true, Position = ["50%", -8] },
+            LineStyle = new() { Type = [6, 3] },
+            Data = [[1, 320], [2, 410], new LineDataItemOption { Name = "Peak", Value = [3, 520] }],
+        };
+        // endsnippet
+        return series;
+    }
+
     internal static ChartOptions Spread(IReadOnlyList<string> palette, IReadOnlyList<string> dimensions)
     {
         // snippet: Guides.Options.Spread
@@ -202,12 +216,12 @@ internal static class OptionsExamples
         {
             Dataset = new DatasetOption
             {
-                Source = new OptionDataValue?[][]
-                {
+                Source =
+                [
                     ["Product", "2025", "2026"],
                     ["Tea", 43.3, 85.8],
                     ["Coffee", 83.1, 73.4],
-                },
+                ],
             },
             XAxis = new XAxisCategoryOption(),
             YAxis = new YAxisValueOption(),

@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>SelectorAlternativeItem</c> or one of <c>false</c> or <c>true</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(Selector), nameof(Create))]
 public readonly struct Selector : IOptionValue, IJsonOnSerializing, IReadableOptionValue<Selector>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -65,6 +66,10 @@ public readonly struct Selector : IOptionValue, IJsonOnSerializing, IReadableOpt
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static Selector Create(ReadOnlySpan<SelectorAlternativeItem?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<SelectorAlternativeItem?> GetEnumerator() => ((IEnumerable<SelectorAlternativeItem?>)(TryGet(out SelectorAlternativeItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(Selector));
     internal static Selector Read(JsonElement json)

@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>A number, <c>PieDataItemOption</c>, an array of <c>OptionDataValueNumeric</c> or <c>"-"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(PieSeriesOptionDataItem), nameof(Create))]
 public readonly struct PieSeriesOptionDataItem : IOptionValue, IJsonOnSerializing, IReadableOptionValue<PieSeriesOptionDataItem>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -109,6 +110,10 @@ public readonly struct PieSeriesOptionDataItem : IOptionValue, IJsonOnSerializin
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static PieSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<OptionDataValueNumeric?> GetEnumerator() => ((IEnumerable<OptionDataValueNumeric?>)(TryGet(out OptionDataValueNumeric?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(PieSeriesOptionDataItem));
     internal static PieSeriesOptionDataItem Read(JsonElement json)

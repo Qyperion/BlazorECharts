@@ -10,10 +10,10 @@ public static class AxisVariantsExample
         var random = SyntheticData.Random(31);
 
         // Reply times in minutes: most replies come within an hour, a few take half a day.
-        ScatterSeriesOptionDataItem?[] replies = [.. Enumerable.Range(0, 49).Select(index => (ScatterSeriesOptionDataItem?)new OptionDataValue?[]
-        {
+        ScatterSeriesOptionDataItem?[] replies = [.. Enumerable.Range(0, 49).Select(index => (ScatterSeriesOptionDataItem?)
+        [
             SyntheticData.Weekdays[index % 7], index % 11 == 5 ? random.Between(620, 720) : random.Between(2, 55),
-        })];
+        ])];
         return new()
         {
             Title = new TitleOption { Text = "Log scale, two value axes, an axis break and jitter", Left = "center" },

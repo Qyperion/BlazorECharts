@@ -35256,6 +35256,23 @@
         "canonicalTypeId": "type:b89b98161d53280865541ff6",
         "reason": "The magicType bar option repeats the series coord union of another bundle declaration; its alternatives (OptionDataValue, OptionDataValue[], OptionDataValue | OptionDataValue[]) are copies too, so the same CoordinateSystemDataCoord."
       }
+    ],
+    "collectionArrays": [
+      {
+        "typeId": "type:b89b98161d53280865541ff6",
+        "arrayTypeId": "type:8b6f825d1b09561920226ac1",
+        "reason": "The elements of (value | value[])[] accept everything that the flat array accepts, so [2, 3] and [[1, 2], 3] both build it and write the same JSON as the flat array would."
+      },
+      {
+        "typeId": "type:4ee67bec625958b49228b5dd",
+        "arrayTypeId": "type:e5885a31686576282c8776ab",
+        "reason": "ECharts 6.1.0 lib/component/marker/MarkLineView.js:255-256 turns a value that is not an array into [value, value]: a flat array has the offset of the start and of the end symbol. The nested form gives each symbol its own [x, y]."
+      },
+      {
+        "typeId": "type:9debaba617959d98febaeb1d",
+        "arrayTypeId": "type:a05b39ecfbd65314b69236b4",
+        "reason": "Rows of values are the main form of dataset.source in echarts-doc; rows of objects are OptionDictionary values, which no literal of a collection expression builds without their constructor."
+      }
     ]
   },
   "eventActions": [

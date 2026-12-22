@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>A string, an array of string or <c>TimeAxisLabelFormatterOptionAlternativeDayAlternative</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(TimeAxisLabelFormatterOptionAlternativeDay), nameof(Create))]
 public readonly struct TimeAxisLabelFormatterOptionAlternativeDay : IOptionValue, IJsonOnSerializing, IReadableOptionValue<TimeAxisLabelFormatterOptionAlternativeDay>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -88,6 +89,10 @@ public readonly struct TimeAxisLabelFormatterOptionAlternativeDay : IOptionValue
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static TimeAxisLabelFormatterOptionAlternativeDay Create(ReadOnlySpan<string?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<string?> GetEnumerator() => ((IEnumerable<string?>)(TryGet(out string?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(TimeAxisLabelFormatterOptionAlternativeDay));
     internal static TimeAxisLabelFormatterOptionAlternativeDay Read(JsonElement json)

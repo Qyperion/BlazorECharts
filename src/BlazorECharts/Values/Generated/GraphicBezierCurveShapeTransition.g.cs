@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>GraphicBezierCurveShapeTransitionAlternativeItem</c> or one of <c>"percent"</c>, <c>"x1"</c>, <c>"y2"</c>, <c>"cpy1"</c>, <c>"y1"</c>, <c>"cpx1"</c>, <c>"cpy2"</c>, <c>"all"</c>, <c>"x2"</c> or <c>"cpx2"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(GraphicBezierCurveShapeTransition), nameof(Create))]
 public readonly struct GraphicBezierCurveShapeTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<GraphicBezierCurveShapeTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct GraphicBezierCurveShapeTransition : IOptionValue, IJsonOn
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static GraphicBezierCurveShapeTransition Create(ReadOnlySpan<GraphicBezierCurveShapeTransitionAlternativeItem?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<GraphicBezierCurveShapeTransitionAlternativeItem?> GetEnumerator() => ((IEnumerable<GraphicBezierCurveShapeTransitionAlternativeItem?>)(TryGet(out GraphicBezierCurveShapeTransitionAlternativeItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(GraphicBezierCurveShapeTransition));
     internal static GraphicBezierCurveShapeTransition Read(JsonElement json)

@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>A number or an array of <c>OneOrMany&lt;double?></c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(DecalDashArrayX), nameof(Create))]
 public readonly struct DecalDashArrayX : IOptionValue, IJsonOnSerializing, IReadableOptionValue<DecalDashArrayX>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -68,6 +69,10 @@ public readonly struct DecalDashArrayX : IOptionValue, IJsonOnSerializing, IRead
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static DecalDashArrayX Create(ReadOnlySpan<OneOrMany<double?>?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<OneOrMany<double?>?> GetEnumerator() => ((IEnumerable<OneOrMany<double?>?>)(TryGet(out OneOrMany<double?>?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(DecalDashArrayX));
     internal static DecalDashArrayX Read(JsonElement json)

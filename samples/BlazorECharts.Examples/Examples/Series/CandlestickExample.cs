@@ -20,5 +20,5 @@ public static class CandlestickExample
     };
 
     private static CandlestickSeriesOptionDataItem Day(double open, double close, double low, double high) =>
-        new OptionDataValue?[] { open, close, low, high };
+        [open, close, low, high];
 }

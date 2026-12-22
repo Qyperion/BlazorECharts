@@ -57,6 +57,9 @@ export interface CSharpConfiguration {
   /** A union that duplicates another from a different bundle declaration whose alternatives are copies too: one C# type. */
   unionTwins?: { typeId: string; canonicalTypeId: string; reason: string }[];
 
+  /** The array that a collection expression builds for a union with several array alternatives; one with a single array needs no entry. */
+  collectionArrays?: { typeId: string; arrayTypeId: string; reason: string }[];
+
   /** A global helper type that duplicates a generated option model from another bundle declaration. */
   globalTypeTwins?: GlobalTypeTwin[];
 }
@@ -104,6 +107,9 @@ export interface Shape {
 
   /** The struct of `X | X[]` whose union element X has a scalar alternative: it converts each alternative, X and X?[] in one step. */
   struct?: string;
+
+  /** The array alternative from csharp.collectionArrays that a collection expression builds. */
+  collectionArray?: string;
 
   initialValues?: Record<string, string>;
 

@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>A number, an array of number or a browser callback (<c>JsFunction&lt;SymbolSizeAlternativeSignature></c>).</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(SymbolSize), nameof(Create))]
 public readonly struct SymbolSize : IOptionValue, IJsonOnSerializing, IReadableOptionValue<SymbolSize>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -79,6 +80,10 @@ public readonly struct SymbolSize : IOptionValue, IJsonOnSerializing, IReadableO
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static SymbolSize Create(ReadOnlySpan<double?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<double?> GetEnumerator() => ((IEnumerable<double?>)(TryGet(out double?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(SymbolSize));
     internal static SymbolSize Read(JsonElement json)

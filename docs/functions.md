@@ -114,7 +114,7 @@ var series = new CustomSeriesOption
         },
     },
     // Category index, start and end of each range.
-    Data = [new OptionDataValue?[] { 0, 8, 17 }, new OptionDataValue?[] { 1, 10, 22 }],
+    Data = [[0, 8, 17], [1, 10, 22]],
 };
 ```
 
@@ -141,7 +141,7 @@ register it once per page and set `RenderItem` to that name:
 await runtime.RegisterCustomSeriesAsync("progressRing",
     JsFunction.Module<CustomRenderItemSignature>("js/chart-callbacks.js", "progressRing"));
 
-var series = new CustomSeriesOption { RenderItem = "progressRing", Data = [new OptionDataValue?[] { 1, 1, 0.82 }] };
+var series = new CustomSeriesOption { RenderItem = "progressRing", Data = [[1, 1, 0.82]] };
 ```
 
 ## Functions in snapshots

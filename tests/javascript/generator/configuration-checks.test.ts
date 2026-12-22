@@ -50,6 +50,26 @@ it('VariantDefaults_NameAVariantModelAnAllowedCaseAndAReason', () => {
   ]);
 });
 
+it('CollectionArrays_NameOneOfSeveralArraysOfAUnionWithAReason', () => {
+  // Arrange
+  const config = overrides().csharp;
+  const valid = config.collectionArrays[0];
+
+  // Act
+  config.collectionArrays.push(
+    { ...valid, reason: ' ' },
+    { ...valid, arrayTypeId: 'type:000000000000000000000000' },
+    { ...valid, typeId: 'type:000000000000000000000000' }
+  );
+
+  // Assert
+  expect(csharpConfigurationErrors(schema, config)).toEqual([
+    `Missing reason of collection array: ${valid.typeId}`,
+    `Stale collection array: ${valid.typeId}`,
+    'Stale collection array: type:000000000000000000000000',
+  ]);
+});
+
 it('MemberRemarks_NameADeclaredMemberOnceWithTextAndAReason', () => {
   // Arrange
   const config = overrides().csharp;

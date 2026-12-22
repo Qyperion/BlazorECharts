@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>A browser callback (<c>JsFunction&lt;TooltipPositionCallback></c>), <c>ComponentTooltipPositionAlternative</c>, an array of <c>NumberOrString</c> or one of <c>"top"</c>, <c>"bottom"</c>, <c>"left"</c>, <c>"right"</c> or <c>"inside"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(ComponentTooltipPosition), nameof(Create))]
 public readonly struct ComponentTooltipPosition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<ComponentTooltipPosition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -104,6 +105,10 @@ public readonly struct ComponentTooltipPosition : IOptionValue, IJsonOnSerializi
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static ComponentTooltipPosition Create(ReadOnlySpan<NumberOrString?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<NumberOrString?> GetEnumerator() => ((IEnumerable<NumberOrString?>)(TryGet(out NumberOrString?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(ComponentTooltipPosition));
     internal static ComponentTooltipPosition Read(JsonElement json)

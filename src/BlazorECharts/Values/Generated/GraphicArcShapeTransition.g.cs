@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>GraphicArcShapeTransitionAlternativeItem</c> or one of <c>"clockwise"</c>, <c>"cy"</c>, <c>"all"</c>, <c>"startAngle"</c>, <c>"cx"</c>, <c>"endAngle"</c> or <c>"r"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(GraphicArcShapeTransition), nameof(Create))]
 public readonly struct GraphicArcShapeTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<GraphicArcShapeTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct GraphicArcShapeTransition : IOptionValue, IJsonOnSerializ
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static GraphicArcShapeTransition Create(ReadOnlySpan<GraphicArcShapeTransitionAlternativeItem?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<GraphicArcShapeTransitionAlternativeItem?> GetEnumerator() => ((IEnumerable<GraphicArcShapeTransitionAlternativeItem?>)(TryGet(out GraphicArcShapeTransitionAlternativeItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(GraphicArcShapeTransition));
     internal static GraphicArcShapeTransition Read(JsonElement json)

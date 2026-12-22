@@ -115,6 +115,23 @@ var options = new ChartOptions
 };
 ```
 
+Other unions take a collection expression for their array alternative, for example `[width, height]`
+of a symbol size, a position in the container or a row of a data item:
+
+<!-- snippet: Guides.Options.UnionArrays -->
+```csharp
+var series = new LineSeriesOption
+{
+    SymbolSize = [12, 24],
+    Label = new() { Show = true, Position = ["50%", -8] },
+    LineStyle = new() { Type = [6, 3] },
+    Data = [[1, 320], [2, 410], new LineDataItemOption { Name = "Peak", Value = [3, 520] }],
+};
+```
+
+The expression builds the array of the union. `dataset.source` accepts several arrays: an expression
+builds rows of values, and rows of objects are an explicit `OptionDictionary<OptionDataValue?>?[]`.
+
 A spread converts every element to the item type, so a sequence of strings fills the palette and
 a sequence of axes fills `parallelAxis` without a cast:
 
@@ -302,12 +319,12 @@ var options = new ChartOptions
 {
     Dataset = new DatasetOption
     {
-        Source = new OptionDataValue?[][]
-        {
+        Source =
+        [
             ["Product", "2025", "2026"],
             ["Tea", 43.3, 85.8],
             ["Coffee", 83.1, 73.4],
-        },
+        ],
     },
     XAxis = new XAxisCategoryOption(),
     YAxis = new YAxisValueOption(),
@@ -356,8 +373,8 @@ var options = new ChartOptions
         Data =
         [
             // Instants: written in UTC, the same moment on every machine.
-            new OptionDataValue?[] { new DateTimeOffset(2026, 10, 19, 8, 30, 0, TimeSpan.FromHours(2)), 12 },
-            new OptionDataValue?[] { DateTime.SpecifyKind(fromDatabase, DateTimeKind.Utc), 15 },
+            [new DateTimeOffset(2026, 10, 19, 8, 30, 0, TimeSpan.FromHours(2)), 12],
+            [DateTime.SpecifyKind(fromDatabase, DateTimeKind.Utc), 15],
         ],
     },
 };

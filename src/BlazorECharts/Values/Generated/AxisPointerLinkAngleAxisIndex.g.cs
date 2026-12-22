@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of number or <c>"all"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(AxisPointerLinkAngleAxisIndex), nameof(Create))]
 public readonly struct AxisPointerLinkAngleAxisIndex : IOptionValue, IJsonOnSerializing, IReadableOptionValue<AxisPointerLinkAngleAxisIndex>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct AxisPointerLinkAngleAxisIndex : IOptionValue, IJsonOnSeri
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static AxisPointerLinkAngleAxisIndex Create(ReadOnlySpan<double?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<double?> GetEnumerator() => ((IEnumerable<double?>)(TryGet(out double?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(AxisPointerLinkAngleAxisIndex));
     internal static AxisPointerLinkAngleAxisIndex Read(JsonElement json)

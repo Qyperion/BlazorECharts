@@ -9,6 +9,7 @@ using BlazorECharts.Values;
 namespace BlazorECharts.WordCloud;
 
 /// <summary>Exact source alternatives: double | double[].</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(WordCloudNumberOrNumbers), nameof(Create))]
 public readonly struct WordCloudNumberOrNumbers : IOptionValue, IJsonOnSerializing
 {
     private readonly object? _value;
@@ -48,6 +49,10 @@ public readonly struct WordCloudNumberOrNumbers : IOptionValue, IJsonOnSerializi
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static WordCloudNumberOrNumbers Create(ReadOnlySpan<double> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<double> GetEnumerator() => ((IEnumerable<double>)(TryGet(out double[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
     internal static bool Matches(JsonElement json) => (json.ValueKind == JsonValueKind.Number) || ((json.ValueKind == JsonValueKind.Array && json.EnumerateArray().All(item0 => item0.ValueKind == JsonValueKind.Number)));
     internal static WordCloudNumberOrNumbers Read(JsonElement json)
     {

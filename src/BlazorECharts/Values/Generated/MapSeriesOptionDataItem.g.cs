@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>A number, an array of <c>OptionDataValueNumeric</c>, <c>MapDataItemOption</c> or <c>"-"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(MapSeriesOptionDataItem), nameof(Create))]
 public readonly struct MapSeriesOptionDataItem : IOptionValue, IJsonOnSerializing, IReadableOptionValue<MapSeriesOptionDataItem>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -109,6 +110,10 @@ public readonly struct MapSeriesOptionDataItem : IOptionValue, IJsonOnSerializin
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static MapSeriesOptionDataItem Create(ReadOnlySpan<OptionDataValueNumeric?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<OptionDataValueNumeric?> GetEnumerator() => ((IEnumerable<OptionDataValueNumeric?>)(TryGet(out OptionDataValueNumeric?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(MapSeriesOptionDataItem));
     internal static MapSeriesOptionDataItem Read(JsonElement json)

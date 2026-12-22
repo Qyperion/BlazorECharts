@@ -15,6 +15,7 @@ using static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;
 namespace BlazorECharts.Values;
 
 /// <summary>An array of <c>GraphicImageOptionTransitionAlternativeItem</c> or one of <c>"progressive"</c>, <c>"ignoreCoarsePointer"</c>, <c>"textContent"</c>, <c>"ignore"</c>, <c>"culling"</c>, <c>"drift"</c>, <c>"anchorX"</c>, <c>"clipPath"</c>, <c>"extra"</c>, <c>"anchorY"</c>, <c>"x"</c>, <c>"onmouseout"</c>, <c>"skewY"</c>, <c>"ondragover"</c>, <c>"incremental"</c>, <c>"onload"</c>, <c>"anid"</c>, <c>"originY"</c>, <c>"y"</c>, <c>"ondblclick"</c>, <c>"ondragleave"</c>, <c>"onclick"</c>, <c>"ondrop"</c>, <c>"ondrag"</c>, <c>"originX"</c>, <c>"z"</c>, <c>"all"</c>, <c>"batch"</c>, <c>"name"</c>, <c>"globalScaleRatio"</c>, <c>"onmousewheel"</c>, <c>"skewX"</c>, <c>"textConfig"</c>, <c>"ignoreHostSilent"</c>, <c>"onmouseup"</c>, <c>"rotation"</c>, <c>"zlevel"</c>, <c>"rectHover"</c>, <c>"isGroup"</c>, <c>"oncontextmenu"</c>, <c>"cursor"</c>, <c>"silent"</c>, <c>"onmousemove"</c>, <c>"scaleX"</c>, <c>"onmousedown"</c>, <c>"scaleY"</c>, <c>"draggable"</c>, <c>"ondragenter"</c>, <c>"ondragend"</c>, <c>"style"</c>, <c>"ondragstart"</c>, <c>"ignoreClip"</c>, <c>"invisible"</c>, <c>"z2"</c> or <c>"onmouseover"</c>.</summary>
+[System.Runtime.CompilerServices.CollectionBuilder(typeof(GraphicImageOptionTransition), nameof(Create))]
 public readonly struct GraphicImageOptionTransition : IOptionValue, IJsonOnSerializing, IReadableOptionValue<GraphicImageOptionTransition>, IScalarOptionValue
 {
     private readonly object? _value;
@@ -67,6 +68,10 @@ public readonly struct GraphicImageOptionTransition : IOptionValue, IJsonOnSeria
         value = default;
         return false;
     }
+    /// <summary>Creates the array alternative of a collection expression.</summary>
+    public static GraphicImageOptionTransition Create(ReadOnlySpan<GraphicImageOptionTransitionAlternativeItem?> values) => From(values.ToArray());
+    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>
+    public IEnumerator<GraphicImageOptionTransitionAlternativeItem?> GetEnumerator() => ((IEnumerable<GraphicImageOptionTransitionAlternativeItem?>)(TryGet(out GraphicImageOptionTransitionAlternativeItem?[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();
 
     void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(GraphicImageOptionTransition));
     internal static GraphicImageOptionTransition Read(JsonElement json)

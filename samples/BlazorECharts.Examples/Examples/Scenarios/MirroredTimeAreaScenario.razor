@@ -85,10 +85,10 @@
     {
         var random = SyntheticData.Random(seed);
         var first = new DateOnly(2024, 1, 1);
-        return [.. Enumerable.Range(0, 30).Select(month => (LineSeriesOptionDataItem?)new OptionDataValue?[]
-        {
+        return [.. Enumerable.Range(0, 30).Select(month => (LineSeriesOptionDataItem?)
+        [
             first.AddMonths(month).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
             sign * Math.Round(random.Between(80, 400) + 60 * Math.Sin(month / 3.0)),
-        })];
+        ])];
     }
 }

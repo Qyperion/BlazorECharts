@@ -426,6 +426,10 @@ export function generate(
           // A never alternative (string & callback intersections) cannot be constructed; it goes when another remains.
           const possible = alternatives.filter(a => a.kind !== 'never');
           shape.alternatives = possible.length ? possible : alternatives;
+          const collection = config.collectionArrays?.find(c => c.typeId === id);
+          if (collection)
+            shape.collectionArray = collection.arrayTypeId;
+
           break;
         }
         case 'tuple': {
@@ -1023,6 +1027,7 @@ export function generate(
   const warnings = [
     ...config.names.filter(n => !emittedNames.has(n.name)).map(n => `UNUSED_CSHARP_NAME ${n.name} ${n.typeId}`),
     ...config.defaults.filter(d => !usedDefaults.has(d)).map(d => `UNUSED_CSHARP_DEFAULT ${d.typeId}/${d.property}`),
+    ...(config.collectionArrays ?? []).filter(c => shapes.get(c.typeId)?.collectionArray !== c.arrayTypeId).map(c => `UNUSED_CSHARP_COLLECTION_ARRAY ${c.typeId}`),
     ...(config.variantDefaults ?? []).filter(d => !usedVariantDefaults.has(d)).map(d => `UNUSED_CSHARP_VARIANT_DEFAULT ${d.typeId}`),
     ...scope.warnings,
   ];
@@ -1307,12 +1312,17 @@ function emitManyStruct(shape: Shape): string {
     + `    void IJsonOnSerializing.OnSerializing() => throw new NestedOptionValueException(typeof(${name}));\n}\n`;
 }
 
-/** The element of a series data union of an item array and a typed array (scatter, lines): a collection expression builds the item array. */
+/**
+ * The element of the array alternative that a collection expression builds: the only array of a union, or the one that
+ * csharp.collectionArrays chooses among several.
+ */
 export const builderElement = (shape: Shape) => {
-  const arrays = shape.kind === 'union' ? shape.alternatives!.filter(a => a.kind === 'array') : [];
-  return arrays.length === 1 && shape.alternatives!.every(a => a.kind === 'array' || a.kind === 'arraylike')
-    ? nullable(arrays[0].element!)
-    : undefined;
+  const chosen = shape.collectionArray && shape.alternatives!.find(a => a.id === shape.collectionArray);
+  if (chosen)
+    return nullable(chosen.element!);
+
+  const arrays = shape.kind === 'union' ? shape.alternatives!.filter(a => a.kind === 'array' && a.element!.kind !== 'never') : [];
+  return arrays.length === 1 && !shape.alternatives!.some(a => a.kind === 'many') ? nullable(arrays[0].element!) : undefined;
 };
 
 function emitValue(shape: Shape): string {
@@ -1354,9 +1364,9 @@ function emitValue(shape: Shape): string {
         ([cs, ss]) => emitTryGet(cs, ss, models.length > 1 && ss[0].kind === 'model' ? ` && IsModel(json, ${models.indexOf(ss[0])})` : arrays(ss[0]))
       ).join('')
       + modelResolution(models)
-      + (item ? `    /// <summary>Creates the item array of a collection expression.</summary>\n    public static ${name} Create(ReadOnlySpan<${item}> values) => From(values.ToArray());\n`
-        + `    /// <summary>Enumerates the item array. The typed-array alternative has no items: read it with <c>TryGet</c>.</summary>\n`
-        + `    public IEnumerator<${item}> GetEnumerator() => ((IEnumerable<${item}>)(TryGet(out ${item}[]? items) ? items : throw new InvalidOperationException("The typed-array alternative has no items; read it with TryGet."))).GetEnumerator();\n` : '');
+      + (item ? `    /// <summary>Creates the array alternative of a collection expression.</summary>\n    public static ${name} Create(ReadOnlySpan<${item}> values) => From(values.ToArray());\n`
+        + `    /// <summary>Enumerates the array alternative. Throws for every other alternative: read it with <c>TryGet</c>.</summary>\n`
+        + `    public IEnumerator<${item}> GetEnumerator() => ((IEnumerable<${item}>)(TryGet(out ${item}[]? items) ? items : throw new InvalidOperationException("The value is not an array; read it with TryGet."))).GetEnumerator();\n` : '');
   }
 
   return header + usings + 'using System.Diagnostics.CodeAnalysis;\nusing System.Linq;\nusing System.Text.Json.Serialization;\nusing BlazorECharts.Serialization.Generated;\nusing static BlazorECharts.Serialization.Generated.GeneratedOptionMetadata;\n\nnamespace BlazorECharts.Values;\n\n'

@@ -36,7 +36,7 @@ public static class MatrixExample
             CoordinateSystem = "matrix",
             Label = new() { Show = true },
             Data = [.. Messages.SelectMany(
-                (row, y) => row.Select((messages, x) => (HeatmapSeriesOptionDataItem?)new OptionDataValue?[] { x, y, messages }))],
+                (row, y) => row.Select((messages, x) => (HeatmapSeriesOptionDataItem?)[x, y, messages]))],
         },
     };
 
