@@ -4,7 +4,7 @@ Changes of the `Qyperion.BlazorECharts` and `Qyperion.BlazorECharts.WordCloud` p
 are released together with the same version; the release notes of each package link to this
 file at the release tag.
 
-## Unreleased
+## 3.1.0
 
 - The lowest version of `Microsoft.AspNetCore.Components.Web` is 10.0.16 for `net10.0` and 11.0.1 for
   `net11.0`. The earlier patches bring `Microsoft.Extensions.Validation` with a known vulnerability,
