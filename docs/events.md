@@ -6,10 +6,46 @@ documented action has a typed model deriving from `ChartAction`.
 
 ## Subscribe
 
-`SubscribeAsync` attaches a native listener and returns a `ChartSubscription<TEvent>`. No listener exists
-until you subscribe; dispose the subscription when you no longer need it.
+Put an `EChartEvent` inside the chart. It subscribes when the chart is ready and unsubscribes when it
+is removed:
 
 <!-- snippet: Guides.Events.Subscribe -->
+```razor
+<EChart Options="_options" Height="360">
+    <EChartEvent TEvent="ClickEvent" Event="ChartEvents.Click" Handler="e => _selected = e.Name" />
+</EChart>
+<p>@_selected</p>
+
+@code {
+    private readonly ChartOptions _options = new()
+    {
+        XAxis = new XAxisCategoryOption { Data = ["A", "B", "C"] },
+        YAxis = new YAxisValueOption(),
+        Series = new BarSeriesOption { Name = "Votes", Data = [5, 8, 3] },
+    };
+
+    private string? _selected;
+}
+```
+
+- `TEvent` is the payload type of the event: `ClickEvent` for `ChartEvents.Click`, `ZrEvent` for
+  `ZrEvents`. Razor does not infer it for a handler.
+- The handler may be synchronous or return `Task`, and its component renders after each event, as
+  after `@onclick`.
+- `Query` [filters and limits](#filter-and-throttle) the events. A query written in markup with the
+  same content keeps the subscription.
+- A subscription that fails reaches [`OnError`](errors.md#onerror) with the operation `subscribe`.
+
+Other components inside an `EChart` receive its `EChartInstance` as a cascading parameter once the
+chart is ready, so a component of your own can work with the chart around it.
+
+### Subscribe in code
+
+`SubscribeAsync` attaches a native listener and returns a `ChartSubscription<TEvent>`. Use it for a
+chart from `CreateInstanceAsync`, or when code decides what to listen to. No listener exists until
+you subscribe; dispose the subscription when you no longer need it.
+
+<!-- snippet: Guides.Events.SubscribeAsync -->
 ```razor
 @implements IAsyncDisposable
 
@@ -303,7 +339,16 @@ and `triggerWithContext`.
 ## Connected charts
 
 Connected charts share tooltips, highlights, legend selection and data zoom, and can be
-[exported together](export.md#connected-charts).
+[exported together](export.md#connected-charts). Give the components the same `Group`:
+
+<!-- snippet: Guides.Events.Group -->
+```razor
+<EChart Options="Temperature" Height="240" Group="weather" />
+<EChart Options="Rain" Height="240" Group="weather" />
+```
+
+A new `Group` moves the chart to that group, and `null` takes it out. In code, connect the charts
+themselves:
 
 <!-- snippet: Guides.Events.Connect -->
 ```csharp

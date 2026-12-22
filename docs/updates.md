@@ -255,5 +255,33 @@ for both render modes are in the [performance baseline](compatibility/performanc
 
 ## Clearing and loading
 
-`ClearAsync` removes all components and series. `ShowLoadingAsync` and `HideLoadingAsync` show
-the ECharts loading animation; see [chart and runtime API](chart-api.md).
+`ClearAsync` removes all components and series.
+
+`Loading` covers the chart with the ECharts loading animation. It also shows before the first
+options: the chart is created for it, and `OnReady` still follows the first `setOption`. New options
+that arrive together with `Loading="false"` apply before the animation leaves.
+
+<!-- snippet: Guides.Updates.Loading -->
+```razor
+<EChart Options="_options" Height="360" Loading="_options is null" LoadingOptions="@(new() { Text = "Loading…" })" />
+
+@code {
+    private ChartOptions? _options;
+
+    protected override async Task OnInitializedAsync()
+    {
+        double[] votes = await LoadVotesAsync();
+        _options = new()
+        {
+            XAxis = new XAxisCategoryOption { Data = ["A", "B", "C"] },
+            YAxis = new YAxisValueOption(),
+            Series = new BarSeriesOption { Data = [.. votes] },
+        };
+    }
+
+    private static Task<double[]> LoadVotesAsync() => Task.FromResult<double[]>([5, 8, 3]);
+}
+```
+
+`LoadingOptions` sets its text and look. `ShowLoadingAsync` and `HideLoadingAsync` do the same from
+code; `Loading` does not notice them.

@@ -1,4 +1,5 @@
 @using BlazorECharts
+@using BlazorECharts.Events
 @using BlazorECharts.Options
 @using BlazorECharts.Runtime
 @using BlazorECharts.Values
@@ -16,6 +17,14 @@
 <button @onclick="() => _options = Tree(40)">Deep tree</button>
 <button @onclick="ReadTreeAsync">Read tree</button>
 <p data-testid="tree-levels">@_treeLevels</p>
+<button @onclick="() => _pair = true">Mount pair</button>
+<button @onclick="() => _loading = false">Data arrived</button>
+<button @onclick="() => _loading = true">Load again</button>
+<button @onclick="ToggleRenderer">Toggle renderer</button>
+<button @onclick="LeaveGroup">Leave group</button>
+<button @onclick="() => _listens = false">Stop listening</button>
+<p data-testid="clicked">@_clicked</p>
+<p data-testid="pointer">@_pointer</p>
 
 @if (_mounted)
 {
@@ -24,7 +33,51 @@
     </div>
 }
 
+@if (_pair)
+{
+    <EChart Class="pair-first" Width="400" Height="200" Options="_pairOptions" InitOptions="_init" Loading="_loading"
+            LoadingOptions="@(new() { Text = "Wait" })" Group="@_group" OnReady="() => _ready++" OnError="Failed">
+        @if (_listens)
+        {
+            <EChartEvent TEvent="ClickEvent" Event="ChartEvents.Click" Handler="Clicked" Query="@EventQuery.Component("series.bar")" />
+        }
+        <EChartEvent TEvent="ZrEvent" Event="ZrEvents.MouseMove" Handler="e => _pointer = e.OffsetX" Query="@EventQuery.Debounced(TimeSpan.FromMilliseconds(50))" />
+    </EChart>
+    <EChart Class="pair-second" Width="400" Height="200" Options="_second" Group="pair" OnReady="() => _ready++" OnError="Failed" />
+}
+
 @code {
+    private readonly ChartOptions _first = Still(Bars(4, 8, 3));
+    private readonly ChartOptions _second = Still(Bars(1, 2, 3));
+    private bool _pair;
+    private bool _loading = true;
+    private bool _loaded;
+    private bool _listens = true;
+    private string? _group = "pair";
+    private string? _clicked;
+    private double _pointer;
+    private bool _svg;
+    private ChartInitOptions _init = new() { Renderer = "canvas" };
+
+    // The first options arrive with the end of the loading animation.
+    private ChartOptions? _pairOptions => (_loaded |= !_loading) ? _first : null;
+
+    private void ToggleRenderer()
+    {
+        _svg = !_svg;
+        _init = new() { Renderer = _svg ? "svg" : "canvas" };
+    }
+
+    private void LeaveGroup() => _group = null;
+
+    private static ChartOptions Still(ChartOptions options)
+    {
+        options.Animation = false;
+        return options;
+    }
+
+    private void Clicked(ClickEvent e) => _clicked = $"{e.Name} {e.DataIndex}";
+
     private ChartOptions _options = Bars(4, 8, 3);
     private bool _mounted;
     private int _width = 600;

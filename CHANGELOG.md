@@ -19,6 +19,13 @@ file at the release tag.
   documentation, for 6,700 members. Every browser callback signature describes its purpose, parameters
   and result, for example that the `extent` of a `Max` callback is `{ min, max }` of all the data on
   the axis and that the callback returns the bound. The members of the WordCloud models are described too.
+- `EChartEvent` subscribes to an event in markup, inside an `EChart`:
+  `<EChartEvent TEvent="ClickEvent" Event="ChartEvents.Click" Handler="OnClick" />`. It unsubscribes with
+  itself, follows the chart that replaces a failed one, and its handler renders the component. `EChart`
+  takes child content, which receives the `EChartInstance` of a ready chart as a cascading parameter.
+- `EChart.Loading` and `LoadingOptions` show the ECharts loading animation, also before the first options.
+  A recreated chart shows the animation again.
+- `EChart.Group` connects the charts of a page that have the same group.
 - Events can keep the last one of a burst: `EventQuery.WithThrottle(interval, trailing: true)` delivers
   the latest event that an interval held back, and `EventQuery.WithDebounce(delay)` only the last event
   after a pause. `EventQuery.Throttled(interval, trailing)` and `EventQuery.Debounced(delay)` do so without

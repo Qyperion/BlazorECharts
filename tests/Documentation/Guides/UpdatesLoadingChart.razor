@@ -1,0 +1,20 @@
+@* snippet: Guides.Updates.Loading *@
+<EChart Options="_options" Height="360" Loading="_options is null" LoadingOptions="@(new() { Text = "Loading…" })" />
+
+@code {
+    private ChartOptions? _options;
+
+    protected override async Task OnInitializedAsync()
+    {
+        double[] votes = await LoadVotesAsync();
+        _options = new()
+        {
+            XAxis = new XAxisCategoryOption { Data = ["A", "B", "C"] },
+            YAxis = new YAxisValueOption(),
+            Series = new BarSeriesOption { Data = [.. votes] },
+        };
+    }
+
+    private static Task<double[]> LoadVotesAsync() => Task.FromResult<double[]>([5, 8, 3]);
+}
+@* endsnippet *@

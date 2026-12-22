@@ -1,0 +1,9 @@
+@* snippet: Guides.Events.Group *@
+<EChart Options="Temperature" Height="240" Group="weather" />
+<EChart Options="Rain" Height="240" Group="weather" />
+@* endsnippet *@
+
+@code {
+    [Parameter] public ChartOptions? Temperature { get; set; }
+    [Parameter] public ChartOptions? Rain { get; set; }
+}

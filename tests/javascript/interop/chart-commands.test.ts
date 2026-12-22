@@ -21,6 +21,7 @@ function fixture() {
         options: {} as any,
         disposed: false,
         themes: [] as string[],
+        loading: undefined as unknown,
         theme,
         init,
         getOption() {
@@ -31,6 +32,12 @@ function fixture() {
         },
         setTheme(value: string) {
           this.themes.push(value);
+        },
+        showLoading(options: unknown) {
+          this.loading = options;
+        },
+        hideLoading() {
+          this.loading = undefined;
         },
         dispose() {
           this.disposed = true;
@@ -157,6 +164,27 @@ describe('ordered native commands and internal snapshot', () => {
     expect(natives).toHaveLength(1);
     expect(natives[0].themes).toEqual(['dark', 'default']);
     expect(natives[0].disposed).toBe(false);
+  });
+
+  it('LoadingAnimation_ReturnsAfterARecreation_UntilHidden', async () => {
+    // Arrange
+    const { page, natives } = fixture();
+    await page.openFacade('a');
+    const id = page.createChart('a', {} as HTMLElement, null, {})!;
+    page.invokeMethod('a', id, 'showLoading', [{ text: 'Wait' }]);
+
+    // Act
+    page.recreateChart('a', id, { renderer: 'svg' }, null);
+
+    // Assert
+    expect(natives[1].loading).toEqual({ text: 'Wait' });
+
+    // Act
+    page.invokeMethod('a', id, 'hideLoading', []);
+    page.recreateChart('a', id, { renderer: 'canvas' }, null);
+
+    // Assert
+    expect(natives[2].loading).toBeUndefined();
   });
 
   it('RendererChange_RecreatesAndRestoresPrimitiveState', async () => {

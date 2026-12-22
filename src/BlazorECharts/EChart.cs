@@ -38,6 +38,10 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         internal string? AcceptedTheme;
         internal string? AcceptedInit;
         internal bool AcceptedAutoResize;
+        internal string? AcceptedGroup;
+
+        // The JSON of the shown overlay; null while none is shown.
+        internal string? AcceptedLoading;
 
         // The failures that OnError was handling when it rendered the input of this generation.
         internal EChartsError[] Handling = [];
@@ -61,7 +65,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
     private Task? _allocation;
     private bool _rendered;
     private string? _style;
-    private TaskCompletionSource _inputAvailable = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private TaskCompletionSource? _parametersSet;
 
     [Inject] private EChartsRuntime Runtime { get; set; } = default!;
     [Inject] private IServiceProvider ServiceProvider { get; set; } = default!;
@@ -123,6 +127,26 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
     /// automatically; mutations require UpdateAsync.</remarks>
     [Parameter] public ChartOptions? DefaultOptions { get; set; }
 
+    /// <summary>Whether the ECharts loading animation covers the chart, for example while its data loads.</summary>
+    /// <remarks>It also shows before the first <see cref="Options"/>: the chart is created for it, and
+    /// <see cref="OnReady"/> still follows the first options.</remarks>
+    [Parameter] public bool Loading { get; set; }
+
+    /// <summary>The text and look of the <see cref="Loading"/> animation; null uses the ECharts defaults.</summary>
+    [Parameter] public ChartLoadingOptions? LoadingOptions { get; set; }
+
+    /// <summary>The group that the chart joins. Charts of a page with the same group share tooltips, highlights, legend
+    /// selection and data zoom.</summary>
+    /// <remarks>The component connects the group, as <see cref="EChartsRuntime.ConnectAsync(string, CancellationToken)"/>
+    /// does. Null or an empty name leaves the group.</remarks>
+    [Parameter] public string? Group { get; set; }
+
+    /// <summary>Components that belong to the chart, such as <see cref="EChartEvent{TEvent}"/>, rendered after its
+    /// container.</summary>
+    /// <remarks>They receive this component and, while the chart is ready, its <see cref="EChartInstance"/> as cascading
+    /// parameters.</remarks>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
     /// <summary>Content shown inside the container while <see cref="State"/> is <see cref="ChartState.Failed"/>, in
     /// place of the chart that could not be drawn. It receives the failure.</summary>
     [Parameter] public RenderFragment<EChartsError>? FailedContent { get; set; }
@@ -166,6 +190,22 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             builder.AddContent(6, FailedContent, _failure);
 
         builder.CloseElement();
+        if (ChildContent is null)
+            return;
+
+        builder.OpenComponent<CascadingValue<EChart>>(7);
+        builder.AddComponentParameter(8, nameof(CascadingValue<EChart>.Value), this);
+        builder.AddComponentParameter(9, nameof(CascadingValue<EChart>.IsFixed), true);
+        builder.AddComponentParameter(10, nameof(CascadingValue<EChart>.ChildContent), (RenderFragment)BuildChildContent);
+        builder.CloseComponent();
+    }
+
+    private void BuildChildContent(RenderTreeBuilder builder)
+    {
+        builder.OpenComponent<CascadingValue<EChartInstance?>>(0);
+        builder.AddComponentParameter(1, nameof(CascadingValue<EChartInstance?>.Value), State == ChartState.Ready ? Instance : null);
+        builder.AddComponentParameter(2, nameof(CascadingValue<EChartInstance?>.ChildContent), ChildContent);
+        builder.CloseComponent();
     }
 
     /// <inheritdoc />
@@ -180,11 +220,8 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         ArgumentNullException.ThrowIfNull(InitOptions);
         ArgumentNullException.ThrowIfNull(UpdateOptions);
         _style = ContainerStyle(Style, CssLength(nameof(Width), Width), CssLength(nameof(Height), Height));
-        if (HasInput)
-            _inputAvailable.TrySetResult();
-        else if (_inputAvailable.Task.IsCompleted)
-            _inputAvailable = new(TaskCreationOptions.RunContinuationsAsynchronously);
-
+        _parametersSet?.TrySetResult();
+        _parametersSet = null;
         if (Instance is not null && State is ChartState.Initializing or ChartState.Ready)
             AcceptParameters();
 
@@ -253,7 +290,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         _rendered = RendererInfo.IsInteractive;
         var recovers = _recovers && State == ChartState.Failed;
         _recovers = false;
-        if (_rendered && HasInput && (State == ChartState.NotInitialized || recovers))
+        if (_rendered && CanCreate && (State == ChartState.NotInitialized || recovers))
         {
             var attemptGeneration = Generation + 1;
             try
@@ -268,6 +305,9 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
     }
 
     private bool HasInput => Options is not null || RawOptions is not null;
+
+    // The loading animation needs a chart, not options.
+    private bool CanCreate => HasInput || Loading;
 
     private ChartOptions? Defaults => DefaultOptions ?? Runtime.DefaultOptions;
 
@@ -287,7 +327,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         if (State == ChartState.Ready)
             return ValueTask.CompletedTask;
 
-        if (_rendered && HasInput && State is ChartState.NotInitialized or ChartState.Failed)
+        if (_rendered && CanCreate && State is ChartState.NotInitialized or ChartState.Failed)
         {
             var generation = _lifecycle.Begin();
             var allocation = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -316,7 +356,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             await InvokeAsync(StateHasChanged);
             Runtime.UseAssets(Assets);
             await Runtime.InitializeAsync(cancellationToken);
-            await WaitForInputAsync(cancellationToken);
+            await WaitForParametersAsync(() => CanCreate, cancellationToken);
 
             owner.Observation = Guid.NewGuid().ToString("N");
             owner.Callback = DotNetObjectReference.Create(_lifecycle);
@@ -328,7 +368,7 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             while (true)
             {
                 await _lifecycle.Size.WaitAsync(cancellationToken);
-                await WaitForInputAsync(cancellationToken);
+                await WaitForParametersAsync(() => CanCreate, cancellationToken);
                 usesInput = true;
                 AcceptInput(owner);
                 owner.AcceptedTheme = Theme;
@@ -346,7 +386,11 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
             owner.Allocated = instance;
             instance.Disposing = () => _ = ObserveExternalDisposalAsync(owner);
             instance.WaitForReadiness(_lifecycle.Ready, generation);
-            await WaitForInputAsync(cancellationToken);
+            while (!HasInput)
+            {
+                AcceptLoading(owner, instance, initial: true);
+                await ParametersSetAsync(cancellationToken);
+            }
 
             // Initial application bypasses the public readiness wait and uses the same command transport.
             AcceptInput(owner);
@@ -421,12 +465,15 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         _lifecycle.Fail(owner.Generation, exception);
     }
 
-    private async Task WaitForInputAsync(CancellationToken cancellationToken)
+    private async Task WaitForParametersAsync(Func<bool> condition, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        while (!HasInput)
-            await _inputAvailable.Task.WaitAsync(cancellationToken);
+        while (!condition())
+            await ParametersSetAsync(cancellationToken);
     }
+
+    private Task ParametersSetAsync(CancellationToken cancellationToken) =>
+        (_parametersSet ??= new(TaskCreationOptions.RunContinuationsAsynchronously)).Task.WaitAsync(cancellationToken);
 
     private EChartsError Describe(EChartsError error) =>
         error with { ChartId = error.ChartId ?? Instance?.Id, DetailCode = error.DetailCode ?? EChartsError.CodeOf(error.Exception) };
@@ -550,16 +597,45 @@ public sealed class EChart : ComponentBase, IAsyncDisposable
         }
 
         if ((typed is not null || raw is not null)
-            && (!ReferenceEquals(typed, owner.AcceptedTyped) || !Nullable.Equals(raw, owner.AcceptedRaw) || !ReferenceEquals(defaults, owner.AcceptedDefaults)))
-        {
-            TryAcceptUpdate(
+            && (!ReferenceEquals(typed, owner.AcceptedTyped) || !Nullable.Equals(raw, owner.AcceptedRaw) || !ReferenceEquals(defaults, owner.AcceptedDefaults))
+            && !TryAcceptUpdate(
                 owner,
                 instance,
                 () => instance.SetDeclarativeOptionAsync(typed, raw, defaults, settings),
                 "setOption",
-                () => (owner.AcceptedTyped, owner.AcceptedRaw, owner.AcceptedDefaults) = (typed, raw, defaults));
-        }
+                () => (owner.AcceptedTyped, owner.AcceptedRaw, owner.AcceptedDefaults) = (typed, raw, defaults)))
+            return;
+
+        // After the options, so that the animation leaves together with the data that it waited for.
+        if (!AcceptLoading(owner, instance, initial: false))
+            return;
+
+        var group = Group;
+        if ((group ?? "") != (owner.AcceptedGroup ?? ""))
+            TryAcceptUpdate(owner, instance, () => instance.JoinGroupAsync(group), "setGroup", () => owner.AcceptedGroup = group);
     }
+
+    // False only for a full queue, as TryAcceptUpdate.
+    private bool AcceptLoading(Resources owner, EChartInstance instance, bool initial)
+    {
+        // Loading options are small and are often written in markup, as a new object in every render: compare their content.
+        JsonElement? options = Loading ? LoadingJson(LoadingOptions ?? new()) : null;
+        var text = options?.GetRawText();
+        return text == owner.AcceptedLoading
+            || TryAcceptUpdate(
+                owner,
+                instance,
+                () => instance.SetLoadingAsync(options, options is not null, initial),
+                options is null ? "hideLoading" : "showLoading",
+                () => owner.AcceptedLoading = text);
+    }
+
+    private JsonElement LoadingJson(IOptionValue options) => MethodJson.Create(writer => options.Write(writer, Runtime.Serialization, "$"));
+
+    internal Task ReportSubscriptionAsync(EChartInstance instance, Exception exception) => InvokeAsync(() =>
+        _disposal is null && ReferenceEquals(Instance, instance)
+            ? NotifyErrorAsync(new("ChartUpdateFailed", exception.Message, exception) { Operation = "subscribe", ChartId = instance.Id })
+            : Task.CompletedTask);
 
     // False only for a full queue. A failed update is accepted too: the same input fails the same way in every render.
     private bool TryAcceptUpdate(Resources owner, EChartInstance instance, Func<ValueTask> accept, string name, Action accepted)

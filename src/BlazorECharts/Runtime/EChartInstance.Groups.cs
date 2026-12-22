@@ -11,4 +11,8 @@ public partial class EChartInstance
     /// <summary>Sets native group membership. Connecting and disconnecting a group do not erase membership.</summary>
     public ValueTask SetGroupAsync(string group, CancellationToken cancellationToken = default) =>
         VoidAsync("setGroup", [group ?? throw new ArgumentNullException(nameof(group))], cancellationToken);
+
+    // Membership of an EChart component: a null group leaves the current one.
+    internal ValueTask JoinGroupAsync(string? group) =>
+        VoidAsync("setGroup", string.IsNullOrEmpty(group) ? [""] : [group, true], default);
 }

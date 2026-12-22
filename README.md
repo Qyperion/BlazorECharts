@@ -180,7 +180,7 @@ See [testing](docs/maintaining/testing.md) and the [release checklist](docs/comp
 | [Getting started](docs/getting-started.md) | Registration, namespaces, the first chart, init options |
 | [Chart options](docs/options.md) | `ChartOptions`, unions, `OneOrMany<T>`, unset and unknown fields, dates and time zones, missing values, raw JSON |
 | [Updates](docs/updates.md) | Automatic and explicit updates, merge modes, themes, recreation, `GetOptionAsync` |
-| [Events and actions](docs/events.md) | Subscriptions, queries, throttling, payloads, dispatching actions, connected charts |
+| [Events and actions](docs/events.md) | Event components, subscriptions, queries, throttling, payloads, dispatching actions, connected charts |
 | [JavaScript functions](docs/functions.md) | Module and inline callbacks, custom series `renderItem` |
 | [Chart and runtime API](docs/chart-api.md) | Instance methods, coordinate conversion, the page runtime |
 | [Graphic and browser references](docs/graphic-and-references.md) | The graphic component, images, canvases, native objects and helpers |

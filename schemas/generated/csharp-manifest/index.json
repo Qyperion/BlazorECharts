@@ -1831,7 +1831,7 @@
     {"path":"docs/api-coverage/global-methods-6.1.0.md","sha256":"77ca8a653734c8f2b38d7954030709e38af9877aaa5c3354101fe7267c6ebcfe","symbols":[]},
     {"path":"src/BlazorECharts/JavaScript/native-graphics.generated.ts","sha256":"82431b5c42b4806e15fe339a562186880a1167618e3d44972b216893418f57cd","symbols":[]},
     {"path":"src/BlazorECharts/Runtime/Generated/NativeGraphics.g.cs","sha256":"21e41f48bc5a6779ed999223481e7f1dc73eb7d4087839e6e25fefba14e51762","symbols":[]},
-    {"path":"src/BlazorECharts/Runtime/EChartInstance.Groups.cs","sha256":"11c05ea2cc45995ad82c571c2ca78886ad8f0d1566e241cf5782cee1b42bb802","symbols":["EChartInstance.GetGroupAsync","EChartInstance.SetGroupAsync"]},
+    {"path":"src/BlazorECharts/Runtime/EChartInstance.Groups.cs","sha256":"d1b5290d0cd3994c463cc64582809a0755b0173b712d2d12d632feff81ae51eb","symbols":["EChartInstance.GetGroupAsync","EChartInstance.SetGroupAsync"]},
     {"path":"docs/api-coverage/series-partition.json","sha256":"ac6a285ed614639bc506663fa8260cfc656ab15ee81d0c6878eda751b967286c","symbols":[]}
   ],
   "signatures": [

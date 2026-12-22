@@ -20,6 +20,9 @@ export class ChartInstance {
   #disposed = false;
   #effectiveTheme: ThemeValue;
   #declarativeTheme: ThemeValue;
+
+  // The arguments of the shown loading animation: a recreation shows it again.
+  #loading?: unknown[];
   recreationFailed = false;
   readonly commands = new ChartCommands();
   readonly stability = new ChartStability(this);
@@ -251,6 +254,9 @@ export class ChartInstance {
     if (snapshot != null)
       this.native.setOption(snapshot, { notMerge: true });
 
+    if (this.#loading)
+      invokeInstanceMethod(this.native, 'showLoading', this.#loading);
+
     this.#snapshot.recreated(this.native, snapshot);
     this.events.rebind(this.native);
     this.recreationFailed = false;
@@ -302,6 +308,11 @@ export class ChartInstance {
 
       this.commands.accept(generation, revision, sequence, false, renderingMethods.has(method));
       const result = invokeInstanceMethod(this.native, method, args);
+      if (method === 'showLoading')
+        this.#loading = args;
+      else if (method === 'hideLoading')
+        this.#loading = undefined;
+
       if (method === 'setTheme') {
         this.#effectiveTheme = args[0] as ThemeValue;
         this.#snapshot.themeChanged(this.native);

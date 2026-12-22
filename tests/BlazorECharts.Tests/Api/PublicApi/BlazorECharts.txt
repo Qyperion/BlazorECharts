@@ -12,6 +12,7 @@ public sealed class BlazorECharts.EChart : ComponentBase, IAsyncDisposable
   ValueTask InitializeAsync(CancellationToken cancellationToken = default)
   ValueTask UpdateAsync(CancellationToken cancellationToken = default)
   [Parameter] ChartInitOptions InitOptions { get; set; }
+  [Parameter] ChartLoadingOptions? LoadingOptions { get; set; }
   [Parameter] ChartOptions? DefaultOptions { get; set; }
   [Parameter] ChartOptions? Options { get; set; }
   [Parameter] EventCallback<EChartInstance> OnReady { get; set; }
@@ -19,13 +20,22 @@ public sealed class BlazorECharts.EChart : ComponentBase, IAsyncDisposable
   [Parameter] IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
   [Parameter] JsonElement? RawOptions { get; set; }
   [Parameter] RenderFragment<EChartsError>? FailedContent { get; set; }
+  [Parameter] RenderFragment? ChildContent { get; set; }
   [Parameter] SetOptionOptions UpdateOptions { get; set; }
   [Parameter] bool AutoResize { get; set; }
+  [Parameter] bool Loading { get; set; }
   [Parameter] string? Class { get; set; }
+  [Parameter] string? Group { get; set; }
   [Parameter] string? Height { get; set; }
   [Parameter] string? Style { get; set; }
   [Parameter] string? Theme { get; set; }
   [Parameter] string? Width { get; set; }
+  ctor()
+public sealed class BlazorECharts.EChartEvent<TEvent> : ComponentBase, IAsyncDisposable
+  ValueTask DisposeAsync()
+  [EditorRequired] [Parameter] ChartEvent<TEvent> Event { get; set; }
+  [EditorRequired] [Parameter] EventCallback<TEvent> Handler { get; set; }
+  [Parameter] EventQuery? Query { get; set; }
   ctor()
 public sealed class BlazorECharts.Events.AxisAreaSelectedEvent : ChartEventPayload
   AxisAreaSelectedEvent[]? Batch { get; }

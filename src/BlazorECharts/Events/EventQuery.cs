@@ -16,6 +16,12 @@ public sealed class EventQuery
     internal JsonElement Json { get; }
     internal EventRate Rate { get; }
 
+    // A query written in markup is a new object in every render.
+    internal static bool Same(EventQuery? left, EventQuery? right) =>
+        ReferenceEquals(left, right)
+        || (left?.Rate ?? default) == (right?.Rate ?? default)
+        && (left?.Json.GetRawText() ?? "null") == (right?.Json.GetRawText() ?? "null");
+
     /// <summary>Copies the query with an opt-in leading-edge throttle; intermediate events are dropped. Zero disables
     /// throttling.</summary>
     /// <remarks>The last event of a burst may be among the dropped ones: use

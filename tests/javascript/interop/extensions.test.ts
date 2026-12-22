@@ -144,6 +144,12 @@ it('Groups_TrackConnectDisconnectAndMembers', async () => {
 
   // Assert
   expect(page.groups.snapshot(group).members).toEqual([]);
+
+  // Act
+  page.invokeMethod('b', b, 'setGroup', ['joined', true]);
+
+  // Assert
+  expect(page.groups.snapshot('joined')).toMatchObject({ connected: true, members: [b] });
   expect(changes.length).toBeGreaterThanOrEqual(5);
   expect(new Set(changes).size).toBe(changes.length);
   stop();

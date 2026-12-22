@@ -28,7 +28,7 @@ bool inside = await chart.ContainPixelAsync(ChartFinder.Select("grid", index: 0)
 | Size and state | `ResizeAsync`, `GetWidthAsync`, `GetHeightAsync`, `GetDevicePixelRatioAsync`, `GetIdAsync`, `IsDisposedAsync`, `IsSsrAsync` |
 | Coordinates | `ConvertToPixelAsync`, `ConvertFromPixelAsync`, `ConvertToLayoutAsync`, `ContainPixelAsync`, `GetVisualAsync` |
 | Events and actions | `SubscribeAsync`, `DispatchActionAsync`, `MakeActionFromEventAsync`, `TriggerAsync`, `TriggerWithContextAsync`, `IsSilentAsync` ([events](events.md), [ZRender events](events.md#zrender-events)) |
-| Theme and loading | `SetThemeAsync`, `ShowLoadingAsync`, `HideLoadingAsync`, `UpdateLabelLayoutAsync` |
+| Theme and loading | `SetThemeAsync`, `ShowLoadingAsync`, `HideLoadingAsync` ([loading](updates.md#clearing-and-loading)), `UpdateLabelLayoutAsync` |
 | Groups | `SetGroupAsync`, `GetGroupAsync` ([connected charts](events.md#connected-charts)) |
 | Export | `AwaitStableAsync`, `GetDataUrlAsync`, `GetConnectedDataUrlAsync`, `GetSvgDataUrlAsync`, `RenderToSvgStringAsync`, `RenderToCanvasAsync` ([export](export.md)) |
 | Browser objects | `GetDomAsync`, `GetZrAsync` ([references](graphic-and-references.md)) |

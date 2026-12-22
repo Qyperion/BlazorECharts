@@ -405,6 +405,10 @@ export class PageRuntime {
       this.groups.changed(previousGroup);
       if (args[0] !== previousGroup)
         this.groups.changed(args[0] as string);
+
+      // The Group parameter of a component joins and connects in one call.
+      if (args[1] === true)
+        this.connect(ownerId, args[0] as string);
     }
 
     const result = extractSnapshot(

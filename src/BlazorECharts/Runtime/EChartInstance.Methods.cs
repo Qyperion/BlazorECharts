@@ -204,6 +204,15 @@ public partial class EChartInstance
     private static JsonElement ObjectJson(JsonElement value) =>
         value.ValueKind == JsonValueKind.Object ? value.Clone() : throw new ArgumentException("Expected a JSON object.");
 
+    // The overlay of an EChart component. Before the first options it bypasses the readiness that they complete.
+    internal async ValueTask SetLoadingAsync(JsonElement? options, bool visible, bool initial) =>
+        await MethodAsync(
+            visible ? "showLoading" : "hideLoading",
+            options is { } value ? [value] : [],
+            (_, _) => ValueTask.FromResult(true),
+            default,
+            initial).ConfigureAwait(false);
+
     private ValueTask<T> ReadAsync<T>(string method, object?[] arguments, Func<JsonElement, T> read, CancellationToken token) =>
         MethodAsync(method, arguments, (_, e) => ValueTask.FromResult(read(e.GetProperty("value"))), token);
 
@@ -214,7 +223,8 @@ public partial class EChartInstance
         string method,
         object?[] arguments,
         Func<IChartMethodTransport, JsonElement, ValueTask<T>> read,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool initial = false)
     {
         EnsureActive();
         cancellationToken.ThrowIfCancellationRequested();
@@ -238,7 +248,9 @@ public partial class EChartInstance
         {
             await _commands.Enqueue(async (revision, token) =>
             {
-                await _readiness.WaitAsync(token).ConfigureAwait(false);
+                if (!initial)
+                    await _readiness.WaitAsync(token).ConfigureAwait(false);
+
                 EnsureActive();
                 token.ThrowIfCancellationRequested();
                 if (_transport is not IChartMethodTransport transport)
