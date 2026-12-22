@@ -62,6 +62,13 @@ function observeMutations(document: Document, callback: () => void, server: bool
   };
 }
 
+/** The size that ECharts gives a chart in this container (ZRender getSize): the client size without the padding. */
+function contentSize(element: HTMLElement): string {
+  const style = getComputedStyle(element);
+  const padding = (side: string) => parseInt(style.getPropertyValue(`padding-${side}`), 10) || 0;
+  return `${element.clientWidth - padding('left') - padding('right')}x${element.clientHeight - padding('top') - padding('bottom')}`;
+}
+
 /** Browser-owned cleanup continues working when no managed circuit is reachable. */
 export class ChartObservers {
   readonly #resize: ResizeObserver;
@@ -75,6 +82,7 @@ export class ChartObservers {
   #removalDeferred = false;
   #removalAttempts = 0;
   #resizeChart?: () => void;
+  #chartSize = '';
   readonly initiallySized: boolean;
   #autoResize: boolean;
 
@@ -183,6 +191,7 @@ export class ChartObservers {
       throw new EChartsError('ChartContainerNotReady', 'The chart container must be connected and have a nonzero size.');
 
     this.#resizeChart = resize;
+    this.sized();
     if (!this.autoResize) {
       this.#resize.disconnect();
       if (this.#frame)
@@ -190,6 +199,11 @@ export class ChartObservers {
 
       this.#frame = 0;
     }
+  }
+
+  /** The chart has just taken the size of its container. */
+  sized(): void {
+    this.#chartSize = contentSize(this.element);
   }
 
   #schedule(): void {
@@ -211,8 +225,13 @@ export class ChartObservers {
         return;
       }
 
+      // The observer also reports the size it starts with, and a native resize ends the running animations.
+      if (!this.#resizeChart || contentSize(this.element) === this.#chartSize)
+        return;
+
+      this.sized();
       try {
-        this.#resizeChart?.();
+        this.#resizeChart();
       } catch (error) {
         this.report(error);
       }

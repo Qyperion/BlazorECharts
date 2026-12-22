@@ -242,6 +242,7 @@ export class ChartInstance {
     this.native.dispose();
     const effectiveTheme = theme !== undefined && theme !== this.#declarativeTheme ? theme : this.#effectiveTheme;
     this.native = create(effectiveTheme);
+    this.observers?.sized();
     this.native.group = group;
     this.#effectiveTheme = effectiveTheme;
     if (theme !== undefined)

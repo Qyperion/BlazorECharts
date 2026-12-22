@@ -39,6 +39,8 @@ function browser() {
   });
   vi.stubGlobal('cancelAnimationFrame', (frame: number) => frames.delete(frame));
   vi.stubGlobal('document', Object.assign(new EventTarget(), { documentElement: {} }));
+  const style: Record<string, string> = {};
+  vi.stubGlobal('getComputedStyle', () => ({ getPropertyValue: (name: string) => style[name] ?? '' }));
   const element = Object.assign(new EventTarget(), { clientWidth: 0, clientHeight: 0, isConnected: true }) as unknown as HTMLElement;
   const tick = () => {
     for (const [key, callback] of frames) {
@@ -48,12 +50,13 @@ function browser() {
   };
   return {
     element,
+    style,
     resize,
     mutation,
     frames,
     tick,
-    size() {
-      Object.assign(element, { clientWidth: 600, clientHeight: 300 });
+    size(clientWidth = 600) {
+      Object.assign(element, { clientWidth, clientHeight: 300 });
     },
   };
 }
@@ -92,6 +95,7 @@ describe('browser lifecycle observers', () => {
     // Act
     const resize = vi.fn();
     observer.bind(resize);
+    env.size(450);
     env.resize[0].callback();
     env.resize[0].callback();
 
@@ -103,6 +107,38 @@ describe('browser lifecycle observers', () => {
 
     // Assert
     expect(resize).toHaveBeenCalledTimes(1);
+    observer.dispose();
+  });
+
+  it('a chart is resized only when the size of its content box changes', () => {
+    // Arrange
+    const env = browser();
+    env.size();
+    const observer = new ChartObservers(env.element, true, 1, { invokeMethodAsync: async () => {} }, () => {});
+    const resize = vi.fn();
+    observer.bind(resize);
+    const observed = () => {
+      env.resize[0].callback();
+      env.tick();
+      return resize.mock.calls.length;
+    };
+
+    // Act and assert
+    // The first callback of an observer reports the size that the chart was created with.
+    expect(observed()).toBe(0);
+
+    env.size(450);
+    expect(observed()).toBe(1);
+    expect(observed()).toBe(1);
+
+    // ECharts subtracts the padding from the client size, which includes it.
+    env.style['padding-left'] = '20px';
+    expect(observed()).toBe(2);
+
+    env.size(0);
+    expect(observed()).toBe(2);
+    env.size(450);
+    expect(observed()).toBe(2);
     observer.dispose();
   });
 
@@ -464,6 +500,7 @@ describe('browser lifecycle observers', () => {
     expect(resize).not.toHaveBeenCalled();
 
     // Act
+    env.size(450);
     observer.autoResize = true;
 
     // Assert
